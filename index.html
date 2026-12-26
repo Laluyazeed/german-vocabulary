@@ -116,7 +116,7 @@ main.wrap{padding-top:10px;padding-bottom:60px}
 .stat span{font-size:13px;color:var(--mute)}
 </style>
 <main class="wrap">
-<div class="lvhead" id="lvbar"><div class="lvtabs" style="--n:4" id="t-lv" role="group" aria-label="Level"><button data-lv="A1">A1</button><button data-lv="A2">A2</button><button data-lv="B1">B1</button><button data-lv="All">All</button><i aria-hidden="true"></i></div></div>
+<div class="lvhead" id="lvbar"><div class="lvtabs" style="--n:3" id="t-lv" role="group" aria-label="Level"><button data-lv="A1">A1</button><button data-lv="A2">A2</button><button data-lv="B1">B1</button><i aria-hidden="true"></i></div></div>
 <section class="view" id="v-today">
   <div id="t-page"><p class="muted" id="t-sub"></p>
   <div class="tasks chgrid" id="t-tasks"></div></div>
@@ -200,10 +200,9 @@ tr.click{cursor:pointer}
 .cpnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .pn{display:flex;gap:8px}.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue2);color:var(--ink);font-weight:600;text-decoration:none;font-size:15px}
 .pnb{justify-content:space-between;margin-top:18px}.pnb a{flex:1 1 0;justify-content:center}
-#v-chapter,#v-today,#v-words,#v-grammar,#v-gtopic,#v-practice{touch-action:pan-y}
-#v-words{min-height:70vh}#w-page{display:flow-root}
-#w-all{display:flow-root}
-#v-today,#v-grammar,#v-gtopic,#v-practice{min-height:70vh}#rv-root,#rv-page{display:flow-root}
+#v-chapter,#v-today,#v-grammar,#v-gtopic,#v-practice{touch-action:pan-y}
+#v-today,#v-grammar,#v-gtopic,#v-practice{min-height:70vh}#rv-root,#rv-page,#rv-page>div{display:flow-root}#rv-page>div:not(.on){display:none}
+@media(max-width:700px){.filters.f4 select{flex:1 1 calc(50% - 5px);width:0}#rv-tabs button{font-size:15px}}@media(max-width:350px){#rv-tabs button{font-size:13px}}
 .rvtop{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.rvtop p{margin:0}.rvtop b{font-size:20px}
 @media(max-width:700px){.rvtop button{width:100%;min-height:52px;font-size:17px}}
 #g-page{display:flow-root}#g-sub{margin-top:0}#t-page{display:flow-root}#t-sub{margin-top:0}
@@ -261,32 +260,32 @@ tr.click{cursor:pointer}
 </section>
 <section class="view" id="v-gtopic"></section>
 
-<section class="view" id="v-words">
-  <div id="w-all">
-  <div class="filters">
-    <select id="w-ch" aria-label="Chapter"><option value="">All chapters</option></select>
-    <select id="w-pos" aria-label="Word type"><option value="">All word types</option></select>
-    <select id="w-top" aria-label="Topic"><option value="">All topics</option></select>
-    <select id="w-fq" aria-label="Frequency"><option value="">All frequencies</option></select>
+<section class="view" id="v-practice"><div id="rv-root">
+  <div class="lvhead" id="rv-bar"><div class="lvtabs" style="--n:3" id="rv-tabs" role="group" aria-label="Practice"><button data-rvt="learned">Learned words</button><button data-rvt="test">Custom Test</button><button data-rvt="all">All words</button><i aria-hidden="true"></i></div></div>
+  <div id="rv-page">
+  <div id="p-learned"><div class="rvtop" id="l-top0"></div><div id="l-box">
+  <div class="filters f4">
+    <select id="l-ch" aria-label="Chapter"></select>
+    <select id="l-pos" aria-label="Word type"></select>
+    <select id="l-top" aria-label="Topic"></select>
+    <select id="l-fq" aria-label="Frequency"></select>
+    <input id="l-q" type="search" placeholder="Search German or English" aria-label="Search">
+  </div>
+  <div class="muted small" id="l-count"></div>
+  <table class="wtab nonum"><thead><tr><th>German</th><th>Word type</th><th>Topic</th><th>Frequency</th><th>English</th><th>Verb forms / plural</th><th>Revisited</th><th>Strength</th></tr></thead><tbody id="l-body"></tbody></table>
+  <div class="pager" id="l-pager" role="navigation" aria-label="Pages"></div></div></div>
+  <div id="p-test"></div>
+  <div id="p-all"><div class="filters f4">
+    <select id="w-ch" aria-label="Chapter"></select>
+    <select id="w-pos" aria-label="Word type"></select>
+    <select id="w-top" aria-label="Topic"></select>
+    <select id="w-fq" aria-label="Frequency"></select>
     <input id="w-q" type="search" placeholder="Search German or English" aria-label="Search">
   </div>
-  <div id="w-page">
   <div class="muted small" id="w-count"></div>
   <table class="wtab nonum" id="w-table"><thead><tr><th>German</th><th>Word type</th><th>Topic</th><th>Frequency</th><th>English</th><th>Verb forms / plural</th><th>Revisited</th><th>Strength</th></tr></thead><tbody id="w-body"></tbody></table>
-  <div class="pager" id="w-pager" role="navigation" aria-label="Pages"></div></div></div>
-</section>
-
-<style>
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:18px}
-.panel{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
-.panel h3{font-size:19px;margin-bottom:12px}
-.field{display:grid;gap:4px;margin-bottom:14px}
-.field label{font-weight:600;font-size:15px}
-.lvbar{display:grid;grid-template-columns:44px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0}
-</style>
-<section class="view" id="v-practice"><div id="rv-root">
-  <div class="lvhead" id="rv-bar"><div class="lvtabs" style="--n:2" id="rv-tabs" role="group" aria-label="Practice"><button data-rvt="learned">Learned words</button><button data-rvt="test">Custom Test</button><i aria-hidden="true"></i></div></div>
-  <div id="rv-page"></div></div></section>
+  <div class="pager" id="w-pager" role="navigation" aria-label="Pages"></div></div>
+  </div></div></section>
 
 <section class="view" id="v-prefs">
   <div class="pgrid">
@@ -350,7 +349,7 @@ tr.click{cursor:pointer}
 .pager button{min-width:44px;padding:0 12px}
 .pager button[aria-current=page]{background:var(--blue);color:#fff}
 .pager .gap{color:var(--mute);padding:0 2px}
-#w-count{scroll-margin-top:calc(70px + var(--st))}
+#w-count,#l-count{scroll-margin-top:calc(70px + var(--st))}
 .pic{display:flex;justify-content:center;margin:12px auto 0;width:120px;height:120px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-sizing:border-box}.pic svg{width:100%;height:100%}@media(max-width:600px){.pic{width:96px;height:96px;padding:10px}}
 .pron{margin-top:4px;font-size:15px;color:var(--muted,#5b6275)}.pron b{color:var(--ink,#111);font-weight:700}.pron .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Lucida Sans Unicode","Segoe UI",system-ui,sans-serif;margin-left:6px;white-space:nowrap}.pron .syl{letter-spacing:.2px}
 .fc.card-in{animation:cardIn .28s cubic-bezier(.2,.8,.3,1)}
@@ -472,12 +471,12 @@ tr.click{cursor:pointer}
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1"></div><div class="gd-c">Hallo!<small>Hello!</small></div></div>
       <h2>Willkommen!</h2><p>Learn the words of Netzwerk neu A1, A2 and B1, one chapter at a time.</p><p class="muted">Swipe left to see how it works.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-lv"><span>A1</span><span>A2</span><span>B1</span><i></i></div><div class="gd-pages"><div>A1 chapters</div><div>A2 chapters</div></div><div class="gd-dot gd-swipe"></div></div>
-      <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2, B1 and All. </p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
+      <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2 and B1.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">Kapitel 1: Guten Tag!<span><em>Learn</em><em>Test</em></span></div><div class="gd-row" style="top:122px">Kapitel 2: Freunde<span><em>Learn</em><em>Test</em></span></div><div class="gd-dot gd-tap" style="top:16px;left:62%"></div></div>
       <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Test</b> checks them with multiple-choice questions.</p><p>Tap the chapter itself to see all its words, then swipe to the next chapter.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1">die Katze</div><div class="gd-c gd-fly">der Hund<small>dog</small></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
-    <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>All</b>In the Words tab: the full word list, with filters and search.</li><li><b>Grammar</b>Look up the rules, topic by topic.</li><li><b>Everyday</b>Phrases and dialogues for daily life.</li><li><b>Practice</b>Revise the words you have learned, or make your own test from any chapters.</li><li><b>Settings</b>Change how many words you get per round, turn sound on, or see this guide again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
+    <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>Grammar</b>Look up the rules, topic by topic.</li><li><b>Everyday</b>Phrases and dialogues for daily life.</li><li><b>Practice</b>Revise the words you have learned, make your own test from any chapters, or look through all words.</li><li><b>Settings</b>Change how many words you get per round, turn sound on, or see this guide again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
   </div></div>
   <div class="gd-dots" id="gd-dots" aria-hidden="true"></div>
   <div class="gd-foot"><button class="pri" id="gd-next">Next</button></div>
@@ -616,8 +615,8 @@ const strength=s=>{const b=s?s[0]:0;return '●'.repeat(Math.min(5,Math.ceil(b/2
 
 // ---------- TODAY ----------
 let lastWOM=null;
-const LVS=['A1','A2','B1'],LVX=[...LVS,'All']; // tabs inside Words
-function lvMark(lv){$$('#t-lv [data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));$('#t-lv i').style.transform=`translateX(${LVX.indexOf(lv)*100}%)`}
+const LVS=['A1','A2','B1']; // tabs inside Words
+function lvMark(lv){$$('#t-lv [data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));$('#t-lv i').style.transform=`translateX(${LVS.indexOf(lv)*100}%)`}
 function renderToday(){
   checkProgress();
   if(!S.meta.prefs.lv)S.meta.prefs.lv=blockCh(currentBlock())[0].lv;
@@ -653,7 +652,7 @@ function renderPlan(){
 // ---------- WORDS ----------
 const POS_FILTER=['noun','verb','reg','irr','sep','adjective','adverb','preposition','pronoun','article','conjunction','numeral','particle','question word','interjection','greeting / expression','expression','abbreviation','word part'];
 const blankF=()=>({pos:'',tp:'',fq:'',q:''}); // word type, topic, frequency, search text
-const WF={...blankF(),ch:''}; // filters of the All tab, ch = chapter
+const WF={...blankF(),ch:''},LF={...blankF(),ch:''}; // filters of All words and of Learned words, ch = chapter
 const wordRow=w=>{const s=S.w[w.id];return `<tr class="click" data-id="${esc(w.id)}"><td><span class="wno">${w.no}</span> <b>${deHead(w)}</b></td><td><span class="pos">${esc(posLabel(w))}</span>${w.pos==='verb'?` <span class="pos">${isIrr(w)?'irregular':'regular'}</span>`:''}</td><td>${w.tp?`<span class="pos tpc">${esc(TOPICS[w.tp])}</span>`:''}</td><td>${fqHTML(w)}</td><td>${esc(w.en)}</td><td>${formsShort(w)}</td><td>${s?s[2]:0}</td><td class="dots">${s?strength(s):''}</td></tr>`}; // one word in the All list and in a chapter; a tap opens wordModal
 const WPS=100;let WPG=0; // words per page, current page
 function pagerHTML(cur,pages,at){if(pages<2)return '';
@@ -670,15 +669,19 @@ function filterOpts(ws,f){ // options with the number of words each one has in w
     fq:mk('All frequencies',[4,3,2,1],fq,k=>FREQ[k],f.fq)}}
 function filterWords(ws,f){const q=f.q.trim().toLowerCase();
   return ws.filter(w=>(!q||(w.de+' '+w.en).toLowerCase().includes(q))&&(!f.pos||posIs(w,f.pos))&&(!f.tp||w.tp===f.tp)&&(!f.fq||String(w.fq)===f.fq))}
+// fills the filters, count and page numbers of a word list (p = 'w' All words, 'l' Learned words) and returns the words of the page shown
+function listPage(p,all,F,pg,at){
+  const per={};for(const w of all){const k=chOf(w).k;per[k]=(per[k]||0)+1}if(!per[F.ch])F.ch='';
+  const ws=F.ch?all.filter(w=>chOf(w).k===F.ch):all,o=filterOpts(ws,F),qi=$(`#${p}-q`);
+  $(`#${p}-ch`).innerHTML='<option value="">All chapters</option>'+CH.filter(c=>per[c.k]).map(c=>`<option value="${c.k}" ${c.k===F.ch?'selected':''}>${c.lv} · Kap. ${c.ch}: ${esc(c.title)} (${per[c.k]})</option>`).join('');
+  $(`#${p}-pos`).innerHTML=o.pos;$(`#${p}-top`).innerHTML=o.tp;$(`#${p}-fq`).innerHTML=o.fq;if(qi.value!==F.q)qi.value=F.q;qi.setAttribute('value',F.q);
+  const list=filterWords(ws,F),n=list.length,pages=Math.max(1,Math.ceil(n/WPS));pg=Math.max(0,Math.min(pg,pages-1));
+  const shown=list.slice(pg*WPS,pg*WPS+WPS);
+  $(`#${p}-count`).textContent=n?`${n} word${n===1?'':'s'}${pages>1?` · showing ${pg*WPS+1}–${pg*WPS+shown.length}`:''}`:'No words match';
+  $(`#${p}-pager`).innerHTML=pagerHTML(pg,pages,at);
+  return {list,shown,pg}}
 function renderWords(){
-  const ws=WF.ch?chWords(WF.ch):W,o=filterOpts(ws,WF),qi=$('#w-q');
-  $('#w-ch').innerHTML=`<option value="">All chapters</option>`+CH.map(c=>`<option value="${c.k}" ${c.k===WF.ch?'selected':''}>${c.lv} · Kap. ${c.ch}: ${esc(c.title)} (${chWords(c.k).length})</option>`).join('');
-  $('#w-pos').innerHTML=o.pos;$('#w-top').innerHTML=o.tp;$('#w-fq').innerHTML=o.fq;if(qi.value!==WF.q)qi.value=WF.q;qi.setAttribute('value',WF.q);
-  const list=filterWords(ws,WF);
-  const pages=Math.max(1,Math.ceil(list.length/WPS));if(WPG>=pages)WPG=pages-1;
-  const shown=list.slice(WPG*WPS,WPG*WPS+WPS);
-  $('#w-count').textContent=list.length?`${list.length} word${list.length===1?'':'s'}${pages>1?` · showing ${WPG*WPS+1}–${WPG*WPS+shown.length}`:''}`:'No words match';
-  $('#w-pager').innerHTML=pagerHTML(WPG,pages,'wpg');
+  const {shown,pg}=listPage('w',W,WF,WPG,'wpg');WPG=pg;
   $('#w-body').innerHTML=shown.map(wordRow).join('');
 }
 
@@ -703,7 +706,8 @@ let SES=null,MISSED=[]; // MISSED = words answered wrong in the last test
 function startSession(kind,k){
   let q=[];
   let base=0;
-  if(kind==='revise'){const l=learnedWords();let left=l.filter(w=>!revised(w));if(!left.length&&l.length){S.meta.cyc=cyc()+1;left=l}
+  if(kind==='revise'){const l=revisePool();let left=l.filter(w=>!revised(w));
+    if(!left.length&&l.length){if(lFiltered()){l.forEach(w=>{S.w[w.id][1]=0});save([...new Set(l.map(w=>chOf(w).k))])}else S.meta.cyc=cyc()+1;left=l}
     shuffle(left=[...left]);if(left.length>1&&left[0].id===S.meta.rvLast)left.push(left.shift()); // a new cycle never starts with the word just seen
     base=l.length-left.length;q=left.map(w=>({w,mode:'recall'}))}
   else if(kind==='missed'){q=W.filter(w=>MISSED.includes(w)).map(w=>({w,mode:'recall'}))}
@@ -850,8 +854,8 @@ function apply(it,ok){
 }
 function endSession(){$('#ov').classList.remove('deck');
   const k=SES.kind,N=SES.base+SES.q.length;SES=null;checkProgress();
-  if(k==='revise'){S.meta.cyc=cyc()+1;save();$('#ov-bar').style.width='100%';$('#ov-n').textContent='';
-    $('#ov-body').innerHTML=`<div class="res"><div class="score">Fertig!</div><p>You have revised ${N===1?'your 1 learned word':`all ${N} learned words`}.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="pri" data-act="revise">Start again</button><button id="ov-done">Close</button></div></div>`;
+  if(k==='revise'){const some=lFiltered();if(!some)S.meta.cyc=cyc()+1;save();$('#ov-bar').style.width='100%';$('#ov-n').textContent='';
+    $('#ov-body').innerHTML=`<div class="res"><div class="score">Fertig!</div><p>You have revised ${N===1?'your 1 learned word':`all ${N} ${some?'chosen':'learned'} words`}.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="pri" data-act="revise">Start again</button><button id="ov-done">Close</button></div></div>`;
     $('#ov-done').onclick=closeOv;renderAll();$('#ov-body button')?.focus();return}
   save();
   const b=currentBlock();
@@ -918,22 +922,26 @@ function rvDefaults(){const r=S.meta.prefs.rv||{};const learnedChs=CH.filter(c=>
 // does a word match the custom test's filters?
 const rvMatch=(w,r)=>(!r.pos||posIs(w,r.pos))&&(!r.tp||w.tp===r.tp)&&(!r.fq||String(w.fq)===String(r.fq))&&(r.only!=='learned'||learned(w.id));
 function openReview(){RVT='test';if(location.hash!=='#practice')location.hash='practice';else renderReview()}
-// Practice has two tabs: the learned words (with a round of cards to revise them) and the test
+// Practice has three tabs: the learned words (with a round of cards to revise them), the test and all words
+const RTABS=['learned','test','all'];
 let RVT='learned',RPG=0;
 // A cycle shows every learned word once, in random order, before any word comes again. It goes on where it stopped:
 // w[id][1] = -(number of the cycle the word was last shown in)
 const cyc=()=>S.meta.cyc||1,revised=w=>S.w[w.id][1]===-cyc();
 const learnedWords=()=>W.filter(w=>learned(w.id));
-function learnedHTML(){const l=learnedWords(),n=l.length;
-  if(!n)return '<p>No learned words yet.</p><p class="muted">Open A1, A2 or B1 and tap <b>Learn</b> in a chapter. The words you learn there are listed here, and you can revise them.</p>';
-  const done=l.filter(revised).length,pages=Math.ceil(n/WPS);RPG=Math.max(0,Math.min(RPG,pages-1));let last='';
-  const rows=l.slice(RPG*WPS,RPG*WPS+WPS).map(w=>{const c=chOf(w),h=c.k===last?'':`<tr class="wgrp"><td colspan="8">${c.lv} · Kapitel ${c.ch}: ${esc(c.title)} <span class="muted small">${chLearned(c.k)}</span></td></tr>`;last=c.k;return h+wordRow(w)}).join('');
-  return `<div class="rvtop"><p><b>${n} word${n===1?'':'s'} learned</b><br><span class="small muted">${done&&done<n?`${done} of ${n} revised in this cycle`:'Every word comes once, in random order, before any word repeats.'}</span></p><button class="pri" data-act="revise">${done&&done<n?'Continue revising':'Revise words'}</button></div>
-  <table class="wtab nonum">${$('#w-table thead').outerHTML}<tbody>${rows}</tbody></table><div class="pager" role="navigation" aria-label="Pages">${pagerHTML(RPG,pages,'rpg')}</div>`}
-function rvMark(t){$$('#rv-tabs [data-rvt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rvt===t));$('#rv-tabs i').style.transform=`translateX(${t==='test'?100:0}%)`}
-function renderReview(){rvMark(RVT);if(RVT==='test')renderRvTest();else $('#rv-page').innerHTML=learnedHTML()}
+const lFiltered=()=>!!(LF.ch||LF.pos||LF.tp||LF.fq||LF.q.trim());
+const revisePool=()=>filterWords(learnedWords().filter(w=>!LF.ch||chOf(w).k===LF.ch),LF); // with filters on, only the words they leave are revised
+function renderLearned(){const l=learnedWords(),n=l.length;$('#l-box').style.display=n?'':'none';
+  if(!n){$('#l-top0').innerHTML='<div><p>No learned words yet.</p><p class="muted">Open A1, A2 or B1 and tap <b>Learn</b> in a chapter. The words you learn there are listed here, and you can revise them.</p></div>';return}
+  const {list,shown,pg}=listPage('l',l,LF,RPG,'rpg');RPG=pg;
+  const m=list.length,done=list.filter(revised).length,part=done&&done<m,per={};for(const w of list){const k=chOf(w).k;per[k]=(per[k]||0)+1}let last='';
+  $('#l-top0').innerHTML=`<p><b>${n} word${n===1?'':'s'} learned</b><br><span class="small muted">${part?`${done} of ${m} revised in this cycle`:'Every word comes once, in random order, before any word repeats.'}</span></p><button class="pri" data-act="revise" ${m?'':'disabled'}>${part?'Continue revising':lFiltered()&&m>1?`Revise these ${m} words`:lFiltered()&&m?'Revise this word':'Revise words'}</button>`;
+  $('#l-body').innerHTML=shown.map(w=>{const c=chOf(w),h=c.k===last?'':`<tr class="wgrp"><td colspan="8">${c.lv} · Kapitel ${c.ch}: ${esc(c.title)} <span class="muted small">${per[c.k]}</span></td></tr>`;last=c.k;return h+wordRow(w)}).join('')}
+function rvMark(t){$$('#rv-tabs [data-rvt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rvt===t));$('#rv-tabs i').style.transform=`translateX(${RTABS.indexOf(t)*100}%)`}
+const rvFill=t=>t==='test'?renderRvTest():t==='all'?renderWords():renderLearned();
+function renderReview(){rvMark(RVT);RTABS.forEach(t=>$('#p-'+t).classList.toggle('on',t===RVT));rvFill(RVT)}
 function renderRvTest(){
-  const d=rvDefaults(),root=$('#rv-page');
+  const d=rvDefaults(),root=$('#p-test');
   const lvBlock=lv=>{const cs=CH.filter(c=>c.lv===lv);return `<fieldset class="rvlv"><legend><label><input type="checkbox" data-rvlv="${lv}"> <b>All ${lv}</b></label></legend>${cs.map(c=>{const n=chWords(c.k).length,l=chLearned(c.k);return `<label class="rvch"><input type="checkbox" name="rvch" value="${c.k}" ${d.chs.includes(c.k)?'checked':''}> <span>Kapitel ${c.ch}: ${esc(c.title)} <span class="small muted">· ${l}/${n} learned</span></span></label>`}).join('')}</fieldset>`};
   const opt=(v,l,cur)=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${l}</option>`;
   root.innerHTML=`<p class="muted" style="margin-top:0">Pick the chapters and how many words — you get a multiple-choice test on random words from them.</p>
@@ -1054,7 +1062,7 @@ function wordModal(id){const w=BY[id];if(!w)return;const s=S.w[id],c=chOf(w);ope
 document.addEventListener('click',e=>{
   const sp=e.target.closest('[data-say]');if(sp){e.stopPropagation();e.preventDefault();say(sp.dataset.say,sp.dataset.wid);return}
   const pgb=e.target.closest('[data-wpg]');if(pgb&&!pgb.disabled){WPG=+pgb.dataset.wpg;renderWords();$('#w-count').scrollIntoView({block:'start'});return}
-  const rpg=e.target.closest('[data-rpg]');if(rpg&&!rpg.disabled){RPG=+rpg.dataset.rpg;renderReview();window.scrollTo(0,0);return}
+  const rpg=e.target.closest('[data-rpg]');if(rpg&&!rpg.disabled){RPG=+rpg.dataset.rpg;renderLearned();$('#l-count').scrollIntoView({block:'start'});return}
   const co=e.target.closest('[data-chopen]');if(co&&!e.target.closest('button')){CPF=blankF();location.hash='ch-'+co.dataset.chopen;window.scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a){const act=a.dataset.act;
     if(act==='learn')startSession('learn',a.dataset.k);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')pickTest(+a.dataset.t,a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}else if(act==='test-go')startTest(+a.dataset.t,a.dataset.k,a.dataset.p||'');
@@ -1074,7 +1082,6 @@ document.addEventListener('keydown',e=>{
   if($('#v-chapter').classList.contains('on')&&!$('#ov').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.closest?.('input,select,textarea')){const i=CH.findIndex(c=>c.k===CPK),x=CH[i+(e.key==='ArrowRight'?1:-1)];if(x)CHP.go(e.key==='ArrowRight'?1:-1);return}
   if($('#v-today').classList.contains('on')&&!$('#ov').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){LVP.go(e.key==='ArrowRight'?1:-1);return}
   for(const [v,pg] of [['#v-grammar',GP],['#v-gtopic',GTP],['#v-practice',RVP]])if(!e.target.closest?.('input,select')&&$(v).classList.contains('on')&&!$('#ov').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){pg.go(e.key==='ArrowRight'?1:-1);return}
-  if($('#v-words').classList.contains('on')&&!$('#ov').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.closest?.('input,select,textarea')){WP.go(e.key==='ArrowRight'?1:-1);return}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-chopen]')){e.preventDefault();CPF=blankF();location.hash='ch-'+e.target.dataset.chopen;return}
   if(!$('#ov').classList.contains('on'))return;
   if(e.key==='Escape'){closeOv();return}
@@ -1112,7 +1119,7 @@ function renderTracker(){
   $('#tk-body').innerHTML=days.filter(d=>d.past).reverse().map(d=>`<tr class="${d.d===t?'today':''}"><td>${esc(fmtDay(d.d))}${d.d===t?' · today':''}</td><td>${d.words}</td><td>${d.ch}${d.fin.length?` <span class="small muted">(+ ${d.fin.map(c=>esc(c.lv+' Kapitel '+c.ch)).join(', ')})</span>`:''}</td></tr>`).join('');
 }
 
-const VIEWS=['today','chapter','words','practice','prefs','grammar','gtopic'];
+const VIEWS=['today','chapter','practice','prefs','grammar','gtopic'];
 let CPK=null,CPF=blankF(); // chapter shown and its filters
 function renderChapter(){
   const c=CH.find(x=>x.k===CPK);if(!c){location.hash='learn';return}
@@ -1156,22 +1163,17 @@ const CHP=mkPager($('#v-chapter'),$('#v-chapter'),{ // chapters
   next:d=>CH[CH.findIndex(c=>c.k===CPK)+d]?.k,
   html(key){const k=CPK,f=CPF;CPF={...f};CPK=key;renderChapter();const h=$('#v-chapter').innerHTML;CPK=k;CPF=f;renderChapter();return h},
   show(key,scroll){CPK=key;renderChapter();scroll();location.hash='ch-'+key}});
-// Words tab: A1, A2, B1, All
-const barH=()=>$('#lvbar').offsetHeight+safeTop(),topEl=k=>k==='All'?$('#w-all'):$('#t-page');
-const curLv=()=>$('#v-words').classList.contains('on')?'All':S.meta.prefs.lv;
-function topHTML(key){const l=S.meta.prefs.lv;
-  if(key==='All'){WPG=0;renderWords()}else{S.meta.prefs.lv=key;renderToday()}
-  const h=topEl(key).innerHTML;S.meta.prefs.lv=l;if(LVS.includes(key))renderToday();lvMark(curLv());return h}
-function topShow(key,scroll){if(LVS.includes(key)){S.meta.prefs.lv=key;save()}location.hash=key==='All'?'words':'learn';route();scroll(topEl(key))}
-const topPager=(area,page)=>mkPager(area,page,{next:d=>LVX[LVX.indexOf(curLv())+d],min:barH,mark:lvMark,html:topHTML,show:topShow});
-const LVP=topPager($('#v-today'),$('#t-page')),WP=topPager($('#v-words'),$('#w-all'));
+// Words tab: A1, A2, B1
+const barH=()=>$('#lvbar').offsetHeight+safeTop(),lvShow=lv=>{S.meta.prefs.lv=lv;renderToday()};
+const LVP=mkPager($('#v-today'),$('#t-page'),{next:d=>LVS[LVS.indexOf(S.meta.prefs.lv)+d],min:barH,mark:lvMark,
+  html(key){const l=S.meta.prefs.lv;lvShow(key);const h=$('#t-page').innerHTML;lvShow(l);return h},
+  show(key,scroll){lvShow(key);save();scroll()}});
 const rvH=()=>$('#rv-bar').offsetHeight+safeTop();
-const RVP=mkPager($('#v-practice'),$('#rv-page'),{ // Practice: learned words, custom test
-  next:d=>RVT==='learned'?(d>0?'test':null):d<0?'learned':null,min:rvH,mark:rvMark,
-  html(key){if(key==='learned')return learnedHTML();
-    renderRvTest();const h=$('#rv-page').innerHTML;$('#rv-page').innerHTML=learnedHTML();return h},
+const RVP=mkPager($('#v-practice'),$('#rv-page'),{ // Practice: learned words, custom test, all words
+  next:d=>RTABS[RTABS.indexOf(RVT)+d],min:rvH,mark:rvMark,
+  html(key){rvFill(key);return `<div class="on">${$('#p-'+key).innerHTML}</div>`},
   show(key,scroll){RVT=key;renderReview();scroll()}});
-$('#rv-tabs').onclick=e=>{const b=e.target.closest('[data-rvt]');if(b&&b.dataset.rvt!==RVT)RVP.go(b.dataset.rvt==='test'?1:-1,b.dataset.rvt)};
+$('#rv-tabs').onclick=e=>{const b=e.target.closest('[data-rvt]');if(b&&b.dataset.rvt!==RVT)RVP.go(Math.sign(RTABS.indexOf(b.dataset.rvt)-RTABS.indexOf(RVT)),b.dataset.rvt)};
 // ---------- grammar cheat sheet ----------
 let GR=null,GLV='A1',GK=null; // topics by level, level shown, topic open
 let EV=false;const EVLV={false:'A1',true:'A1'}; // the Grammar and Everyday tabs share one view: EV = Everyday is shown, EVLV = the level each tab was left on
@@ -1221,14 +1223,15 @@ function firstGuide(){let seen=false;try{seen=!!localStorage.getItem(GKEY)}catch
   const end=ok=>{if(x0===null)return;x0=null;if(!on)return;tr.classList.remove('drag');guideGo(GI+(ok&&dx<-50?1:ok&&dx>50?-1:0))};
   v.addEventListener('pointerup',()=>end(true));v.addEventListener('pointercancel',()=>end(false));
 }
-function route(){let h=location.hash.slice(1);if(h==='learn')h='today';if(h==='review')h='practice'; // its old address
+function route(){let h=location.hash.slice(1);if(h==='learn')h='today';
+  if(h==='review'||h==='words'){if(h==='words')RVT='all';h='practice';try{history.replaceState(null,'','#practice')}catch(e){location.hash='practice'}} // their old addresses
   if(h.startsWith('ch-')){const k=h.slice(3);if(CH.some(c=>c.k===k)){if(k!==CPK)window.scrollTo(0,0);CPK=k;h='chapter'}}
   if(h.startsWith('g-')){const k=h.slice(2);if(k!==GK)window.scrollTo(0,0);GK=k;setEv(k[3]==='E');GLV=k.slice(0,2);h='gtopic'}
   if(h==='grammar'||h==='everyday'){setEv(h==='everyday');h='grammar'}
   const v=VIEWS.includes(h)?h:'today';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
-  $('#lvbar').style.display=['today','words'].includes(v)?'':'none';const nv=['chapter','words'].includes(v)?'today':['grammar','gtopic'].includes(v)?(EV?'everyday':'grammar'):v;document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderView(v)}
-function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='practice')renderReview();else if(v==='words'){lvMark('All');renderWords()}else renderPrefs()}
+  $('#lvbar').style.display=v==='today'?'':'none';const nv=v==='chapter'?'today':['grammar','gtopic'].includes(v)?(EV?'everyday':'grammar'):v;document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderView(v)}
+function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='practice')renderReview();else renderPrefs()}
 function renderAll(){route()}
 window.addEventListener('hashchange',route);
 {const App=window.Capacitor?.Plugins?.App;if(App&&window.Capacitor.isNativePlatform?.())App.addListener('backButton',({canGoBack})=>{
@@ -1237,12 +1240,14 @@ window.addEventListener('hashchange',route);
   const h=location.hash.slice(1);if(h&&h!=='learn'&&h!=='today'){if(canGoBack)history.back();else location.hash='learn';return}
   App.minimizeApp?App.minimizeApp():App.exitApp()})}
 $('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();location.hash=a.getAttribute('href').slice(1);route();window.scrollTo(0,0)}});
-$('#t-lv').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const cur=curLv(),d=LVX.indexOf(b.dataset.lv)-LVX.indexOf(cur);if(d)(cur==='All'?WP:LVP).go(Math.sign(d),b.dataset.lv)};
+$('#t-lv').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const d=LVS.indexOf(b.dataset.lv)-LVS.indexOf(S.meta.prefs.lv);if(d)LVP.go(Math.sign(d),b.dataset.lv)};
 if($('#t-next'))$('#t-next').onclick=()=>{const pool=CH.filter(c=>c.lv===(S.meta.prefs.lv||'A1')).flatMap(c=>chWords(c.k));if(!pool.length)return;let w;do{w=pool[Math.random()*pool.length|0]}while(pool.length>1&&w===lastWOM);lastWOM=w;showWOM(w)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#v-today').classList.contains('on')&&!$('#ov').classList.contains('on'))renderToday()});
 for(const [id,k] of [['#c-pos','pos'],['#c-top','tp'],['#c-fq','fq']])$(id).onchange=e=>{CPF[k]=e.target.value;renderChapter()};
 let cqt;$('#c-q').oninput=e=>{CPF.q=e.target.value;clearTimeout(cqt);cqt=setTimeout(renderChapter,150)};
-const wReset=()=>{WPG=0;renderWords()};for(const [id,k] of [['#w-ch','ch'],['#w-pos','pos'],['#w-top','tp'],['#w-fq','fq']])$(id).onchange=e=>{WF[k]=e.target.value;wReset()};let qt;$('#w-q').oninput=e=>{WF.q=e.target.value;clearTimeout(qt);qt=setTimeout(wReset,150)};
+for(const [p,F,draw] of [['w',WF,()=>{WPG=0;renderWords()}],['l',LF,()=>{RPG=0;renderLearned()}]]){let t; // filters of All words and Learned words
+  for(const [id,k] of [['ch','ch'],['pos','pos'],['top','tp'],['fq','fq']])$(`#${p}-${id}`).onchange=e=>{F[k]=e.target.value;draw()};
+  $(`#${p}-q`).oninput=e=>{F.q=e.target.value;clearTimeout(t);t=setTimeout(draw,150)}}
 bindPrefs();route();
 
 // ---------- load vocabulary ----------
