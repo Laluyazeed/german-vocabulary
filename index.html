@@ -194,30 +194,10 @@ tr.click{cursor:pointer}
 .chhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 .chhead h2{font:800 clamp(28px,4.5vw,42px)/1.1 Figtree,sans-serif}
 .back{background:none;padding:0;min-height:40px;color:var(--blue);font-weight:700}
-.otherbox{margin:4px 0 6px}
-.obar{display:flex;gap:12px;align-items:center}
-.otherbox .lnk{background:none;padding:0;min-height:36px;color:var(--blue);font-weight:600}
-.ochecks{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
-.ochecks label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer;font-size:15px}
-.ochecks input{width:18px;height:18px;min-height:0}
 .grp{font-size:16px;margin:18px 0 0;padding:6px 4px;border-bottom:2px solid var(--line)}
 .cpnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .pn{display:flex;gap:8px}.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue2);color:var(--ink);font-weight:600;text-decoration:none;font-size:15px}
 .pnb{justify-content:space-between;margin-top:18px}.pnb a{flex:1 1 0;justify-content:center}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
-.chips button{min-height:40px;padding:0 14px;border-radius:999px;background:var(--blue2);font-size:15px}
-.chips button[aria-pressed=true]{background:var(--blue);color:#fff}
-#cp-chips{flex-wrap:nowrap}
-#cp-chips .cn{opacity:.75}
-@media(max-width:600px){
- #cp-chips{gap:4px}
- #cp-chips button{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;padding:4px 4px;min-height:48px;border-radius:12px;font-size:13px;line-height:1.15;letter-spacing:-.1px}
- #cp-chips .cn{font-size:11px;font-weight:500}
- #cp-chips button{padding-inline:2px}
-}
-@media(max-width:385px){
- #cp-chips{gap:3px}#cp-chips button{font-size:11px}
-}
 #v-chapter,#v-today,#v-words,#v-grammar,#v-gtopic,#v-review{touch-action:pan-y}
 #v-words{min-height:70vh}#w-page{display:flow-root}#w-title{font:800 24px/1.2 Figtree,sans-serif;margin:0 0 4px}
 #w-all{display:flow-root}.chghost .chstrip{position:static}
@@ -271,8 +251,13 @@ tr.click{cursor:pointer}
   <div class="cpnav"><button class="back" onclick="location.hash='learn'">← All chapters</button></div>
   <div class="chhead"><div><div class="muted" id="cp-lv"></div><h2 id="cp-title"></h2></div></div>
   <p class="muted" id="cp-sub"></p>
-  <div class="chips" id="cp-chips" role="group" aria-label="Filter by word type"></div>
-  <div class="otherbox" id="cp-other"></div>
+  <div class="filters">
+    <select id="c-pos" aria-label="Word type"></select>
+    <select id="c-top" aria-label="Topic"></select>
+    <select id="c-fq" aria-label="Frequency"></select>
+    <input id="c-q" type="search" placeholder="Search German or English" aria-label="Search">
+  </div>
+  <div class="muted small" id="cp-count"></div>
   <div id="cp-list"></div>
 </section>
 
@@ -682,15 +667,21 @@ function pagerHTML(cur,pages,at){if(pages<2)return '';
   let h=`<button data-${at}="${cur-1}" ${cur===0?'disabled':''} aria-label="Previous page">←</button>`,last=-1;
   for(const i of nums){if(i-last>1)h+='<span class="gap">…</span>';h+=`<button data-${at}="${i}" ${i===cur?'aria-current="page"':''}>${i+1}</button>`;last=i}
   return h+`<button data-${at}="${cur+1}" ${cur===pages-1?'disabled':''} aria-label="Next page">→</button>`}
+const POS_FILTER=['noun','verb','reg','irr','sep','adjective','adverb','preposition','pronoun','article','conjunction','numeral','particle','question word','interjection','greeting / expression','expression','abbreviation','word part'];
+const blankF=()=>({pos:'',tp:'',fq:'',q:''}); // word type, topic, frequency, search text
+function filterOpts(ws,f){ // options with the number of words each one has in ws; a choice that ws has no words for is dropped
+  const n=(o,k)=>{if(k)o[k]=(o[k]||0)+1},tp={},fq={},pos=posCount(ws);for(const w of ws){n(tp,w.tp);n(fq,w.fq)}
+  if(!pos[f.pos])f.pos='';if(!tp[f.tp])f.tp='';if(!fq[f.fq])f.fq='';
+  const mk=(all,keys,c,lab,cur)=>`<option value="">${all}</option>`+keys.filter(k=>c[k]).map(k=>`<option value="${k}" ${String(k)===cur?'selected':''}>${esc(lab(k))} (${c[k]})</option>`).join('');
+  return {pos:mk('All word types',POS_FILTER,pos,p=>({sep:'separable verb',reg:'regular verb',irr:'irregular verb'}[p]||p),f.pos),
+    tp:mk('All topics',Object.keys(TOPICS).sort((a,b)=>TOPICS[a].localeCompare(TOPICS[b])),tp,k=>TOPICS[k],f.tp),
+    fq:mk('All frequencies',[4,3,2,1],fq,k=>FREQ[k],f.fq)}}
+function filterWords(ws,f){const q=f.q.trim().toLowerCase();
+  return ws.filter(w=>(!q||(w.de+' '+w.en).toLowerCase().includes(q))&&(!f.pos||posIs(w,f.pos))&&(!f.tp||w.tp===f.tp)&&(!f.fq||String(w.fq)===f.fq))}
 function renderWords(){
-  const k=WCH,q=$('#w-q').value.trim().toLowerCase(),f='',pf=$('#w-pos').value,tf=$('#w-top').value,ff=$('#w-fq').value;
+  const k=WCH;
   $('#w-title').textContent=k==='*'?'All chapters':CH.find(c=>c.k===k).title;
-  let list=k==='*'?W:chWords(k);
-  if(q)list=list.filter(w=>(w.de+' '+w.en).toLowerCase().includes(q));
-  if(pf)list=list.filter(w=>posIs(w,pf));
-  if(tf)list=list.filter(w=>w.tp===tf);
-  if(ff)list=list.filter(w=>String(w.fq)===ff);
-  if(f)list=list.filter(w=>{const s=S.w[w.id];if(f==='new')return !learned(w.id);if(f==='weak')return s&&s[4]>=2;return learned(w.id)});
+  const list=filterWords(k==='*'?W:chWords(k),{pos:$('#w-pos').value,tp:$('#w-top').value,fq:$('#w-fq').value,q:$('#w-q').value});
   const pages=Math.max(1,Math.ceil(list.length/WPS));if(WPG>=pages)WPG=pages-1;
   const shown=list.slice(WPG*WPS,WPG*WPS+WPS);
   $('#w-count').textContent=list.length?`${list.length} word${list.length===1?'':'s'}${pages>1?` · showing ${WPG*WPS+1}–${WPG*WPS+shown.length}`:''}`:'No words match';
@@ -1072,9 +1063,7 @@ document.addEventListener('click',e=>{
   const sp=e.target.closest('[data-say]');if(sp){e.stopPropagation();e.preventDefault();say(sp.dataset.say,sp.dataset.wid);return}
   const pgb=e.target.closest('[data-wpg]');if(pgb&&!pgb.disabled){WPG=+pgb.dataset.wpg;renderWords();$('#w-count').scrollIntoView({block:'start'});return}
   const rpg=e.target.closest('[data-rpg]');if(rpg&&!rpg.disabled){RPG=+rpg.dataset.rpg;renderReview();window.scrollTo(0,0);return}
-  const cf=e.target.closest('[data-cpf]');if(cf){CPF=cf.dataset.cpf;renderChapter();return}
-  const ca=e.target.closest('[data-cpo]');if(ca){CPO=ca.dataset.cpo==='all'?null:[];renderChapter();return}
-  const co=e.target.closest('[data-chopen]');if(co&&!e.target.closest('button')){CPF='';location.hash='ch-'+co.dataset.chopen;window.scrollTo(0,0);return}
+  const co=e.target.closest('[data-chopen]');if(co&&!e.target.closest('button')){CPF=blankF();location.hash='ch-'+co.dataset.chopen;window.scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a){const act=a.dataset.act;
     if(act==='learn')startSession('learn',a.dataset.k);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')pickTest(+a.dataset.t,a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}else if(act==='test-go')startTest(+a.dataset.t,a.dataset.k,a.dataset.p||'');
     else if(act==='ahead'){const b=currentBlock();S.meta.unlock[b]=today();save();renderAll()}return}
@@ -1089,16 +1078,12 @@ document.addEventListener('click',e=>{
   const u=e.target.closest('[data-u]');if(u){const ti=u.dataset.tgt?$('#'+u.dataset.tgt):$('#ti');if(ti){const p=ti.selectionStart??ti.value.length;ti.value=ti.value.slice(0,p)+u.dataset.u+ti.value.slice(ti.selectionEnd??p);ti.focus();ti.selectionStart=ti.selectionEnd=p+1}return}
   const tr=e.target.closest('tr[data-id]');if(tr){wordModal(tr.dataset.id)}
 });
-document.addEventListener('change',e=>{const t=e.target.closest?.('[data-cpot]');if(!t)return;
-  const all=[...document.querySelectorAll('[data-cpot]')].map(x=>x.dataset.cpot);
-  let cur=CPO?CPO.slice():POS_ORDER.slice();if(t.checked){if(!cur.includes(t.dataset.cpot))cur.push(t.dataset.cpot)}else cur=cur.filter(p=>p!==t.dataset.cpot);
-  CPO=POS_ORDER.every(p=>['noun','verb','sep','adjective'].includes(p)||cur.includes(p))?null:cur;renderChapter()});
 document.addEventListener('keydown',e=>{
   if($('#v-chapter').classList.contains('on')&&!$('#ov').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.closest?.('input,select,textarea')){const i=CH.findIndex(c=>c.k===CPK),x=CH[i+(e.key==='ArrowRight'?1:-1)];if(x)CHP.go(e.key==='ArrowRight'?1:-1);return}
   if($('#v-today').classList.contains('on')&&!$('#ov').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){LVP.go(e.key==='ArrowRight'?1:-1);return}
   for(const [v,pg] of [['#v-grammar',GP],['#v-gtopic',GTP],['#v-review',RVP]])if(!e.target.closest?.('input,select')&&$(v).classList.contains('on')&&!$('#ov').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){pg.go(e.key==='ArrowRight'?1:-1);return}
   if($('#v-words').classList.contains('on')&&!$('#ov').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.closest?.('input,select,textarea')){WP.go(e.key==='ArrowRight'?1:-1);return}
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-chopen]')){e.preventDefault();CPF='';location.hash='ch-'+e.target.dataset.chopen;return}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-chopen]')){e.preventDefault();CPF=blankF();location.hash='ch-'+e.target.dataset.chopen;return}
   if(!$('#ov').classList.contains('on'))return;
   if(e.key==='Escape'){closeOv();return}
   if(TEST&&!TEST.answered&&TEST.qs[TEST.i]?.type!=='verb3'&&['1','2','3','4'].includes(e.key)){document.querySelector(`.qopts [data-o="${+e.key-1}"]`)?.click();return}
@@ -1136,23 +1121,17 @@ function renderTracker(){
 }
 
 const VIEWS=['today','chapter','words','review','prefs','grammar','gtopic'];
-let CPK=null,CPF='',CPO=null; // CPO: word types ticked under Other (null = all)
+let CPK=null,CPF=blankF(); // chapter shown and its filters
 function renderChapter(){
   const c=CH.find(x=>x.k===CPK);if(!c){location.hash='learn';return}
-  const ws=chWords(c.k),n=ws.length,l=ws.filter(w=>learned(w.id)).length,cnt=posCount(ws);
+  const ws=chWords(c.k),n=ws.length,l=ws.filter(w=>learned(w.id)).length;
   $('#cp-lv').textContent=`${c.lv} · Kapitel ${c.ch}`;$('#cp-title').textContent=c.title;
   $('#cp-sub').textContent=`${n} words · ${l} learned`;
-  const MAIN=['noun','verb','sep','adjective'],isOther=w=>!MAIN.includes(w.pos),nOther=ws.filter(isOther).length;
-  const chips=[['','All',n],...MAIN.filter(p=>cnt[p]).map(p=>[p,p==='sep'?'Separable':POS_PLURAL[p],cnt[p]]),...(nOther?[['other','Other',nOther]]:[])];
-  if(!chips.some(c=>c[0]===CPF))CPF='';
-  $('#cp-chips').innerHTML=chips.map(([p,lab,k])=>`<button data-cpf="${p}" aria-pressed="${CPF===p}"><span>${esc(lab)}</span> <span class="cn">${k}</span></button>`).join('');
-  const tbl=rows=>`<table class="wtab">${$('#w-table thead').outerHTML}<tbody>${rows}</tbody></table>`;
-  const oTypes=POS_ORDER.filter(p=>!MAIN.includes(p)&&cnt[p]),on=p=>!CPO||CPO.includes(p);
-  $('#cp-other').innerHTML=CPF==='other'?`<div class="obar"><span class="small muted">Show:</span><button class="lnk" data-cpo="all">All</button><button class="lnk" data-cpo="none">None</button></div><div class="ochecks">${oTypes.map(p=>`<label><input type="checkbox" data-cpot="${p}" ${on(p)?'checked':''}> ${esc(POS_PLURAL[p])} <span class="muted small">${cnt[p]}</span></label>`).join('')}</div>`:'';
-  if(CPF==='other'){ // ticked small word types, grouped under a heading each
-    const shown=oTypes.filter(on);
-    $('#cp-list').innerHTML=shown.length?tbl(shown.map(p=>`<tr class="wgrp"><td colspan="8">${esc(POS_PLURAL[p])} <span class="muted small">${cnt[p]}</span></td></tr>`+ws.filter(w=>w.pos===p).map(wordRow).join('')).join('')):'<p class="muted">Tick at least one word type above.</p>';
-  }else $('#cp-list').innerHTML=tbl((CPF?ws.filter(w=>posIs(w,CPF)):ws).map(wordRow).join(''));
+  const o=filterOpts(ws,CPF),qi=$('#c-q');$('#c-pos').innerHTML=o.pos;$('#c-top').innerHTML=o.tp;$('#c-fq').innerHTML=o.fq;
+  if(qi.value!==CPF.q)qi.value=CPF.q;qi.setAttribute('value',CPF.q);
+  const list=filterWords(ws,CPF);
+  $('#cp-count').textContent=!list.length?'No words match':list.length<n?`${list.length} word${list.length===1?'':'s'}`:'';
+  $('#cp-list').innerHTML=list.length?`<table class="wtab">${$('#w-table thead').outerHTML}<tbody>${list.map(wordRow).join('')}</tbody></table>`:'';
 }
 // ---- swipeable pages: the neighbouring page slides in beside the current one ----
 // area = where a swipe can start, page = what slides; o.next(dir) = neighbour or null, o.html(key) = its content, o.show(key) = switch to it
@@ -1183,7 +1162,7 @@ function mkPager(area,page,o){
 }
 const CHP=mkPager($('#v-chapter'),$('#v-chapter'),{ // chapters
   next:d=>CH[CH.findIndex(c=>c.k===CPK)+d]?.k,
-  html(key){const k=CPK,f=CPF;CPK=key;renderChapter();const h=$('#v-chapter').innerHTML;CPK=k;CPF=f;renderChapter();return h},
+  html(key){const k=CPK,f=CPF;CPF={...f};CPK=key;renderChapter();const h=$('#v-chapter').innerHTML;CPK=k;CPF=f;renderChapter();return h},
   show(key,scroll){CPK=key;renderChapter();scroll();location.hash='ch-'+key}});
 // Words tab: A1, A2, B1, All, Recall. Swiping past All goes on through its chapters, and after the last one to Recall.
 const barH=()=>$('#lvbar').offsetHeight+safeTop(),isTop=k=>LVX.includes(k),topEl=k=>k==='All'?$('#w-all'):k==='Review'?$('#rv-root'):$('#t-page');
@@ -1275,6 +1254,8 @@ $('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!e.ctr
 $('#t-lv').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const cur=curLv(),d=LVX.indexOf(b.dataset.lv)-LVX.indexOf(cur);if(d)(cur==='All'?WP:cur==='Review'?RVP:LVP).go(Math.sign(d),b.dataset.lv)};
 if($('#t-next'))$('#t-next').onclick=()=>{const pool=CH.filter(c=>c.lv===(S.meta.prefs.lv||'A1')).flatMap(c=>chWords(c.k));if(!pool.length)return;let w;do{w=pool[Math.random()*pool.length|0]}while(pool.length>1&&w===lastWOM);lastWOM=w;showWOM(w)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#v-today').classList.contains('on')&&!$('#ov').classList.contains('on'))renderToday()});
+for(const [id,k] of [['#c-pos','pos'],['#c-top','tp'],['#c-fq','fq']])$(id).onchange=e=>{CPF[k]=e.target.value;renderChapter()};
+let cqt;$('#c-q').oninput=e=>{CPF.q=e.target.value;clearTimeout(cqt);cqt=setTimeout(renderChapter,150)};
 const wReset=()=>{WPG=0;renderWords()};$('#w-strip').onclick=e=>{const b=e.target.closest('[data-wch]');if(!b)return;const d=WKEYS.indexOf(b.dataset.wch)-WKEYS.indexOf(WCH);if(d)WP.go(Math.sign(d),b.dataset.wch);else wMark(WCH,true)};$('#w-pos').onchange=wReset;$('#w-top').onchange=wReset;$('#w-fq').onchange=wReset;let qt;$('#w-q').oninput=()=>{clearTimeout(qt);qt=setTimeout(wReset,150)};
 bindPrefs();renderWordsSel();route();
 
@@ -1288,10 +1269,7 @@ bindPrefs();renderWordsSel();route();
     for(const w of W){BY[w.id]=w;const k=w.lv+'-'+String(w.ch).padStart(2,'0');w.no=(BYCH[k]||(BYCH[k]=[])).push(w)} // w.no = place of the word in its chapter (words.json order: most used first)
     if(!pulled)syncEl.textContent=DB?'Connecting to your account…':'Progress is saved on this device';
     if(!pulled&&!window.claude?.use)syncMsg('Progress is saved on this device');
-    {const c=posCount(W);const order=['noun','verb','reg','irr','sep','adjective','adverb','preposition','pronoun','article','conjunction','numeral','particle','question word','interjection','greeting / expression','expression','abbreviation','word part'];
-     $('#w-pos').innerHTML='<option value="">All word types</option>'+order.filter(p=>c[p]).map(p=>`<option value="${p}">${{sep:'separable verb',reg:'regular verb',irr:'irregular verb'}[p]||p} (${c[p]})</option>`).join('')}
-    {const c={};for(const w of W)if(w.tp)c[w.tp]=(c[w.tp]||0)+1;{const c={};for(const w of W)if(w.fq)c[w.fq]=(c[w.fq]||0)+1;$('#w-fq').innerHTML='<option value="">All frequencies</option>'+[4,3,2,1].filter(k=>c[k]).map(k=>`<option value="${k}">${FREQ[k]} (${c[k]})</option>`).join('')}
-    $('#w-top').innerHTML='<option value="">All topics</option>'+Object.keys(TOPICS).filter(k=>c[k]).sort((a,b)=>TOPICS[a].localeCompare(TOPICS[b])).map(k=>`<option value="${k}">${esc(TOPICS[k])} (${c[k]})</option>`).join('')}
+    {const o=filterOpts(W,blankF());$('#w-pos').innerHTML=o.pos;$('#w-top').innerHTML=o.tp;$('#w-fq').innerHTML=o.fq}
     renderAll();
     Promise.race([READY,new Promise(ok=>setTimeout(ok,4000))]).then(firstGuide);
     fetch('pron.json').then(r=>r.json()).then(j=>{PRON=j}).catch(()=>{});
