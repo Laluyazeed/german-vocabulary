@@ -228,7 +228,11 @@ tr.click{cursor:pointer}
 .chstrip::-webkit-scrollbar{display:none}
 .chstrip button{flex:0 0 auto;width:var(--itw);min-height:48px;padding:0 4px;background:none;border-radius:0;border-bottom:4px solid transparent;color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap;transition:color .2s,border-color .2s}
 .chstrip button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--blue);font-weight:800;font-size:17px}
-#v-today,#v-grammar,#v-gtopic,#v-review{min-height:70vh}#rv-root{display:flow-root}#g-page{display:flow-root}#g-sub{margin-top:0}#t-page{display:flow-root}#t-sub{margin-top:0}
+#v-today,#v-grammar,#v-gtopic,#v-review{min-height:70vh}#rv-root,#rv-page{display:flow-root}
+#rv-bar{position:sticky;top:var(--lvh,57px);z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:14px}#rv-bar button{font-size:16px;min-height:48px}
+.rvtop{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.rvtop p{margin:0}.rvtop b{font-size:20px}
+@media(max-width:700px){.rvtop button{width:100%;min-height:52px;font-size:17px}}
+#g-page{display:flow-root}#g-sub{margin-top:0}#t-page{display:flow-root}#t-sub{margin-top:0}
 #lvbar,#v-grammar .lvhead{margin-bottom:14px;border-bottom:1px solid var(--line);position:sticky;top:var(--st);z-index:3;background:var(--bg);padding:0}
 .lvtabs{position:relative;display:grid;width:100%;max-width:620px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .lvtabs button{background:none;padding:0;min-height:52px;border-radius:0;font-weight:800;font-size:18px;color:var(--mute)}
@@ -300,7 +304,9 @@ tr.click{cursor:pointer}
 .field label{font-weight:600;font-size:15px}
 .lvbar{display:grid;grid-template-columns:44px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0}
 </style>
-<section class="view" id="v-review"><div id="rv-root"></div></section>
+<section class="view" id="v-review"><div id="rv-root">
+  <div class="lvhead" id="rv-bar"><div class="lvtabs" style="--n:2" id="rv-tabs" role="group" aria-label="Recall"><button data-rvt="learned">Learned words</button><button data-rvt="test">Test</button><i aria-hidden="true"></i></div></div>
+  <div id="rv-page"></div></div></section>
 
 <section class="view" id="v-prefs">
   <div class="pgrid">
@@ -486,12 +492,12 @@ tr.click{cursor:pointer}
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1"></div><div class="gd-c">Hallo!<small>Hello!</small></div></div>
       <h2>Willkommen!</h2><p>Learn the words of Netzwerk neu A1, A2 and B1, one chapter at a time.</p><p class="muted">Swipe left to see how it works.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-lv"><span>A1</span><span>A2</span><span>B1</span><i></i></div><div class="gd-pages"><div>A1 chapters</div><div>A2 chapters</div></div><div class="gd-dot gd-swipe"></div></div>
-      <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2, B1 and All. Tap <b>Recall</b> to test yourself.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
+      <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2, B1 and All. Tap <b>Recall</b> to revise the words you have learned.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">Kapitel 1: Guten Tag!<span><em>Learn</em><em>Test</em></span></div><div class="gd-row" style="top:122px">Kapitel 2: Freunde<span><em>Learn</em><em>Test</em></span></div><div class="gd-dot gd-tap" style="top:16px;left:62%"></div></div>
       <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Test</b> checks them with multiple-choice questions.</p><p>Tap the chapter itself to see all its words, then swipe to the next chapter.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1">die Katze</div><div class="gd-c gd-fly">der Hund<small>dog</small></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
-    <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>All</b>In the Words tab: the full word list, with search.</li><li><b>Recall</b>In the Words tab: test yourself on any chapters you choose.</li><li><b>Grammar</b>Look up the rules, topic by topic.</li><li><b>Everyday</b>Phrases and dialogues for daily life.</li><li><b>Settings</b>Change how many words you get per round, turn sound on, or see this guide again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
+    <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>All</b>In the Words tab: the full word list, with search.</li><li><b>Recall</b>In the Words tab: revise the words you have learned, or test yourself on any chapters.</li><li><b>Grammar</b>Look up the rules, topic by topic.</li><li><b>Everyday</b>Phrases and dialogues for daily life.</li><li><b>Settings</b>Change how many words you get per round, turn sound on, or see this guide again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
   </div></div>
   <div class="gd-dots" id="gd-dots" aria-hidden="true"></div>
   <div class="gd-foot"><button class="pri" id="gd-next">Next</button></div>
@@ -516,7 +522,7 @@ let W=[],BY={},BYCH={};
 // ---------- state ----------
 const LS='wortschatz.v1';
 const blankMeta=()=>({ts:0,start:today(),chDone:{},unlock:{0:today()},done:{},tests:{},prefs:{dir:'de',batch:10,qn:10,pass:70,audio:false},log:{}});
-let S={meta:blankMeta(),w:{}}; // w[id]=[strength 0-9,unused,reviews,correct,wrong,last]
+let S={meta:blankMeta(),w:{}}; // w[id]=[strength 0-9,-(last revise cycle),reviews,correct,wrong,last]
 try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);S.meta=Object.assign(blankMeta(),o.meta);S.meta.prefs=Object.assign(blankMeta().prefs,o.meta?.prefs);S.w=o.w||{}}}catch(e){}
 const dirty=new Set();
 function save(chKeys){S.meta.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}dirty.add('meta');(chKeys||[]).forEach(k=>dirty.add(k));schedulePush()}
@@ -671,6 +677,11 @@ function wMark(k,smooth){const st=$('#w-strip');let on=null;st.querySelectorAll(
   if(on)st.scrollTo({left:on.offsetLeft-(st.clientWidth-on.offsetWidth)/2,behavior:smooth&&!RM()?'smooth':'instant'})}
 const wordRow=w=>{const s=S.w[w.id];return `<tr class="click" data-id="${esc(w.id)}"><td><span class="wno">${w.no}</span> <b>${deHead(w)}</b></td><td><span class="pos">${esc(posLabel(w))}</span>${w.pos==='verb'?` <span class="pos">${isIrr(w)?'irregular':'regular'}</span>`:''}</td><td>${w.tp?`<span class="pos tpc">${esc(TOPICS[w.tp])}</span>`:''}</td><td>${fqHTML(w)}</td><td>${esc(w.en)}</td><td>${formsShort(w)}</td><td>${s?s[2]:0}</td><td class="dots">${s?strength(s):''}</td></tr>`}; // one word in the All list and in a chapter; a tap opens wordModal
 const WPS=100;let WPG=0; // words per page, current page
+function pagerHTML(cur,pages,at){if(pages<2)return '';
+  const nums=[...new Set([0,cur-1,cur,cur+1,pages-1])].filter(i=>i>=0&&i<pages).sort((a,b)=>a-b);
+  let h=`<button data-${at}="${cur-1}" ${cur===0?'disabled':''} aria-label="Previous page">←</button>`,last=-1;
+  for(const i of nums){if(i-last>1)h+='<span class="gap">…</span>';h+=`<button data-${at}="${i}" ${i===cur?'aria-current="page"':''}>${i+1}</button>`;last=i}
+  return h+`<button data-${at}="${cur+1}" ${cur===pages-1?'disabled':''} aria-label="Next page">→</button>`}
 function renderWords(){
   const k=WCH,q=$('#w-q').value.trim().toLowerCase(),f='',pf=$('#w-pos').value,tf=$('#w-top').value,ff=$('#w-fq').value;
   $('#w-title').textContent=k==='*'?'All chapters':CH.find(c=>c.k===k).title;
@@ -683,12 +694,7 @@ function renderWords(){
   const pages=Math.max(1,Math.ceil(list.length/WPS));if(WPG>=pages)WPG=pages-1;
   const shown=list.slice(WPG*WPS,WPG*WPS+WPS);
   $('#w-count').textContent=list.length?`${list.length} word${list.length===1?'':'s'}${pages>1?` · showing ${WPG*WPS+1}–${WPG*WPS+shown.length}`:''}`:'No words match';
-  const pager=()=>{if(pages<2)return '';
-    const nums=[...new Set([0,WPG-1,WPG,WPG+1,pages-1])].filter(i=>i>=0&&i<pages).sort((a,b)=>a-b);
-    let h=`<button data-wpg="${WPG-1}" ${WPG===0?'disabled':''} aria-label="Previous page">←</button>`,last=-1;
-    for(const i of nums){if(i-last>1)h+='<span class="gap">…</span>';h+=`<button data-wpg="${i}" ${i===WPG?'aria-current="page"':''}>${i+1}</button>`;last=i}
-    return h+`<button data-wpg="${WPG+1}" ${WPG===pages-1?'disabled':''} aria-label="Next page">→</button>`};
-  $('#w-pager').innerHTML=pager();
+  $('#w-pager').innerHTML=pagerHTML(WPG,pages,'wpg');
   $('#w-table').classList.toggle('nonum',k==='*'); // numbers belong to a chapter, so none in All words
   $('#w-body').innerHTML=shown.map(wordRow).join('');
 }
@@ -713,12 +719,16 @@ function bindPrefs(){
 let SES=null,MISSED=[]; // MISSED = words answered wrong in the last test
 function startSession(kind,k){
   let q=[];
-  if(kind==='missed'){q=W.filter(w=>MISSED.includes(w)).map(w=>({w,mode:'recall'}))}
+  let base=0;
+  if(kind==='revise'){const l=learnedWords();let left=l.filter(w=>!revised(w));if(!left.length&&l.length){S.meta.cyc=cyc()+1;left=l}
+    shuffle(left=[...left]);if(left.length>1&&left[0].id===S.meta.rvLast)left.push(left.shift()); // a new cycle never starts with the word just seen
+    base=l.length-left.length;q=left.map(w=>({w,mode:'recall'}))}
+  else if(kind==='missed'){q=W.filter(w=>MISSED.includes(w)).map(w=>({w,mode:'recall'}))}
   else{const ws=nextNew(S.meta.prefs.batch,k);
     // learning round: see each word, then recall it later in the round (spaced inside the session)
     ws.forEach(w=>q.push({w,mode:'intro'}));}
   if(!q.length){renderToday();return}
-  SES={kind,k,q,i:0,total:q.length,seen:0,flipped:false,fresh:new Set(),words:q.filter(x=>x.mode==='intro').map(x=>x.w.id)};
+  SES={kind,k,q,base,i:0,total:q.length,seen:0,flipped:false,fresh:new Set(),words:q.filter(x=>x.mode==='intro').map(x=>x.w.id)};
   if(kind==='learn'){ // interleave: intro 3 words, then start recalling
     const intro=q;SES.q=[];intro.forEach((it,i)=>{SES.q.push(it);if(i>=2)SES.q.push({w:intro[i-2].w,mode:'recall',learn:1,step:1})});
     for(let i=Math.max(0,intro.length-2);i<intro.length;i++)SES.q.push({w:intro[i].w,mode:'recall',learn:1,step:1});
@@ -781,7 +791,7 @@ function enableSwipe(){
 function drawBar(){
   const it=SES.q[SES.i];if(!it)return;const gr=$('#gr');if(!gr)return;
   const canForgot=SES.flipped&&it.mode!=='intro'&&!it.applied;const ok=it.ok===undefined?true:it.ok;
-  gr.innerHTML=(canForgot?`<div class="small muted" style="margin-top:10px">${esc(nextInfo(it,ok))}</div><div style="text-align:center">${ok?'<button id="forgot" class="lnk" style="color:var(--bad)">I didn’t remember it — show it again soon</button>':'<button id="forgot" class="lnk" style="color:var(--blue)">Undo — I did remember it</button>'}</div>`:'')+
+  gr.innerHTML=(canForgot?`<div class="small muted" style="margin-top:10px">${esc(nextInfo(it,ok))}</div><div style="text-align:center">${ok?'<button id="forgot" class="lnk" style="color:var(--bad)">I didn’t remember it'+(SES.kind==='revise'?'':' — show it again soon')+'</button>':'<button id="forgot" class="lnk" style="color:var(--blue)">Undo — I did remember it</button>'}</div>`:'')+
     `<div class="grades deckbar"><button id="pv" aria-label="Previous card" ${SES.i<=0?'disabled':''}>←</button><button class="pri" id="show">${SES.flipped?'Hide details':'Show meaning'}<span class="kbd"> (Space)</span></button><button id="nx" aria-label="Next card">→</button></div>`;
   $('#pv').onclick=deckBack;$('#nx').onclick=deckFwd;$('#show').onclick=()=>flip();
   const f=$('#forgot');if(f)f.onclick=()=>{it.ok=!ok;drawBar()};
@@ -790,11 +800,11 @@ function showCard(how){
   const it=SES.q[SES.i];if(!it){endSession();return}
   const w=it.w,c=chOf(w),s=S.w[w.id],side=it.mode==='intro'?'de':dirFor(it);SES.flipped=false;if(hasClip(w.id))loadAud(w.id);$('#ov').scrollTop=0;
   if(SES.kind==='learn'){const N=SES.words.length,d=SES.words.filter(id=>learned(id)).length;$('#ov-bar').style.width=(d/N*100)+'%';$('#ov-n').textContent=`${d} / ${N} words learned`}
-  else{$('#ov-bar').style.width=(SES.i/SES.q.length*100)+'%';$('#ov-n').textContent=`${SES.i+1} / ${SES.q.length}`}
+  else{const n=SES.base+SES.i,N=SES.base+SES.q.length;$('#ov-bar').style.width=(n/N*100)+'%';$('#ov-n').textContent=SES.kind==='revise'?`${n} / ${N} words revised`:`${n+1} / ${N}`}
   const face=FACE=x=>{const v=x.w,k=chOf(v),z=S.w[v.id];return `<span class="tag">${k.lv} · Kap. ${k.ch} · Nr. ${v.no}<br>revisited ${z?z[2]:0}×</span><span class="pos postag">${esc(posLabel(v))}</span><div class="fcin">${cardFront(v,x.mode==='intro'?'de':dirFor(x))}`};
   const under=SES.q.slice(SES.i+1,SES.i+4).map((x,j)=>`<div class="ix fc under u${j+1}" aria-hidden="true" inert>${face(x)}</div></div>`).reverse().join('');
   const lead=it.mode==='intro'?'New word':(it.learn?'Do you remember it?':'Practice');
-  $('#ov-body').innerHTML=`<div class="small muted">${lead} · card ${SES.i+1} of ${SES.q.length} — tap anywhere to see the meaning, swipe ← for the next card, → to go back</div><div class="deckst${how==='back'||how==='drop'?' cameback':''}" id="deckst">${under}<div class="ix fc tapcard" id="fc" tabindex="0">${face(it)}<div id="back"></div></div></div></div><div id="gr"></div>`;
+  $('#ov-body').innerHTML=`<div class="small muted">${lead} · card ${SES.base+SES.i+1} of ${SES.base+SES.q.length} — tap anywhere to see the meaning, swipe ← for the next card, → to go back</div><div class="deckst${how==='back'||how==='drop'?' cameback':''}" id="deckst">${under}<div class="ix fc tapcard" id="fc" tabindex="0">${face(it)}<div id="back"></div></div></div></div><div id="gr"></div>`;
   const cd=$('#fc');
   drawBar();
   if(how==='back'&&!RM())cd.classList.add('card-in','from-left');
@@ -836,11 +846,12 @@ function flipFill(it){
 // New words: seen once, then recalled correctly twice in the round (spaced a few cards apart) before they count as
 // learned. There are no review dates. A correct answer to a learned word raises its strength, a wrong one resets it.
 function nextInfo(it,ok){
+  if(SES.kind==='revise')return ok===false?'Noted. It comes again in the next cycle.':'';
   if(ok===false)return 'It comes back in a few cards so you can see it again.';
   if(it.learn)return it.step===2?'Learned!':'You will see it once more later in this round.';
   return ''}
 function apply(it,ok){
-  const w=it.w,t=today();const s=[...(S.w[w.id]||[0,0,0,0,0,t])];const wasNew=s[0]===0;
+  const w=it.w,t=today();const s=[...(S.w[w.id]||[0,0,0,0,0,t])];const wasNew=s[0]===0,rev=SES.kind==='revise';if(rev){s[1]=-cyc();S.meta.rvLast=w.id}
   s[2]++;s[5]=t;if(ok===false)s[4]++;else s[3]++;
   const later=(n,o)=>SES.q.splice(Math.min(SES.q.length,SES.i+n),0,Object.assign({w,mode:'recall'},o));
   if(it.learn&&wasNew){
@@ -849,13 +860,17 @@ function apply(it,ok){
     else{s[0]=1;logDay('n')}
   }else{
     logDay('r');
-    if(ok===false){if(!wasNew)s[0]=1;later(4,{relearn:1})}
+    if(ok===false){if(!wasNew)s[0]=1;if(!rev)later(4,{relearn:1})}
     else if(!it.relearn&&!wasNew)s[0]=Math.min(9,s[0]+1);
   }
   S.w[w.id]=s;save([chOf(w).k]);
 }
 function endSession(){$('#ov').classList.remove('deck');
-  const k=SES.kind;SES=null;checkProgress();save();
+  const k=SES.kind,N=SES.base+SES.q.length;SES=null;checkProgress();
+  if(k==='revise'){S.meta.cyc=cyc()+1;save();$('#ov-bar').style.width='100%';$('#ov-n').textContent='';
+    $('#ov-body').innerHTML=`<div class="res"><div class="score">Fertig!</div><p>You have revised ${N===1?'your 1 learned word':`all ${N} learned words`}.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="pri" data-act="revise">Start again</button><button id="ov-done">Close</button></div></div>`;
+    $('#ov-done').onclick=closeOv;renderAll();$('#ov-body button')?.focus();return}
+  save();
   const b=currentBlock();
   $('#ov-bar').style.width='100%';$('#ov-n').textContent='';
   const left=blockWords(b).filter(w=>!learned(w.id)).length;
@@ -919,9 +934,23 @@ function rvDefaults(){const r=S.meta.prefs.rv||{};const learnedChs=CH.filter(c=>
   return {chs:r.chs&&r.chs.length?r.chs:(learnedChs.length?learnedChs:CH.filter(c=>c.lv===(S.meta.prefs.lv||'A1')).map(c=>c.k)),n:10,pos:'',tp:'',fq:'',only:'all'}} // every time the Review tab opens: 10 words, all words, all types, topics and frequencies
 // does a word match the review's filters?
 const rvMatch=(w,r)=>(!r.pos||posIs(w,r.pos))&&(!r.tp||w.tp===r.tp)&&(!r.fq||String(w.fq)===String(r.fq))&&(r.only!=='learned'||learned(w.id));
-function openReview(){if(location.hash!=='#review')location.hash='review';else renderReview()}
-function renderReview(){
-  const d=rvDefaults(),root=$('#rv-root');
+function openReview(){RVT='test';if(location.hash!=='#review')location.hash='review';else renderReview()}
+// Recall has two tabs: the learned words (with a round of cards to revise them) and the test
+let RVT='learned',RPG=0;
+// A cycle shows every learned word once, in random order, before any word comes again. It goes on where it stopped:
+// w[id][1] = -(number of the cycle the word was last shown in)
+const cyc=()=>S.meta.cyc||1,revised=w=>S.w[w.id][1]===-cyc();
+const learnedWords=()=>W.filter(w=>learned(w.id));
+function learnedHTML(){const l=learnedWords(),n=l.length;
+  if(!n)return '<p>No learned words yet.</p><p class="muted">Open A1, A2 or B1 and tap <b>Learn</b> in a chapter. The words you learn there are listed here, and you can revise them.</p>';
+  const done=l.filter(revised).length,pages=Math.ceil(n/WPS);RPG=Math.max(0,Math.min(RPG,pages-1));let last='';
+  const rows=l.slice(RPG*WPS,RPG*WPS+WPS).map(w=>{const c=chOf(w),h=c.k===last?'':`<tr class="wgrp"><td colspan="8">${c.lv} · Kapitel ${c.ch}: ${esc(c.title)} <span class="muted small">${chLearned(c.k)}</span></td></tr>`;last=c.k;return h+wordRow(w)}).join('');
+  return `<div class="rvtop"><p><b>${n} word${n===1?'':'s'} learned</b><br><span class="small muted">${done&&done<n?`${done} of ${n} revised in this cycle`:'Every word comes once, in random order, before any word repeats.'}</span></p><button class="pri" data-act="revise">${done&&done<n?'Continue revising':'Revise words'}</button></div>
+  <table class="wtab nonum">${$('#w-table thead').outerHTML}<tbody>${rows}</tbody></table><div class="pager" role="navigation" aria-label="Pages">${pagerHTML(RPG,pages,'rpg')}</div>`}
+function rvMark(t){$$('#rv-tabs [data-rvt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rvt===t));$('#rv-tabs i').style.transform=`translateX(${t==='test'?100:0}%)`}
+function renderReview(){rvMark(RVT);if(RVT==='test')renderRvTest();else $('#rv-page').innerHTML=learnedHTML()}
+function renderRvTest(){
+  const d=rvDefaults(),root=$('#rv-page');
   const lvBlock=lv=>{const cs=CH.filter(c=>c.lv===lv);return `<fieldset class="rvlv"><legend><label><input type="checkbox" data-rvlv="${lv}"> <b>All ${lv}</b></label></legend>${cs.map(c=>{const n=chWords(c.k).length,l=chLearned(c.k);return `<label class="rvch"><input type="checkbox" name="rvch" value="${c.k}" ${d.chs.includes(c.k)?'checked':''}> <span>Kapitel ${c.ch}: ${esc(c.title)} <span class="small muted">· ${l}/${n} learned</span></span></label>`}).join('')}</fieldset>`};
   const opt=(v,l,cur)=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${l}</option>`;
   root.innerHTML=`<p class="muted" style="margin-top:0">Pick the chapters and how many words — you get a multiple-choice test on random words from them.</p>
@@ -1042,11 +1071,12 @@ function wordModal(id){const w=BY[id];if(!w)return;const s=S.w[id],c=chOf(w);ope
 document.addEventListener('click',e=>{
   const sp=e.target.closest('[data-say]');if(sp){e.stopPropagation();e.preventDefault();say(sp.dataset.say,sp.dataset.wid);return}
   const pgb=e.target.closest('[data-wpg]');if(pgb&&!pgb.disabled){WPG=+pgb.dataset.wpg;renderWords();$('#w-count').scrollIntoView({block:'start'});return}
+  const rpg=e.target.closest('[data-rpg]');if(rpg&&!rpg.disabled){RPG=+rpg.dataset.rpg;renderReview();window.scrollTo(0,0);return}
   const cf=e.target.closest('[data-cpf]');if(cf){CPF=cf.dataset.cpf;renderChapter();return}
   const ca=e.target.closest('[data-cpo]');if(ca){CPO=ca.dataset.cpo==='all'?null:[];renderChapter();return}
   const co=e.target.closest('[data-chopen]');if(co&&!e.target.closest('button')){CPF='';location.hash='ch-'+co.dataset.chopen;window.scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a){const act=a.dataset.act;
-    if(act==='learn')startSession('learn',a.dataset.k);else if(act==='missed')startSession('missed');else if(act==='test')pickTest(+a.dataset.t,a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}else if(act==='test-go')startTest(+a.dataset.t,a.dataset.k,a.dataset.p||'');
+    if(act==='learn')startSession('learn',a.dataset.k);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')pickTest(+a.dataset.t,a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}else if(act==='test-go')startTest(+a.dataset.t,a.dataset.k,a.dataset.p||'');
     else if(act==='ahead'){const b=currentBlock();S.meta.unlock[b]=today();save();renderAll()}return}
   const vp=e.target.closest('[data-vp]');if(vp&&TEST&&!TEST.answered){const q=TEST.qs[TEST.i];const [pi,oi]=vp.dataset.vp.split(':').map(Number);if(q.picked[pi]!=null)return;q.picked[pi]=oi;
     const btns=[...document.querySelectorAll(`[data-vp^="${pi}:"]`)];btns.forEach((b,i)=>{if(q.parts[pi].opts[i].ok)b.classList.add('right');else if(i===oi)b.classList.add('wrong');b.disabled=true});
@@ -1159,11 +1189,18 @@ const CHP=mkPager($('#v-chapter'),$('#v-chapter'),{ // chapters
 const barH=()=>$('#lvbar').offsetHeight+safeTop(),isTop=k=>LVX.includes(k),topEl=k=>k==='All'?$('#w-all'):k==='Review'?$('#rv-root'):$('#t-page');
 const curLv=()=>$('#v-words').classList.contains('on')?'All':$('#v-review').classList.contains('on')?'Review':S.meta.prefs.lv;
 function topHTML(key){const l=S.meta.prefs.lv;
-  if(key==='All'){WCH='*';WPG=0;renderWords();wMark('*')}else if(key==='Review')renderReview();else{S.meta.prefs.lv=key;renderToday()}
+  if(key==='All'){WCH='*';WPG=0;renderWords();wMark('*')}else if(key==='Review'){RVT='learned';RPG=0;renderReview()}else{S.meta.prefs.lv=key;renderToday()}
   const h=topEl(key).innerHTML;S.meta.prefs.lv=l;if(LVS.includes(key))renderToday();lvMark(curLv());return h}
 function topShow(key,scroll){if(LVS.includes(key)){S.meta.prefs.lv=key;save()}location.hash=key==='All'?'words':key==='Review'?'review':'learn';route();scroll(topEl(key))}
 const topPager=(area,page)=>mkPager(area,page,{next:d=>LVX[LVX.indexOf(curLv())+d],min:barH,mark:lvMark,html:topHTML,show:topShow});
-const LVP=topPager($('#v-today'),$('#t-page')),RVP=topPager($('#v-review'),$('#rv-root'));
+const LVP=topPager($('#v-today'),$('#t-page'));
+const RVP=mkPager($('#v-review'),$('#rv-root'),{ // Recall: back to All, or between its own two tabs
+  next:d=>RVT==='learned'?(d>0?'rv:test':'All'):d<0?'rv:learned':null,page:k=>k.startsWith('rv:')?$('#rv-page'):null,
+  min:k=>k&&k.startsWith('rv:')?barH()+$('#rv-bar').offsetHeight+10:barH(),mark:k=>k.startsWith('rv:')?rvMark(k.slice(3)):lvMark(k),
+  html(key){if(!key.startsWith('rv:'))return topHTML(key);if(key==='rv:learned')return learnedHTML();
+    renderRvTest();const h=$('#rv-page').innerHTML;$('#rv-page').innerHTML=learnedHTML();return h},
+  show(key,scroll){if(!key.startsWith('rv:')){topShow(key,scroll);return}RVT=key.slice(3);renderReview();scroll($('#rv-page'))}});
+$('#rv-tabs').onclick=e=>{const b=e.target.closest('[data-rvt]');if(b&&b.dataset.rvt!==RVT)RVP.go(b.dataset.rvt==='test'?1:-1,'rv:'+b.dataset.rvt)};
 const WP=mkPager($('#v-words'),$('#w-page'),{ // full list, chapter by chapter
   next:d=>{const i=WKEYS.indexOf(WCH)+d;return i<0?'B1':WKEYS[i]||'Review'},page:k=>isTop(k)?$('#w-all'):null,
   min:k=>k&&isTop(k)?barH():barH()+$('#w-strip').offsetHeight+10,mark:k=>isTop(k)?lvMark(k):wMark(k,true),
@@ -1226,7 +1263,7 @@ function route(){let h=location.hash.slice(1);if(h==='learn')h='today';
   const v=VIEWS.includes(h)?h:'today';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   $('#lvbar').style.display=['today','words','review'].includes(v)?'':'none';const nv=['chapter','words','review'].includes(v)?'today':['grammar','gtopic'].includes(v)?(EV?'everyday':'grammar'):v;document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderView(v)}
-function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='review'){renderReview();lvMark('Review')}else if(v==='words'){lvMark('All');$('#v-words').style.setProperty('--lvh',barH()+'px');renderWords();wMark(WCH)}else renderPrefs()}
+function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='review'){lvMark('Review');$('#v-review').style.setProperty('--lvh',barH()+'px');renderReview()}else if(v==='words'){lvMark('All');$('#v-words').style.setProperty('--lvh',barH()+'px');renderWords();wMark(WCH)}else renderPrefs()}
 function renderAll(){route()}
 window.addEventListener('hashchange',route);
 {const App=window.Capacitor?.Plugins?.App;if(App&&window.Capacitor.isNativePlatform?.())App.addListener('backButton',({canGoBack})=>{
