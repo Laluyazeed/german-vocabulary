@@ -199,15 +199,8 @@ tr.click{cursor:pointer}
 .pn{display:flex;gap:8px}.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue2);color:var(--ink);font-weight:600;text-decoration:none;font-size:15px}
 .pnb{justify-content:space-between;margin-top:18px}.pnb a{flex:1 1 0;justify-content:center}
 #v-chapter,#v-today,#v-words,#v-grammar,#v-gtopic,#v-review{touch-action:pan-y}
-#v-words{min-height:70vh}#w-page{display:flow-root}#w-title{font:800 24px/1.2 Figtree,sans-serif;margin:0 0 4px}
-#w-all{display:flow-root}.chghost .chstrip{position:static}
-.chstrip{position:sticky;top:var(--lvh,64px);z-index:2;display:flex;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line);padding:4px 0 0}
-.chstrip::before,.chstrip::after{content:'';flex:0 0 calc(50% - var(--itw)/2)}
-.chstrip{--itw:calc((100vw - 32px)/3)}
-@media(min-width:560px){.chstrip{--itw:170px}}
-.chstrip::-webkit-scrollbar{display:none}
-.chstrip button{flex:0 0 auto;width:var(--itw);min-height:48px;padding:0 4px;background:none;border-radius:0;border-bottom:4px solid transparent;color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap;transition:color .2s,border-color .2s}
-.chstrip button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--blue);font-weight:800;font-size:17px}
+#v-words{min-height:70vh}#w-page{display:flow-root}
+#w-all{display:flow-root}
 #v-today,#v-grammar,#v-gtopic,#v-review{min-height:70vh}#rv-root,#rv-page{display:flow-root}
 #rv-bar{position:sticky;top:var(--lvh,57px);z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:14px}#rv-bar button{font-size:16px;min-height:48px}
 .rvtop{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.rvtop p{margin:0}.rvtop b{font-size:20px}
@@ -268,16 +261,17 @@ tr.click{cursor:pointer}
 <section class="view" id="v-gtopic"></section>
 
 <section class="view" id="v-words">
-  <div id="w-all"><div class="chstrip" id="w-strip" role="group" aria-label="Chapter"></div>
+  <div id="w-all">
   <div class="filters">
+    <select id="w-ch" aria-label="Chapter"><option value="">All chapters</option></select>
     <select id="w-pos" aria-label="Word type"><option value="">All word types</option></select>
     <select id="w-top" aria-label="Topic"><option value="">All topics</option></select>
     <select id="w-fq" aria-label="Frequency"><option value="">All frequencies</option></select>
     <input id="w-q" type="search" placeholder="Search German or English" aria-label="Search">
   </div>
-  <div id="w-page"><h2 id="w-title"></h2>
+  <div id="w-page">
   <div class="muted small" id="w-count"></div>
-  <table class="wtab" id="w-table"><thead><tr><th>German</th><th>Word type</th><th>Topic</th><th>Frequency</th><th>English</th><th>Verb forms / plural</th><th>Revisited</th><th>Strength</th></tr></thead><tbody id="w-body"></tbody></table>
+  <table class="wtab nonum" id="w-table"><thead><tr><th>German</th><th>Word type</th><th>Topic</th><th>Frequency</th><th>English</th><th>Verb forms / plural</th><th>Revisited</th><th>Strength</th></tr></thead><tbody id="w-body"></tbody></table>
   <div class="pager" id="w-pager" role="navigation" aria-label="Pages"></div></div></div>
 </section>
 
@@ -355,7 +349,7 @@ tr.click{cursor:pointer}
 .pager button{min-width:44px;padding:0 12px}
 .pager button[aria-current=page]{background:var(--blue);color:#fff}
 .pager .gap{color:var(--mute);padding:0 2px}
-#w-count{scroll-margin-top:calc(170px + var(--st))}
+#w-count{scroll-margin-top:calc(70px + var(--st))}
 .pic{display:flex;justify-content:center;margin:12px auto 0;width:120px;height:120px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-sizing:border-box}.pic svg{width:100%;height:100%}@media(max-width:600px){.pic{width:96px;height:96px;padding:10px}}
 .pron{margin-top:4px;font-size:15px;color:var(--muted,#5b6275)}.pron b{color:var(--ink,#111);font-weight:700}.pron .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Lucida Sans Unicode","Segoe UI",system-ui,sans-serif;margin-left:6px;white-space:nowrap}.pron .syl{letter-spacing:.2px}
 .fc.card-in{animation:cardIn .28s cubic-bezier(.2,.8,.3,1)}
@@ -482,7 +476,7 @@ tr.click{cursor:pointer}
       <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Test</b> checks them with multiple-choice questions.</p><p>Tap the chapter itself to see all its words, then swipe to the next chapter.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1">die Katze</div><div class="gd-c gd-fly">der Hund<small>dog</small></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
-    <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>All</b>In the Words tab: the full word list, with search.</li><li><b>Recall</b>In the Words tab: revise the words you have learned, or test yourself on any chapters.</li><li><b>Grammar</b>Look up the rules, topic by topic.</li><li><b>Everyday</b>Phrases and dialogues for daily life.</li><li><b>Settings</b>Change how many words you get per round, turn sound on, or see this guide again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
+    <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>All</b>In the Words tab: the full word list, with filters and search.</li><li><b>Recall</b>In the Words tab: revise the words you have learned, or test yourself on any chapters.</li><li><b>Grammar</b>Look up the rules, topic by topic.</li><li><b>Everyday</b>Phrases and dialogues for daily life.</li><li><b>Settings</b>Change how many words you get per round, turn sound on, or see this guide again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
   </div></div>
   <div class="gd-dots" id="gd-dots" aria-hidden="true"></div>
   <div class="gd-foot"><button class="pri" id="gd-next">Next</button></div>
@@ -656,10 +650,9 @@ function renderPlan(){
 }
 
 // ---------- WORDS ----------
-const WKEYS=['*',...CH.map(c=>c.k)];let WCH='*'; // chapter shown on the Words page ('*' = all chapters)
-function renderWordsSel(){$('#w-strip').innerHTML=WKEYS.map(k=>{const c=CH.find(x=>x.k===k);return `<button data-wch="${k}" ${c?`title="${esc(c.title)}"`:''}>${c?`${c.lv} · Kap. ${c.ch}`:'All words'}</button>`}).join('')}
-function wMark(k,smooth){const st=$('#w-strip');let on=null;st.querySelectorAll('[data-wch]').forEach(b=>{const y=b.dataset.wch===k;b.setAttribute('aria-pressed',y);if(y)on=b});
-  if(on)st.scrollTo({left:on.offsetLeft-(st.clientWidth-on.offsetWidth)/2,behavior:smooth&&!RM()?'smooth':'instant'})}
+const POS_FILTER=['noun','verb','reg','irr','sep','adjective','adverb','preposition','pronoun','article','conjunction','numeral','particle','question word','interjection','greeting / expression','expression','abbreviation','word part'];
+const blankF=()=>({pos:'',tp:'',fq:'',q:''}); // word type, topic, frequency, search text
+const WF={...blankF(),ch:''}; // filters of the All tab, ch = chapter
 const wordRow=w=>{const s=S.w[w.id];return `<tr class="click" data-id="${esc(w.id)}"><td><span class="wno">${w.no}</span> <b>${deHead(w)}</b></td><td><span class="pos">${esc(posLabel(w))}</span>${w.pos==='verb'?` <span class="pos">${isIrr(w)?'irregular':'regular'}</span>`:''}</td><td>${w.tp?`<span class="pos tpc">${esc(TOPICS[w.tp])}</span>`:''}</td><td>${fqHTML(w)}</td><td>${esc(w.en)}</td><td>${formsShort(w)}</td><td>${s?s[2]:0}</td><td class="dots">${s?strength(s):''}</td></tr>`}; // one word in the All list and in a chapter; a tap opens wordModal
 const WPS=100;let WPG=0; // words per page, current page
 function pagerHTML(cur,pages,at){if(pages<2)return '';
@@ -667,8 +660,6 @@ function pagerHTML(cur,pages,at){if(pages<2)return '';
   let h=`<button data-${at}="${cur-1}" ${cur===0?'disabled':''} aria-label="Previous page">←</button>`,last=-1;
   for(const i of nums){if(i-last>1)h+='<span class="gap">…</span>';h+=`<button data-${at}="${i}" ${i===cur?'aria-current="page"':''}>${i+1}</button>`;last=i}
   return h+`<button data-${at}="${cur+1}" ${cur===pages-1?'disabled':''} aria-label="Next page">→</button>`}
-const POS_FILTER=['noun','verb','reg','irr','sep','adjective','adverb','preposition','pronoun','article','conjunction','numeral','particle','question word','interjection','greeting / expression','expression','abbreviation','word part'];
-const blankF=()=>({pos:'',tp:'',fq:'',q:''}); // word type, topic, frequency, search text
 function filterOpts(ws,f){ // options with the number of words each one has in ws; a choice that ws has no words for is dropped
   const n=(o,k)=>{if(k)o[k]=(o[k]||0)+1},tp={},fq={},pos=posCount(ws);for(const w of ws){n(tp,w.tp);n(fq,w.fq)}
   if(!pos[f.pos])f.pos='';if(!tp[f.tp])f.tp='';if(!fq[f.fq])f.fq='';
@@ -679,14 +670,14 @@ function filterOpts(ws,f){ // options with the number of words each one has in w
 function filterWords(ws,f){const q=f.q.trim().toLowerCase();
   return ws.filter(w=>(!q||(w.de+' '+w.en).toLowerCase().includes(q))&&(!f.pos||posIs(w,f.pos))&&(!f.tp||w.tp===f.tp)&&(!f.fq||String(w.fq)===f.fq))}
 function renderWords(){
-  const k=WCH;
-  $('#w-title').textContent=k==='*'?'All chapters':CH.find(c=>c.k===k).title;
-  const list=filterWords(k==='*'?W:chWords(k),{pos:$('#w-pos').value,tp:$('#w-top').value,fq:$('#w-fq').value,q:$('#w-q').value});
+  const ws=WF.ch?chWords(WF.ch):W,o=filterOpts(ws,WF),qi=$('#w-q');
+  $('#w-ch').innerHTML=`<option value="">All chapters</option>`+CH.map(c=>`<option value="${c.k}" ${c.k===WF.ch?'selected':''}>${c.lv} · Kap. ${c.ch}: ${esc(c.title)} (${chWords(c.k).length})</option>`).join('');
+  $('#w-pos').innerHTML=o.pos;$('#w-top').innerHTML=o.tp;$('#w-fq').innerHTML=o.fq;if(qi.value!==WF.q)qi.value=WF.q;qi.setAttribute('value',WF.q);
+  const list=filterWords(ws,WF);
   const pages=Math.max(1,Math.ceil(list.length/WPS));if(WPG>=pages)WPG=pages-1;
   const shown=list.slice(WPG*WPS,WPG*WPS+WPS);
   $('#w-count').textContent=list.length?`${list.length} word${list.length===1?'':'s'}${pages>1?` · showing ${WPG*WPS+1}–${WPG*WPS+shown.length}`:''}`:'No words match';
   $('#w-pager').innerHTML=pagerHTML(WPG,pages,'wpg');
-  $('#w-table').classList.toggle('nonum',k==='*'); // numbers belong to a chapter, so none in All words
   $('#w-body').innerHTML=shown.map(wordRow).join('');
 }
 
@@ -1149,7 +1140,7 @@ function mkPager(area,page,o){
       p.g.remove();if(commit&&area.classList.contains('on'))o.show(p.key,(el=pg)=>{if(p.scrolled)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-min(p.key))});
       busy=false},RM()?0:290)};
   let x0=null,y0=0,t0=0,dx=0,id=null,on=false,p=null,noclick=false;
-  area.addEventListener('pointerdown',e=>{if(busy||x0!==null||e.pointerType==='mouse'||e.target.closest('input,select,.chstrip'))return;x0=e.clientX;y0=e.clientY;t0=Date.now();dx=0;id=e.pointerId;on=false;p=null});
+  area.addEventListener('pointerdown',e=>{if(busy||x0!==null||e.pointerType==='mouse'||e.target.closest('input,select'))return;x0=e.clientX;y0=e.clientY;t0=Date.now();dx=0;id=e.pointerId;on=false;p=null});
   area.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
     if(!on){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){on=true;try{area.setPointerCapture(id)}catch(_){}p=prep(dx<0?1:-1);x0=e.clientX;dx=0}else{if(Math.abs(dy)>12)x0=null;return}}
     if(p)place(p,p.dir>0?Math.min(0,dx):Math.max(0,dx));else page.style.transform=`translateX(${dx*.2}px)`});
@@ -1164,15 +1155,15 @@ const CHP=mkPager($('#v-chapter'),$('#v-chapter'),{ // chapters
   next:d=>CH[CH.findIndex(c=>c.k===CPK)+d]?.k,
   html(key){const k=CPK,f=CPF;CPF={...f};CPK=key;renderChapter();const h=$('#v-chapter').innerHTML;CPK=k;CPF=f;renderChapter();return h},
   show(key,scroll){CPK=key;renderChapter();scroll();location.hash='ch-'+key}});
-// Words tab: A1, A2, B1, All, Recall. Swiping past All goes on through its chapters, and after the last one to Recall.
-const barH=()=>$('#lvbar').offsetHeight+safeTop(),isTop=k=>LVX.includes(k),topEl=k=>k==='All'?$('#w-all'):k==='Review'?$('#rv-root'):$('#t-page');
+// Words tab: A1, A2, B1, All, Recall
+const barH=()=>$('#lvbar').offsetHeight+safeTop(),topEl=k=>k==='All'?$('#w-all'):k==='Review'?$('#rv-root'):$('#t-page');
 const curLv=()=>$('#v-words').classList.contains('on')?'All':$('#v-review').classList.contains('on')?'Review':S.meta.prefs.lv;
 function topHTML(key){const l=S.meta.prefs.lv;
-  if(key==='All'){WCH='*';WPG=0;renderWords();wMark('*')}else if(key==='Review'){RVT='learned';RPG=0;renderReview()}else{S.meta.prefs.lv=key;renderToday()}
+  if(key==='All'){WPG=0;renderWords()}else if(key==='Review'){RVT='learned';RPG=0;renderReview()}else{S.meta.prefs.lv=key;renderToday()}
   const h=topEl(key).innerHTML;S.meta.prefs.lv=l;if(LVS.includes(key))renderToday();lvMark(curLv());return h}
 function topShow(key,scroll){if(LVS.includes(key)){S.meta.prefs.lv=key;save()}location.hash=key==='All'?'words':key==='Review'?'review':'learn';route();scroll(topEl(key))}
 const topPager=(area,page)=>mkPager(area,page,{next:d=>LVX[LVX.indexOf(curLv())+d],min:barH,mark:lvMark,html:topHTML,show:topShow});
-const LVP=topPager($('#v-today'),$('#t-page'));
+const LVP=topPager($('#v-today'),$('#t-page')),WP=topPager($('#v-words'),$('#w-all'));
 const RVP=mkPager($('#v-review'),$('#rv-root'),{ // Recall: back to All, or between its own two tabs
   next:d=>RVT==='learned'?(d>0?'rv:test':'All'):d<0?'rv:learned':null,page:k=>k.startsWith('rv:')?$('#rv-page'):null,
   min:k=>k&&k.startsWith('rv:')?barH()+$('#rv-bar').offsetHeight+10:barH(),mark:k=>k.startsWith('rv:')?rvMark(k.slice(3)):lvMark(k),
@@ -1180,12 +1171,6 @@ const RVP=mkPager($('#v-review'),$('#rv-root'),{ // Recall: back to All, or betw
     renderRvTest();const h=$('#rv-page').innerHTML;$('#rv-page').innerHTML=learnedHTML();return h},
   show(key,scroll){if(!key.startsWith('rv:')){topShow(key,scroll);return}RVT=key.slice(3);renderReview();scroll($('#rv-page'))}});
 $('#rv-tabs').onclick=e=>{const b=e.target.closest('[data-rvt]');if(b&&b.dataset.rvt!==RVT)RVP.go(b.dataset.rvt==='test'?1:-1,'rv:'+b.dataset.rvt)};
-const WP=mkPager($('#v-words'),$('#w-page'),{ // full list, chapter by chapter
-  next:d=>{const i=WKEYS.indexOf(WCH)+d;return i<0?'B1':WKEYS[i]||'Review'},page:k=>isTop(k)?$('#w-all'):null,
-  min:k=>k&&isTop(k)?barH():barH()+$('#w-strip').offsetHeight+10,mark:k=>isTop(k)?lvMark(k):wMark(k,true),
-  html(key){if(isTop(key))return topHTML(key);
-    const k=WCH,g=WPG;WCH=key;WPG=0;renderWords();const h=$('#w-page').innerHTML;WCH=k;WPG=g;renderWords();return h},
-  show(key,scroll){if(isTop(key)){topShow(key,scroll);return}WCH=key;WPG=0;renderWords();scroll()}});
 // ---------- grammar cheat sheet ----------
 let GR=null,GLV='A1',GK=null; // topics by level, level shown, topic open
 let EV=false;const EVLV={false:'A1',true:'A1'}; // the Grammar and Everyday tabs share one view: EV = Everyday is shown, EVLV = the level each tab was left on
@@ -1242,7 +1227,7 @@ function route(){let h=location.hash.slice(1);if(h==='learn')h='today';
   const v=VIEWS.includes(h)?h:'today';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   $('#lvbar').style.display=['today','words','review'].includes(v)?'':'none';const nv=['chapter','words','review'].includes(v)?'today':['grammar','gtopic'].includes(v)?(EV?'everyday':'grammar'):v;document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderView(v)}
-function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='review'){lvMark('Review');$('#v-review').style.setProperty('--lvh',barH()+'px');renderReview()}else if(v==='words'){lvMark('All');$('#v-words').style.setProperty('--lvh',barH()+'px');renderWords();wMark(WCH)}else renderPrefs()}
+function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='review'){lvMark('Review');$('#v-review').style.setProperty('--lvh',barH()+'px');renderReview()}else if(v==='words'){lvMark('All');renderWords()}else renderPrefs()}
 function renderAll(){route()}
 window.addEventListener('hashchange',route);
 {const App=window.Capacitor?.Plugins?.App;if(App&&window.Capacitor.isNativePlatform?.())App.addListener('backButton',({canGoBack})=>{
@@ -1256,8 +1241,8 @@ if($('#t-next'))$('#t-next').onclick=()=>{const pool=CH.filter(c=>c.lv===(S.meta
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#v-today').classList.contains('on')&&!$('#ov').classList.contains('on'))renderToday()});
 for(const [id,k] of [['#c-pos','pos'],['#c-top','tp'],['#c-fq','fq']])$(id).onchange=e=>{CPF[k]=e.target.value;renderChapter()};
 let cqt;$('#c-q').oninput=e=>{CPF.q=e.target.value;clearTimeout(cqt);cqt=setTimeout(renderChapter,150)};
-const wReset=()=>{WPG=0;renderWords()};$('#w-strip').onclick=e=>{const b=e.target.closest('[data-wch]');if(!b)return;const d=WKEYS.indexOf(b.dataset.wch)-WKEYS.indexOf(WCH);if(d)WP.go(Math.sign(d),b.dataset.wch);else wMark(WCH,true)};$('#w-pos').onchange=wReset;$('#w-top').onchange=wReset;$('#w-fq').onchange=wReset;let qt;$('#w-q').oninput=()=>{clearTimeout(qt);qt=setTimeout(wReset,150)};
-bindPrefs();renderWordsSel();route();
+const wReset=()=>{WPG=0;renderWords()};for(const [id,k] of [['#w-ch','ch'],['#w-pos','pos'],['#w-top','tp'],['#w-fq','fq']])$(id).onchange=e=>{WF[k]=e.target.value;wReset()};let qt;$('#w-q').oninput=e=>{WF.q=e.target.value;clearTimeout(qt);qt=setTimeout(wReset,150)};
+bindPrefs();route();
 
 // ---------- load vocabulary ----------
 (async()=>{
@@ -1269,7 +1254,6 @@ bindPrefs();renderWordsSel();route();
     for(const w of W){BY[w.id]=w;const k=w.lv+'-'+String(w.ch).padStart(2,'0');w.no=(BYCH[k]||(BYCH[k]=[])).push(w)} // w.no = place of the word in its chapter (words.json order: most used first)
     if(!pulled)syncEl.textContent=DB?'Connecting to your account…':'Progress is saved on this device';
     if(!pulled&&!window.claude?.use)syncMsg('Progress is saved on this device');
-    {const o=filterOpts(W,blankF());$('#w-pos').innerHTML=o.pos;$('#w-top').innerHTML=o.tp;$('#w-fq').innerHTML=o.fq}
     renderAll();
     Promise.race([READY,new Promise(ok=>setTimeout(ok,4000))]).then(firstGuide);
     fetch('pron.json').then(r=>r.json()).then(j=>{PRON=j}).catch(()=>{});
