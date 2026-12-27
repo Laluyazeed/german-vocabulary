@@ -231,6 +231,7 @@ tr.click{cursor:pointer}
 .gt td b{color:var(--blue)}.gt td [class^=de-] b{color:inherit}:root[data-theme=dark] .gt td b{color:var(--der)}
 .gx{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
 .gx li{border-left:4px solid var(--blue);padding:1px 0 1px 12px}.gx span{display:block;font-size:14px;color:var(--mute)}
+.gw{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:grid;gap:10px;text-align:left}.gwt{font-size:14px;color:var(--mute)}.gwr [lang=de]{font-family:Bitter,Georgia,serif}.gwr>div[lang=de]{font-weight:600;font-size:16px;line-height:1.4}.gwr>div b{color:var(--blue)}.pvc{background:none;border:1.5px solid var(--blue);display:inline-block;margin-top:4px}
 .pp{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.pp li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}.ppn{display:inline-block;background:var(--blue2);border-radius:8px;padding:3px 10px;margin-bottom:6px;font-size:15px}.pp li>div{font-size:15px}.pp p{margin:8px 0 0!important;font:600 17px/1.4 Bitter,Georgia,serif}.pp p b{color:var(--blue)}:root[data-theme=dark] .pp p b{color:var(--der)}
 .cj h2{font-size:24px!important;margin-top:26px}.cj table{table-layout:fixed}.cj table tr>:first-child{width:76px}.cj table:not(:has(th)) tr>:first-child{width:130px}.cjs{display:block;font-weight:500;font-size:12px;color:var(--mute)}
 .gn{background:light-dark(#fff0d6,#4a3416);border-radius:12px;padding:12px 14px;margin:22px 0 0}
@@ -320,7 +321,7 @@ tr.click{cursor:pointer}
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of levels, chapters and cards.</p><button id="o-guide">Show the guide</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 27 Dec 2026, 17:55</p>
+    <div class="pcred"><p class="small muted">App version: 27 Dec 2026, 18:13</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -619,7 +620,7 @@ function deHead(w,big){ // German headword markup
 const AUTO_NOTE='<span title="Not printed in this glossary — added from standard German conjugation" class="muted">*</span>';
 function formsHTML(w){
   if(w.t==='v'&&w.vf){const a=w.auto||[];const m=k=>a.includes(k)?AUTO_NOTE:'';
-    return `<div class="forms"><div><b>Präsens (er/sie)</b><span>${esc(w.vf.pres)}</span>${m('pres')}</div><div><b>Präteritum</b><span>${esc(w.vf.prat)}</span>${m('prat')}</div><div><b>Partizip II</b><span>${esc(w.vf.aux)} ${esc(w.vf.p2)}</span>${m('p2')}</div></div>${a.length?'<div class="small muted" style="margin-top:6px">* not printed in this glossary — added from standard German conjugation</div>':''}`}
+    return `<div class="forms"><div><b>Präsens (er/sie)</b><span>${esc(w.vf.pres)}</span>${m('pres')}</div><div><b>Präteritum</b><span>${esc(w.vf.prat)}</span>${m('prat')}</div><div><b>Partizip II</b><span>${esc(w.vf.aux)} ${esc(w.vf.p2)}</span>${m('p2')}</div></div>${a.length?'<div class="small muted" style="margin-top:6px">* not printed in this glossary — added from standard German conjugation</div>':''}${w.fn?`<div class="small muted" style="margin-top:6px">${esc(w.fn)}</div>`:''}`}
   if(w.t==='n'){const bits=[];if(w.pl&&!w.sg)bits.push(['Plural','die '+w.pl]);else if(w.sg)bits.push(['Plural','singular only']);if(w.plo)bits.push(['Note','plural only']);
     return bits.length?`<div class="forms">${bits.map(([k,v])=>`<div><b>${k}</b><span>${esc(v)}</span></div>`).join('')}</div>`:''}
   if(w.t==='a')return `<div class="forms"><div><b>Komparativ</b><span>${esc(w.cmp)}</span></div><div><b>Superlativ</b><span>${esc(w.sup)}</span></div></div>`;
@@ -631,8 +632,8 @@ const IRB=new Set('backen bedenken befinden beginnen behalten beißen bekommen b
 const IRX=new Set('A1-04-0704 A1-08-1246 A1-12-1867 A2-01-1967 A2-01-1997 A2-05-2485 A2-09-2978 A2-10-3134 A2-12-3432 B1-04-3996 B1-11-5188'.split(' '));
 const isIrr=w=>w.pos==='verb'&&(IRX.has(w.id)||IRB.has(String(w.w).split(',')[0].split('|').pop().trim().split(' ').pop()));
 // separable verbs (an|rufen) are their own word type in every filter, and still count as verbs
-const isSep=w=>w.pos==='verb'&&String(w.w).includes('|'),posIs=(w,p)=>p==='sep'?isSep(w):p==='reg'?w.pos==='verb'&&!isIrr(w):p==='irr'?isIrr(w):w.pos===p;
-const posCount=ws=>{const c={};for(const w of ws){if(w.pos)c[w.pos]=(c[w.pos]||0)+1;if(isSep(w))c.sep=(c.sep||0)+1;if(w.pos==='verb'){const k=isIrr(w)?'irr':'reg';c[k]=(c[k]||0)+1}}return c};
+const isSep=w=>w.pos==='verb'&&String(w.w).includes('|'),posIs=(w,p)=>p==='prep'?!!w.pv:p==='sep'?isSep(w):p==='reg'?w.pos==='verb'&&!isIrr(w):p==='irr'?isIrr(w):w.pos===p;
+const posCount=ws=>{const c={};for(const w of ws){if(w.pos)c[w.pos]=(c[w.pos]||0)+1;if(isSep(w))c.sep=(c.sep||0)+1;if(w.pv)c.prep=(c.prep||0)+1;if(w.pos==='verb'){const k=isIrr(w)?'irr':'reg';c[k]=(c[k]||0)+1}}return c};
 const posLabel=w=>{const p=w.pos||'';if(p==='noun'&&w.art){const g={der:'masculine',die:'feminine',das:'neuter'}[w.art];return g?'noun · '+g:'noun'}if(p==='verb'){const x=[isSep(w)&&'separable',w.refl&&'reflexive'].filter(Boolean);return x.length?'verb · '+x.join(', '):p}return p};
 const chOf=w=>CH.find(c=>c.lv===w.lv&&c.ch===w.ch);
 const strength=s=>{const b=s?s[0]:0;return '●'.repeat(Math.min(5,Math.ceil(b/2)))+'○'.repeat(5-Math.min(5,Math.ceil(b/2)))};
@@ -674,10 +675,11 @@ function renderPlan(){
 }
 
 // ---------- WORDS ----------
-const POS_FILTER=['noun','verb','reg','irr','sep','adjective','adverb','preposition','pronoun','article','conjunction','numeral','particle','question word','interjection','greeting / expression','expression','abbreviation','word part'];
+const POS_FILTER=['noun','verb','reg','irr','sep','prep','adjective','adverb','preposition','pronoun','article','conjunction','numeral','particle','question word','interjection','greeting / expression','expression','abbreviation','word part'];
 const blankF=()=>({pos:'',tp:'',fq:'',q:''}); // word type, topic, frequency, search text
 const WF={...blankF(),ch:''},LF={...blankF(),ch:''}; // filters of All words and of Learned words, ch = chapter
-const wordRow=w=>{const s=S.w[w.id];return `<tr class="click" data-id="${esc(w.id)}"><td><span class="wno">${w.no}</span> <b>${deHead(w)}</b></td><td><span class="pos">${esc(posLabel(w))}</span>${w.pos==='verb'?` <span class="pos">${isIrr(w)?'irregular':'regular'}</span>`:''}</td><td>${w.tp?`<span class="pos tpc">${esc(TOPICS[w.tp])}</span>`:''}</td><td>${fqHTML(w)}</td><td>${esc(w.en)}</td><td>${formsShort(w)}</td><td>${s?s[2]:0}</td><td class="dots">${s?strength(s):''}</td></tr>`}; // one word in the All list and in a chapter; a tap opens wordModal
+let PVROW=false; // true while a list is filtered to verbs with preposition
+const wordRow=w=>{const s=S.w[w.id];return `<tr class="click" data-id="${esc(w.id)}"><td><span class="wno">${w.no}</span> <b>${deHead(w)}</b></td><td><span class="pos">${esc(posLabel(w))}</span>${w.pos==='verb'?` <span class="pos">${isIrr(w)?'irregular':'regular'}</span>`:''}${PVROW?fixedPreps(w).map(e=>` <span class="pos pvc">${prepCase(e,1)}</span>`).join(''):''}</td><td>${w.tp?`<span class="pos tpc">${esc(TOPICS[w.tp])}</span>`:''}</td><td>${fqHTML(w)}</td><td>${esc(w.en)}</td><td>${formsShort(w)}</td><td>${s?s[2]:0}</td><td class="dots">${s?strength(s):''}</td></tr>`}; // one word in the All list and in a chapter; a tap opens wordModal
 const WPS=100;let WPG=0; // words per page, current page
 function pagerHTML(cur,pages,at){if(pages<2)return '';
   const nums=[...new Set([0,cur-1,cur,cur+1,pages-1])].filter(i=>i>=0&&i<pages).sort((a,b)=>a-b);
@@ -688,7 +690,7 @@ function filterOpts(ws,f){ // options with the number of words each one has in w
   const n=(o,k)=>{if(k)o[k]=(o[k]||0)+1},tp={},fq={},pos=posCount(ws);for(const w of ws){n(tp,w.tp);n(fq,w.fq)}
   if(!pos[f.pos])f.pos='';if(!tp[f.tp])f.tp='';if(!fq[f.fq])f.fq='';
   const mk=(all,keys,c,lab,cur)=>`<option value="">${all}</option>`+keys.filter(k=>c[k]).map(k=>`<option value="${k}" ${String(k)===cur?'selected':''}>${esc(lab(k))} (${c[k]})</option>`).join('');
-  return {pos:mk('All word types',POS_FILTER,pos,p=>({sep:'separable verb',reg:'regular verb',irr:'irregular verb'}[p]||p),f.pos),
+  return {pos:mk('All word types',POS_FILTER,pos,p=>({prep:'verb with preposition',sep:'separable verb',reg:'regular verb',irr:'irregular verb'}[p]||p),f.pos),
     tp:mk('All topics',Object.keys(TOPICS).sort((a,b)=>TOPICS[a].localeCompare(TOPICS[b])),tp,k=>TOPICS[k],f.tp),
     fq:mk('All frequencies',[4,3,2,1],fq,k=>FREQ[k],f.fq)}}
 function filterWords(ws,f){const q=f.q.trim().toLowerCase();
@@ -699,7 +701,7 @@ function listPage(p,all,F,pg,at){
   const ws=F.ch?all.filter(w=>chOf(w).k===F.ch):all,o=filterOpts(ws,F),qi=$(`#${p}-q`);
   $(`#${p}-ch`).innerHTML='<option value="">All chapters</option>'+CH.filter(c=>per[c.k]).map(c=>`<option value="${c.k}" ${c.k===F.ch?'selected':''}>${c.lv} · Kap. ${c.ch}: ${esc(c.title)} (${per[c.k]})</option>`).join('');
   $(`#${p}-pos`).innerHTML=o.pos;$(`#${p}-top`).innerHTML=o.tp;$(`#${p}-fq`).innerHTML=o.fq;if(qi.value!==F.q)qi.value=F.q;qi.setAttribute('value',F.q);
-  const list=filterWords(ws,F),n=list.length,pages=Math.max(1,Math.ceil(n/WPS));pg=Math.max(0,Math.min(pg,pages-1));
+  PVROW=F.pos==='prep';const list=filterWords(ws,F),n=list.length,pages=Math.max(1,Math.ceil(n/WPS));pg=Math.max(0,Math.min(pg,pages-1));
   const shown=list.slice(pg*WPS,pg*WPS+WPS);
   $(`#${p}-count`).textContent=n?`${n} word${n===1?'':'s'}${pages>1?` · showing ${pg*WPS+1}–${pg*WPS+shown.length}`:''}`:'No words match';
   $(`#${p}-pager`).innerHTML=pagerHTML(pg,pages,at);
@@ -752,13 +754,17 @@ function exHTML(w){const one=(x,xe,n)=>`<div class="ex">${esc(x)}${n?` <span cla
 // true if two words have a meaning in common, so a test never offers a second right answer
 const enSet=w=>w._en||(w._en=new Set(String(w.en).toLowerCase().replace(/\(.*?\)/g,'').split(/[,;\/]/).map(x=>x.replace(/^\s*(to|be|a|an|the) /,'').trim()).filter(Boolean)));
 const shareEn=(a,b)=>{if(a.en===b.en)return true;const s=enSet(b);for(const x of enSet(a))if(s.has(x))return true;return false};
-function cardBack(w){return `<div class="ans"><div class="en">${esc(w.en)}${w.ctx?' <span class="small muted">(in this context)</span>':''}</div>${w.n&&!(w.mx&&w.x)?`<div class="small muted">${esc(w.n)}</div>`:''}${formsHTML(w)}${exHTML(w)}</div>`}
+// the fixed prepositions of a verb (warten auf + Akkusativ); w.pv = the verb has at least one. The word page lists all of them, cards show these
+const fixedPreps=w=>w.pv&&PR?(PR.v[PR.w[w.id]]||[]).filter(e=>e[5]):[];
+const prepCase=(e,short)=>`<span lang="de">${esc(e[0])}</span> + ${e[1]==='A'?(short?'Akk.':'Akkusativ'):(short?'Dat.':'Dativ')}`;
+function goesWith(w){const l=fixedPreps(w);return l.length?`<div class="gw"><b class="gwt">Goes with ${l.length>1?'these prepositions':'the preposition'}</b>${l.map(e=>`<div class="gwr"><b class="ppn">${prepCase(e)}</b><div lang="de">${gmd(e[3])}</div><div class="small muted">${esc(e[4])}</div></div>`).join('')}</div>`:''}
+function cardBack(w,full){return `<div class="ans"><div class="en">${esc(w.en)}${w.ctx?' <span class="small muted">(in this context)</span>':''}</div>${w.n&&!(w.mx&&w.x)?`<div class="small muted">${esc(w.n)}</div>`:''}${full?'':goesWith(w)}${formsHTML(w)}${exHTML(w)}</div>`}
 let PRON=null;function pronHTML(w){const p=PRON&&w&&PRON[w.id];if(!p)return '';const syl=p[1]?`<span class="syl">${p[1][0].map((x,i)=>i===p[1][1]?`<b>${esc(x)}</b>`:esc(x)).join('·')}</span>`:'';return `<div class="pron" title="How a German says it">${syl}<span class="ipa">[${esc(p[0])}]</span></div>`}
 let PIC=null;function picHTML(w){const c=PIC&&w&&PIC.w[w.id];return c&&PIC.s[c]?`<div class="pic" role="img" aria-label="${esc(w.en)}">${PIC.s[c]}</div>`:''}
 function cardFront(w,dir){
   const fq=w.fq?`<div class="fqline">${fqHTML(w)}</div>`:'';
-  if(dir==='en')return `<div class="muted small">What is the German for…</div><div class="big">${esc(w.en)}</div>${fq}${w.t==='n'?'<div class="small muted" style="margin-top:6px">noun — say it with der / die / das</div>':w.t==='v'?'<div class="small muted" style="margin-top:6px">verb — also recall Präteritum and Partizip II</div>':''}`;
-  return `<div class="big">${deHead(w)} <button class="spk" data-say="${esc(w.t==='n'?w.art+' '+w.w:w.w)}" data-wid="${w.id}" aria-label="Pronounce">${SPK}</button></div>${pronHTML(w)}${fq}${w.t==='v'?'<div class="small muted" style="margin-top:6px">verb — recall the meaning, Präteritum and Partizip II</div>':''}`;
+  if(dir==='en')return `<div class="muted small">What is the German for…</div><div class="big">${esc(w.en)}</div>${fq}${w.t==='n'?'<div class="small muted" style="margin-top:6px">noun — say it with der / die / das</div>':w.t==='v'?'<div class="small muted" style="margin-top:6px">verb — also recall '+(w.pv?'Präteritum, Partizip II and the preposition':'Präteritum and Partizip II')+'</div>':''}`;
+  return `<div class="big">${deHead(w)} <button class="spk" data-say="${esc(w.t==='n'?w.art+' '+w.w:w.w)}" data-wid="${w.id}" aria-label="Pronounce">${SPK}</button></div>${pronHTML(w)}${fq}${w.t==='v'?'<div class="small muted" style="margin-top:6px">verb — recall the meaning, '+(w.pv?'Präteritum, Partizip II and the preposition':'Präteritum and Partizip II')+'</div>':''}`;
 }
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 // ---- card deck: swipe right-to-left = next card, left-to-right = previous card, tap = turn the card over ----
@@ -933,8 +939,8 @@ function makeQ(w,pool){ // every test question is multiple choice
 const TOPICS={food:'Food & drink',ppl:'People & family',pers:'Personal details',body:'Body & health',home:'Home & living',clo:'Clothes & fashion',work:'Work & jobs',lrn:'Learning & language',trav:'Travel & transport',city:'City & places',time:'Time & calendar',nat:'Nature & weather',free:'Free time & hobbies',shop:'Shopping & money',comm:'Communication & media',geo:'Countries & languages',num:'Numbers & amounts',desc:'Describing words',feel:'Feelings & character',phr:'Greetings & phrases',gram:'Grammar words',act:'Everyday actions',gen:'General'};
 const FREQ={4:'Very common',3:'Common',2:'Less common',1:'Rare'};
 const fqHTML=w=>w.fq?`<span class="fq fq${w.fq}" title="How often the word is used in everyday German"><i aria-hidden="true">${'●'.repeat(w.fq)}${'○'.repeat(4-w.fq)}</i> ${FREQ[w.fq]}</span>`:'';
-const POS_ORDER=['noun','verb','sep','adjective','adverb','preposition','pronoun','conjunction','numeral','question word','particle','interjection','greeting / expression','expression','article','abbreviation','word part'];
-const POS_PLURAL={'noun':'Nouns','verb':'Verbs','sep':'Separable verbs','adjective':'Adjectives','adverb':'Adverbs','preposition':'Prepositions','pronoun':'Pronouns','conjunction':'Conjunctions','numeral':'Numbers','question word':'Question words','particle':'Particles','interjection':'Interjections','greeting / expression':'Greetings','expression':'Expressions','article':'Articles','abbreviation':'Abbreviations','word part':'Word parts'};
+const POS_ORDER=['noun','verb','sep','prep','adjective','adverb','preposition','pronoun','conjunction','numeral','question word','particle','interjection','greeting / expression','expression','article','abbreviation','word part'];
+const POS_PLURAL={'noun':'Nouns','verb':'Verbs','sep':'Separable verbs','prep':'Verbs with preposition','adjective':'Adjectives','adverb':'Adverbs','preposition':'Prepositions','pronoun':'Pronouns','conjunction':'Conjunctions','numeral':'Numbers','question word':'Question words','particle':'Particles','interjection':'Interjections','greeting / expression':'Greetings','expression':'Expressions','article':'Articles','abbreviation':'Abbreviations','word part':'Word parts'};
 function testChs(t,k){return k?[CH.find(c=>c.k===k)]:testCh(t)}
 function pickTest(t,k){ // ask what kind of test before starting
   const chs=testChs(t,k),pool=chs.flatMap(c=>chWords(c.k)),cnt=posCount(pool);
@@ -1085,7 +1091,7 @@ function prepHTML(w){const k=PR&&PR.w[w.id];if(!k)return '';const l=PR.v[k],note
   const one=l.length===1;
   return wrap((one?'':`<p class="muted">The preposition depends on what you want to say:</p>`)+`<ul class="pp">${l.map(([p,c,when,ex,en])=>`<li><b class="ppn"><span lang="de">${esc(p)}</span> + ${c==='A'?'Akkusativ':'Dativ'}</b><div>${esc(/^(sich|es|etwas|ein Gespräch|zu tun|angestellt|an jemandem)\b/.test(when)?when:when[0].toUpperCase()+when.slice(1))}${/[.!?]$/.test(when)?'':'.'}</div><p lang="de">${gmd(ex)}</p><span class="muted small">${esc(en)}</span></li>`).join('')}</ul>`)}
 function wordModal(id){const w=BY[id];if(!w)return;const s=S.w[id],c=chOf(w);openOv();$('#ov-bar').style.width='0';$('#ov-n').textContent='';
-  $('#ov-body').innerHTML=`<div class="ix fc" style="cursor:default"><span class="tag">${c.lv} · Kap. ${c.ch} · Nr. ${w.no}${w.lab?' · '+esc(w.lab):''}</span><span class="pos postag">${esc(posLabel(w))}</span>${cardFront(w,'de')}${cardBack(w)}</div><div id="pp"></div><div id="cj"></div><div class="kv"><b>Revisited</b><span>${s?s[2]:0} times (✓ ${s?s[3]:0}, ✗ ${s?s[4]:0})</span>${w.tp?`<b>Topic</b><span>${esc(TOPICS[w.tp])}</span>`:''}${w.fq?`<b>Frequency</b><span>${fqHTML(w)}</span>`:''}<b>Strength</b><span class="dots">${strength(s)}</span><b>Glossary line</b><span>${esc(w.de)}</span></div>`;
+  $('#ov-body').innerHTML=`<div class="ix fc" style="cursor:default"><span class="tag">${c.lv} · Kap. ${c.ch} · Nr. ${w.no}${w.lab?' · '+esc(w.lab):''}</span><span class="pos postag">${esc(posLabel(w))}</span>${cardFront(w,'de')}${cardBack(w,true)}</div><div id="pp"></div><div id="cj"></div><div class="kv"><b>Revisited</b><span>${s?s[2]:0} times (✓ ${s?s[3]:0}, ✗ ${s?s[4]:0})</span>${w.tp?`<b>Topic</b><span>${esc(TOPICS[w.tp])}</span>`:''}${w.fq?`<b>Frequency</b><span>${fqHTML(w)}</span>`:''}<b>Strength</b><span class="dots">${strength(s)}</span><b>Glossary line</b><span>${esc(w.de)}</span></div>`;
   if(w.pos==='verb')PRP.then(()=>{const e=$('#pp');if(e&&!SES&&!TEST)e.innerHTML=prepHTML(w)});
   if(w.pos==='verb')CJP.then(()=>{const e=$('#cj');if(e&&!SES&&!TEST)e.innerHTML=conjHTML(w)})}
 document.addEventListener('click',e=>{
@@ -1159,7 +1165,7 @@ function renderChapter(){
   if(qi.value!==CPF.q)qi.value=CPF.q;qi.setAttribute('value',CPF.q);
   const list=filterWords(ws,CPF);
   $('#cp-count').textContent=!list.length?'No words match':list.length<n?`${list.length} word${list.length===1?'':'s'}`:'';
-  $('#cp-list').innerHTML=list.length?`<table class="wtab">${$('#w-table thead').outerHTML}<tbody>${list.map(wordRow).join('')}</tbody></table>`:'';
+  PVROW=CPF.pos==='prep';$('#cp-list').innerHTML=list.length?`<table class="wtab">${$('#w-table thead').outerHTML}<tbody>${list.map(wordRow).join('')}</tbody></table>`:'';
 }
 // ---- swipeable pages: the neighbouring page slides in beside the current one ----
 // area = where a swipe can start, page = what slides; o.next(dir) = neighbour or null, o.html(key) = its content, o.show(key) = switch to it
