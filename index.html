@@ -129,7 +129,7 @@ main.wrap{padding-top:10px;padding-bottom:60px}
 .prow .d{font:800 18px Figtree,sans-serif}
 .prow.cur .d{color:var(--red)}
 .prow .chs{display:grid;gap:6px}
-.cbtn{display:flex;gap:6px;justify-content:flex-end}.cbtn button{min-height:38px;padding:0 12px;font-size:14px}
+.task .tb button{padding:0 10px}.cbtn{display:flex;gap:6px;justify-content:flex-end}.cbtn button{min-height:38px;padding:0 12px;font-size:14px}
 .testrow{grid-template-columns:90px minmax(0,1fr) auto!important}
 .chline{display:grid;grid-template-columns:minmax(0,1fr) 90px 150px;gap:10px;align-items:center;font-size:15px}
 .testrow{background:var(--blue2);border-radius:14px;padding:12px 14px;border:0}
@@ -321,7 +321,7 @@ tr.click{cursor:pointer}
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards, word details and practice.</p><button id="o-guide">Show the tour</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:13</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:23</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -510,8 +510,8 @@ tr.click{cursor:pointer}
       <h2>Willkommen!</h2><p>Learn the words of Netzwerk neu A1, A2 and B1, one chapter at a time.</p><p class="muted">Swipe left to see how it works.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-lv"><span>A1</span><span>A2</span><span>B1</span><i></i></div><div class="gd-pages"><div>A1 chapters</div><div>A2 chapters</div></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2 and B1.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
-    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">Kapitel 1: Guten Tag!<span><em>Learn</em><em>Test</em></span></div><div class="gd-row" style="top:122px">Kapitel 2: Freunde<span><em>Learn</em><em>Test</em></span></div><div class="gd-dot gd-tap" style="top:16px;left:62%"></div></div>
-      <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Test</b> checks them with multiple-choice questions.</p><p>The most common words come first, and words that belong together are close to each other.</p></div></section>
+    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">Kapitel 1: Guten Tag!<span><em>Learn</em><em>Revise</em><em>Test</em></span></div><div class="gd-row" style="top:122px">Kapitel 2: Freunde<span><em>Learn</em><em>Revise</em><em>Test</em></span></div><div class="gd-dot gd-tap" style="top:16px;left:62%"></div></div>
+      <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Revise</b> goes once through the words you have already learned. <b>Test</b> checks them with multiple-choice questions.</p><p>The most common words come first, and words that belong together are close to each other.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1">die Katze</div><div class="gd-c gd-fly">der Hund<small>dog</small></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">warten<small style="display:block;font-weight:600;color:var(--mute)">to wait</small></div><div class="gd-w"><b>warten</b><small>to wait</small><ul><li>Ways to use it</li><li>Preposition: auf</li><li>Verb forms</li></ul></div><div class="gd-dot gd-tap" style="top:12px;left:60%"></div></div>
@@ -675,7 +675,7 @@ function renderToday(){
   const card=k=>`<div class="task${k.done?' done':''}${k.k?' chcard':''}" ${k.k?`data-chopen="${k.k}" role="link" tabindex="0" aria-label="Show all words of ${esc(k.h)}"`:''}><div><h3>${esc(k.h)}</h3><div class="small muted">${esc(k.s)}</div></div><div class="tb">${k.btn||''}</div><div class="bar"><i style="width:${Math.round(k.p*100)}%"></i></div></div>`;
   $('#t-tasks').innerHTML=chs.map(c=>{const n=chWords(c.k).length,l=chLearned(c.k);
     return card({k:c.k,h:`Kapitel ${c.ch}: ${c.title}`,s:`${l} of ${n} words learned`,p:n?l/n:0,done:n>0&&l===n,
-      btn:(l<n?`<button class="pri" data-act="learn" data-k="${c.k}">Learn</button>`:'')+`<button data-act="test" data-k="${c.k}">Test</button>`})}).join('');
+      btn:(l<n?`<button class="pri" data-act="learn" data-k="${c.k}">Learn</button>`:'')+`<button ${l<n?'':'class="pri" '}data-act="chrev" data-k="${c.k}" ${l?'':'disabled aria-label="Revise, learn some words first"'}>Revise</button><button data-act="test" data-k="${c.k}">Test</button>`})}).join('');
 }
 function showWOM(w){
   if(!w)return;const c=chOf(w);
@@ -759,6 +759,7 @@ function startSession(kind,k){
     if(!left.length&&l.length){if(lFiltered()){l.forEach(w=>{S.w[w.id][1]=0});save([...new Set(l.map(w=>chOf(w).k))])}else S.meta.cyc=cyc()+1;left=l}
     shuffle(left=[...left]);if(left.length>1&&left[0].id===S.meta.rvLast)left.push(left.shift()); // a new cycle never starts with the word just seen
     base=l.length-left.length;q=left.map(w=>({w,mode:'recall'}))}
+  else if(kind==='chrev'){q=chWords(k).filter(w=>learned(w.id)).map(w=>({w,mode:'recall'}))}
   else if(kind==='missed'){q=W.filter(w=>MISSED.includes(w)).map(w=>({w,mode:'recall'}))}
   else{const ws=nextNew(S.meta.prefs.batch,k);
     // learning round: see each word, then recall it later in the round (spaced inside the session)
@@ -836,7 +837,7 @@ function enableSwipe(){
 function drawBar(){
   const it=SES.q[SES.i];if(!it)return;const gr=$('#gr');if(!gr)return;
   const canForgot=SES.flipped&&it.mode!=='intro'&&!it.applied;const ok=it.ok===undefined?true:it.ok;
-  gr.innerHTML=(canForgot?`<div class="small muted" style="margin-top:10px">${esc(nextInfo(it,ok))}</div><div style="text-align:center">${ok?'<button id="forgot" class="lnk" style="color:var(--bad)">I didn’t remember it'+(SES.kind==='revise'?'':' — show it again soon')+'</button>':'<button id="forgot" class="lnk" style="color:var(--blue)">Undo — I did remember it</button>'}</div>`:'')+
+  gr.innerHTML=(canForgot?`<div class="small muted" style="margin-top:10px">${esc(nextInfo(it,ok))}</div><div style="text-align:center">${ok?'<button id="forgot" class="lnk" style="color:var(--bad)">I didn’t remember it'+(['revise','chrev'].includes(SES.kind)?'':' — show it again soon')+'</button>':'<button id="forgot" class="lnk" style="color:var(--blue)">Undo — I did remember it</button>'}</div>`:'')+
     `<div class="grades deckbar"><button id="pv" aria-label="Previous card" ${SES.i<=0?'disabled':''}>←</button><button class="pri" id="show">${SES.flipped?'Hide details':'Show meaning'}<span class="kbd"> (Space)</span></button><button id="nx" aria-label="Next card">→</button></div>`;
   $('#pv').onclick=deckBack;$('#nx').onclick=deckFwd;$('#show').onclick=()=>flip();
   const f=$('#forgot');if(f)f.onclick=()=>{it.ok=!ok;drawBar()};
@@ -845,10 +846,10 @@ function showCard(how){
   const it=SES.q[SES.i];if(!it){endSession();return}
   const w=it.w,c=chOf(w),s=S.w[w.id],side=it.mode==='intro'?'de':dirFor(it);SES.flipped=false;if(hasClip(w.id))loadAud(w.id);$('#ov').scrollTop=0;
   if(SES.kind==='learn'){const N=SES.words.length,d=SES.words.filter(id=>learned(id)).length;$('#ov-bar').style.width=(d/N*100)+'%';$('#ov-n').textContent=`${d} / ${N} words learned`}
-  else{const n=SES.base+SES.i,N=SES.base+SES.q.length;$('#ov-bar').style.width=(n/N*100)+'%';$('#ov-n').textContent=SES.kind==='revise'?`${n} / ${N} words revised`:`${n+1} / ${N}`}
+  else{const n=SES.base+SES.i,N=SES.base+SES.q.length;$('#ov-bar').style.width=(n/N*100)+'%';$('#ov-n').textContent=['revise','chrev'].includes(SES.kind)?`${n} / ${N} words revised`:`${n+1} / ${N}`}
   const face=FACE=x=>{const v=x.w,k=chOf(v),z=S.w[v.id];return `<span class="tag">${k.lv} · Kap. ${k.ch} · Nr. ${v.no}<br>revisited ${z?z[2]:0}×</span><span class="pos postag">${esc(posLabel(v))}</span><div class="fcin">${cardFront(v,x.mode==='intro'?'de':dirFor(x))}`};
   const under=SES.q.slice(SES.i+1,SES.i+4).map((x,j)=>`<div class="ix fc under u${j+1}" aria-hidden="true" inert>${face(x)}</div></div>`).reverse().join('');
-  const lead=it.mode==='intro'?'New word':(it.learn?'Do you remember it?':'Practice');
+  const lead=it.mode==='intro'?'New word':(it.learn?'Do you remember it?':SES.kind==='chrev'?'Revise':'Practice');
   $('#ov-body').innerHTML=`<div class="small muted">${lead} · card ${SES.base+SES.i+1} of ${SES.base+SES.q.length} — tap anywhere to see the meaning, swipe ← for the next card, → to go back</div><div class="deckst${how==='back'||how==='drop'?' cameback':''}" id="deckst">${under}<div class="ix fc tapcard" id="fc" tabindex="0">${face(it)}<div id="back"></div></div></div></div><div id="gr"></div>`;
   const cd=$('#fc');
   drawBar();
@@ -892,6 +893,7 @@ function flipFill(it){
 // learned. There are no review dates. A correct answer to a learned word raises its strength, a wrong one resets it.
 function nextInfo(it,ok){
   if(SES.kind==='revise')return ok===false?'Noted. It comes again in the next cycle.':'';
+  if(SES.kind==='chrev')return ok===false?'Noted. You will see it in the list at the end.':'';
   if(ok===false)return 'It comes back in a few cards so you can see it again.';
   if(it.learn)return it.step===2?'Learned!':'You will see it once more later in this round.';
   return ''}
@@ -905,7 +907,7 @@ function apply(it,ok){
     else{s[0]=1;logDay('n')}
   }else{
     logDay('r');
-    if(ok===false){if(!wasNew)s[0]=1;if(!rev)later(4,{relearn:1})}
+    if(ok===false){if(!wasNew)s[0]=1;if(!rev&&SES.kind!=='chrev')later(4,{relearn:1})}
     else if(!it.relearn&&!wasNew)s[0]=Math.min(9,s[0]+1);
   }
   S.w[w.id]=s;save([chOf(w).k]);
@@ -977,6 +979,10 @@ function endSession(){$('#ov').classList.remove('deck');
   const stat=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;let title='Fertig!',text='',bar='',stats='',btn='';
   if(kind==='revise'){const some=lFiltered();if(!some)S.meta.cyc=cyc()+1;
     text=`You have revised ${N===1?'your 1 learned word':`all ${N} ${some?'chosen':'learned'} words`}.`;btn='<button class="pri" data-act="revise">Start again</button>'}
+  else if(kind==='chrev'){const c=CH.find(x=>x.k===sk),n=chWords(sk).length,l=chLearned(sk),name=`${c.lv} Kapitel ${c.ch}`;
+    text=`You have revised ${N===1?'the 1 word':`all ${N} words`} you learned in ${name}: ${esc(c.title)}.`;
+    btn=`<button class="pri" data-act="chrev" data-k="${sk}">Revise again</button>${l<n?`<button data-act="learn" data-k="${sk}">Learn new words</button>`:`<button data-act="test" data-k="${sk}">Test this chapter</button>`}`;
+    bar=`<div class="chp"><div class="small"><b>${name}</b><span class="muted">${l} of ${n} words</span></div><div class="bar"><i style="width:${l/n*100}%"></i></div></div>`}
   else if(kind==='learn'&&words.length){const c=chOf(BY[words[0]]),n=chWords(c.k).length,l=chLearned(c.k),nx=CH[CH.indexOf(c)+1],name=`${c.lv} Kapitel ${c.ch}`;
     if(l>=n){title='Geschafft!';text=`You have learned all ${n} words of ${name}: ${esc(c.title)}.`;
       btn=`<button class="pri" data-act="test" data-k="${c.k}">Test this chapter</button>${nx&&chLearned(nx.k)<chWords(nx.k).length?`<button data-act="learn" data-k="${nx.k}">Learn ${nx.lv} Kapitel ${nx.ch}</button>`:''}`}
@@ -985,7 +991,7 @@ function endSession(){$('#ov').classList.remove('deck');
   else text='Practice complete.';
   stats=`<div class="sts">${stat(t.n,'new today')}${stat(all,'learned in total')}${stat(days,days===1?'day in a row':'days in a row')}</div>`;
   const quote=quoteHTML();save();$('#ov-bar').style.width='100%';$('#ov-n').textContent='';$('#ov').scrollTop=0;
-  $('#ov-body').innerHTML=`<div class="res fin"><div class="score">${title}</div><p>${text}</p>${bar}${quote}${stats}${hard.length?`<div class="hrd"><b>Look at these again</b><ul>${hard.slice(0,6).map(w=>`<li><b lang="de">${deHead(w)}</b><span>${esc(w.en)}</span></li>`).join('')}</ul>${hard.length>6?`<p class="small muted">and ${hard.length-6} more</p>`:''}</div>`:''}<div class="fbt">${btn}<button id="ov-done">Close</button></div></div>`;
+  $('#ov-body').innerHTML=`<div class="res fin"><div class="score">${title}</div><p>${text.replace(/([!?])\.$/,"$1")}</p>${bar}${quote}${stats}${hard.length?`<div class="hrd"><b>Look at these again</b><ul>${hard.slice(0,6).map(w=>`<li><b lang="de">${deHead(w)}</b><span>${esc(w.en)}</span></li>`).join('')}</ul>${hard.length>6?`<p class="small muted">and ${hard.length-6} more</p>`:''}</div>`:''}<div class="fbt">${btn}<button id="ov-done">Close</button></div></div>`;
   $('#ov-done').onclick=closeOv;renderAll();$('.fbt button')?.focus({preventScroll:true});
 }
 
@@ -1194,7 +1200,7 @@ document.addEventListener('click',e=>{
   const rpg=e.target.closest('[data-rpg]');if(rpg&&!rpg.disabled){RPG=+rpg.dataset.rpg;renderLearned();$('#l-count').scrollIntoView({block:'start'});return}
   const co=e.target.closest('[data-chopen]');if(co&&!e.target.closest('button')){CPF=blankF();location.hash='ch-'+co.dataset.chopen;window.scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a){const act=a.dataset.act;
-    if(act==='learn')startSession('learn',a.dataset.k);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')pickTest(+a.dataset.t,a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}else if(act==='test-go')startTest(+a.dataset.t,a.dataset.k,a.dataset.p||'');
+    if(act==='learn'||act==='chrev')startSession(act,a.dataset.k);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')pickTest(+a.dataset.t,a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}else if(act==='test-go')startTest(+a.dataset.t,a.dataset.k,a.dataset.p||'');
     else if(act==='ahead'){const b=currentBlock();S.meta.unlock[b]=today();save();renderAll()}return}
   const vp=e.target.closest('[data-vp]');if(vp&&TEST&&!TEST.answered){const q=TEST.qs[TEST.i];const [pi,oi]=vp.dataset.vp.split(':').map(Number);if(q.picked[pi]!=null)return;q.picked[pi]=oi;
     const btns=[...document.querySelectorAll(`[data-vp^="${pi}:"]`)];btns.forEach((b,i)=>{if(q.parts[pi].opts[i].ok)b.classList.add('right');else if(i===oi)b.classList.add('wrong');b.disabled=true});
