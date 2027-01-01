@@ -52,7 +52,7 @@ nav .short{display:none}
  header .wrap{padding-block:10px;gap:2px}
  header h1{font-size:20px}
  #sync{font-size:12px}
- nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--blue);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:6px 4px calc(6px + var(--sb));box-shadow:0 -4px 16px rgba(0,0,0,.18)}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--blue);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px 4px calc(6px + var(--sb));box-shadow:0 -4px 16px rgba(0,0,0,.18)}
  nav a{justify-content:center;font-size:14px;padding:8px 2px;min-height:48px;text-align:center}
  nav .full{display:none}nav .short{display:inline}
  body{padding-bottom:calc(76px + var(--sb))}
@@ -67,7 +67,6 @@ nav .short{display:none}
     <a href="#learn" data-v="today">Words</a>
     <a href="#grammar" data-v="grammar">Grammar</a>
     <a href="#everyday" data-v="everyday"><span class="full">Everyday German</span><span class="short">Everyday</span></a>
-    <a href="#practice" data-v="practice">Practice</a>
     <a href="#prefs" data-v="prefs"><span class="full">Settings</span><span class="short">Settings</span></a>
   </nav>
   <div id="sync">Loading vocabulary…</div>
@@ -116,7 +115,7 @@ main.wrap{padding-top:10px;padding-bottom:60px}
 .stat span{font-size:13px;color:var(--mute)}
 </style>
 <main class="wrap">
-<div class="lvhead" id="lvbar"><div class="lvtabs" style="--n:3" id="t-lv" role="group" aria-label="Level"><button data-lv="A1">A1</button><button data-lv="A2">A2</button><button data-lv="B1">B1</button><i aria-hidden="true"></i></div></div>
+<div class="lvhead" id="lvbar"><div class="lvtabs" style="--n:4" id="t-lv" role="group" aria-label="Level"><button data-lv="A1">A1</button><button data-lv="A2">A2</button><button data-lv="B1">B1</button><button data-lv="All">All</button><i aria-hidden="true"></i></div></div>
 <section class="view" id="v-today">
   <div id="t-page"><p class="muted" id="t-sub"></p>
   <div class="tasks chgrid" id="t-tasks"></div></div>
@@ -202,7 +201,7 @@ tr.click{cursor:pointer}
 .pnb{justify-content:space-between;margin-top:18px}.pnb a{flex:1 1 0;justify-content:center}
 #v-chapter,#v-today,#v-grammar,#v-gtopic,#v-practice{touch-action:pan-y}
 #v-today,#v-grammar,#v-gtopic,#v-practice{min-height:70vh}#rv-root,#rv-page,#rv-page>div{display:flow-root}#rv-page>div:not(.on){display:none}
-@media(max-width:700px){.filters.f4 select{flex:1 1 calc(50% - 5px);width:0}#rv-tabs button{font-size:15px}}@media(max-width:350px){#rv-tabs button{font-size:13px}}
+@media(max-width:700px){.filters.f4 select{flex:1 1 calc(50% - 5px);width:0}}
 .rvtop{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.rvtop p{margin:0}.rvtop b{font-size:20px}
 @media(max-width:700px){.rvtop button{width:100%;min-height:52px;font-size:17px}}
 #g-page{display:flow-root}#g-sub{margin-top:0}#t-page{display:flow-root}#t-sub{margin-top:0}
@@ -212,6 +211,7 @@ tr.click{cursor:pointer}
 .lvtabs button[aria-pressed=true]{color:var(--hl)}
 :root[data-theme=dark] .lvtabs button[aria-pressed=true]{color:var(--ink)}
 @media(max-width:400px){.lvtabs button{font-size:17px}}@media(max-width:370px){.lvtabs button{font-size:15px}}
+#rv-bar{top:calc(53px + var(--st));border:0;padding:6px 0 8px;margin:-6px 0 6px}#rv-tabs{background:var(--blue2);border-radius:12px;padding:4px}#rv-tabs button{min-height:44px;border-radius:9px;font-size:16px;font-weight:700}#rv-tabs button[aria-pressed=true],:root[data-theme=dark] #rv-tabs button[aria-pressed=true]{background:light-dark(var(--card),var(--blue));color:light-dark(var(--hl),#fff);box-shadow:0 1px 4px rgba(0,0,0,.16)}#rv-tabs i{display:none}@media(max-width:420px){#rv-tabs{padding:3px}#rv-tabs button{font-size:14px}}@media(max-width:350px){#rv-tabs button{font-size:12.5px;letter-spacing:-.01em}}
 .lvtabs i::after{content:'';display:block;height:100%;width:44px;margin:0 auto;border-radius:2px;background:var(--blue)}
 .lvtabs i{position:absolute;left:0;bottom:-1px;width:calc(100%/var(--n));height:4px;transition:transform .28s cubic-bezier(.22,.8,.3,1)}
 .chghost{position:fixed;bottom:0;overflow:hidden;pointer-events:none;background:var(--bg)}
@@ -263,7 +263,7 @@ tr.click{cursor:pointer}
 <section class="view" id="v-gtopic"></section>
 
 <section class="view" id="v-practice"><div id="rv-root">
-  <div class="lvhead" id="rv-bar"><div class="lvtabs" style="--n:3" id="rv-tabs" role="group" aria-label="Practice"><button data-rvt="learned">Learned words</button><button data-rvt="all">All words</button><button data-rvt="test">Custom Test</button><i aria-hidden="true"></i></div></div>
+  <div class="lvhead" id="rv-bar"><div class="lvtabs" style="--n:3" id="rv-tabs" role="group" aria-label="All chapters"><button data-rvt="all">All words</button><button data-rvt="learned">Learned words</button><button data-rvt="test">Custom Test</button><i aria-hidden="true"></i></div></div>
   <div id="rv-page">
   <div id="p-learned"><div class="rvtop" id="l-top0"></div><div id="l-box">
   <div class="filters f4">
@@ -319,10 +319,10 @@ tr.click{cursor:pointer}
       <div class="psave"><button class="pri" id="o-save">Save word number</button><span class="small" id="o-saved" role="status"></span></div>
     </div>
     <div class="pcol">
-      <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards, word details and practice.</p><button id="o-guide">Show the tour</button></div>
+      <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards and word details.</p><button id="o-guide">Show the tour</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:46</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:53</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -370,7 +370,7 @@ tr.click{cursor:pointer}
 .pager button{min-width:44px;padding:0 12px}
 .pager button[aria-current=page]{background:var(--blue);color:#fff}
 .pager .gap{color:var(--mute);padding:0 2px}
-#w-count,#l-count{scroll-margin-top:calc(70px + var(--st))}
+#w-count,#l-count{scroll-margin-top:calc(124px + var(--st))}
 .pic{display:flex;justify-content:center;margin:12px auto 0;width:120px;height:120px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-sizing:border-box}.pic svg{width:100%;height:100%}@media(max-width:600px){.pic{width:96px;height:96px;padding:10px}}
 .pron{margin-top:4px;font-size:15px;color:var(--muted,#5b6275)}.pron b{color:var(--ink,#111);font-weight:700}.pron .ipa{font-family:"Doulos SIL","Charis SIL","Gentium Plus","Lucida Sans Unicode","Segoe UI",system-ui,sans-serif;margin-left:6px;white-space:nowrap}.pron .syl{letter-spacing:.2px}
 .fc.card-in{animation:cardIn .28s cubic-bezier(.2,.8,.3,1)}
@@ -471,7 +471,7 @@ tr.click{cursor:pointer}
 .gd-dot{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--red);opacity:0;left:50%;top:50%;margin:20px 0 0 -17px}
 .gd-row{position:absolute;left:24px;right:24px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:11px 14px;font-weight:700;font-size:15px}
 .gd-row span{display:flex;gap:8px;margin-top:9px}.gd-row em{flex:1;font-style:normal;text-align:center;border-radius:8px;padding:5px;font-size:14px;background:var(--blue2)}.gd-row em:first-child{background:var(--blue);color:#fff}
-.gd-lv{position:absolute;left:50%;top:26px;margin-left:-96px;display:grid;grid-template-columns:repeat(3,64px);text-align:center;font-weight:800;font-size:18px}
+.gd-lv{position:absolute;left:50%;top:26px;margin-left:-128px;display:grid;grid-template-columns:repeat(4,64px);text-align:center;font-weight:800;font-size:18px}
 .gd-lv i{position:absolute;left:14px;bottom:-6px;width:36px;height:4px;border-radius:2px;background:var(--blue)}
 .gd-pages{position:absolute;top:74px;left:24px;right:24px;bottom:22px;display:flex;gap:16px}
 .gd-pages div{flex:0 0 100%;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-content:center;font-weight:700}
@@ -509,16 +509,16 @@ tr.click{cursor:pointer}
   <div class="gd-view" id="gd-view"><div class="gd-track" id="gd-track">
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1"></div><div class="gd-c">Hallo!<small>Hello!</small></div></div>
       <h2>Willkommen!</h2><p>Learn the words of Netzwerk neu A1, A2 and B1, one chapter at a time.</p><p class="muted">Swipe left to see how it works.</p></div></section>
-    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-lv"><span>A1</span><span>A2</span><span>B1</span><i></i></div><div class="gd-pages"><div>A1 chapters</div><div>A2 chapters</div></div><div class="gd-dot gd-swipe"></div></div>
-      <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2 and B1.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
+    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-lv"><span>A1</span><span>A2</span><span>B1</span><span>All</span><i></i></div><div class="gd-pages"><div>A1 chapters</div><div>A2 chapters</div></div><div class="gd-dot gd-swipe"></div></div>
+      <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2, B1 and All.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">Kapitel 1: Guten Tag!<span><em>Learn</em><em>Revise</em><em>Test</em></span></div><div class="gd-row" style="top:122px">Kapitel 2: Freunde<span><em>Learn</em><em>Revise</em><em>Test</em></span></div><div class="gd-dot gd-tap" style="top:16px;left:62%"></div></div>
       <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Revise</b> goes once through the words you have already learned. <b>Test</b> asks you about every word you have learned, with multiple-choice questions.</p><p>You can close Revise and Test at any time and continue later.</p><p>The most common words come first, and words that belong together are close to each other.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1">die Katze</div><div class="gd-c gd-fly">der Hund<small>dog</small></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">warten<small style="display:block;font-weight:600;color:var(--mute)">to wait</small></div><div class="gd-w"><b>warten</b><small>to wait</small><ul><li>Ways to use it</li><li>Preposition: auf</li><li>Verb forms</li></ul></div><div class="gd-dot gd-tap" style="top:12px;left:60%"></div></div>
       <h2>Tap a word for more</h2><p>Tap a chapter to see all its words, or only the ones you have learned. Swipe for the next chapter. Tap any word to open it and hear how it sounds.</p><p>Verbs also show the different <b>ways to use them</b> with example sentences, their prepositions and all their forms.</p></div></section>
-    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-pt"><span>Learned words</span><span>All words</span><span>Custom Test</span><i></i></div><div class="gd-pages three"><div>Revise words<small>in random order</small></div><div>Every word<small>A1, A2 and B1</small></div><div>Your own test<small>from any chapters</small></div></div></div>
-      <h2>Revise in Practice</h2><p><b>Learned words</b> lists what you have learned. Revise it in random order, and no word repeats until you have seen them all.</p><p><b>All words</b> lets you search and filter everything. <b>Custom Test</b> makes a test from the chapters you choose.</p></div></section>
+    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-pt"><span>All words</span><span>Learned words</span><span>Custom Test</span><i></i></div><div class="gd-pages three"><div>Every word<small>A1, A2 and B1</small></div><div>Revise words<small>in random order</small></div><div>Your own test<small>from any chapters</small></div></div></div>
+      <h2>Everything under All</h2><p>On the Words page, open <b>All</b>. <b>All words</b> lets you search and filter everything.</p><p><b>Learned words</b> lists what you have learned. Revise it in random order, and no word repeats until you have seen them all.</p><p><b>Custom Test</b> makes a test from the chapters you choose.</p></div></section>
     <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>Grammar</b>Look up the rules for A1, A2 and B1, topic by topic.</li><li><b>Everyday German</b>Phrases and dialogues for daily life.</li><li><b>Settings</b>Choose how many words you get per round, which side of the card comes first, and whether words are read aloud. You can also see this tour again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
   </div></div>
   <div class="gd-dots" id="gd-dots" aria-hidden="true"></div>
@@ -664,8 +664,9 @@ const strength=s=>{const b=s?s[0]:0;return '●'.repeat(Math.min(5,Math.ceil(b/2
 
 // ---------- TODAY ----------
 let lastWOM=null;
-const LVS=['A1','A2','B1']; // tabs inside Words
-function lvMark(lv){$$('#t-lv [data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));$('#t-lv i').style.transform=`translateX(${LVS.indexOf(lv)*100}%)`}
+const LVS=['A1','A2','B1'],WTABS=[...LVS,'All']; // tabs inside Words; All is its own view, #v-practice
+let WALL=false; // Words was left on the All tab
+function lvMark(lv){$$('#t-lv [data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));$('#t-lv i').style.transform=`translateX(${WTABS.indexOf(lv)*100}%)`}
 function renderToday(){
   checkProgress();
   if(!S.meta.prefs.lv)S.meta.prefs.lv=blockCh(currentBlock())[0].lv;
@@ -1055,9 +1056,9 @@ function rvDefaults(){const r=S.meta.prefs.rv||{};const learnedChs=CH.filter(c=>
 // does a word match the custom test's filters?
 const rvMatch=(w,r)=>(!r.pos||posIs(w,r.pos))&&(!r.tp||w.tp===r.tp)&&(!r.fq||String(w.fq)===String(r.fq))&&(r.only!=='learned'||learned(w.id));
 function openReview(){RVT='test';if(location.hash!=='#practice')location.hash='practice';else renderReview()}
-// Practice has three tabs: the learned words (with a round of cards to revise them), the test and all words
-const RTABS=['learned','all','test'];
-let RVT='learned',RPG=0;
+// Words > All has three tabs: all words, the learned words (with a round of cards to revise them) and the test
+const RTABS=['all','learned','test'];
+let RVT='all',RPG=0;
 // A cycle shows every learned word once, in random order, before any word comes again. It goes on where it stopped:
 // w[id][1] = -(number of the cycle the word was last shown in)
 const cyc=()=>S.meta.cyc||1,revised=w=>S.w[w.id][1]===-cyc();
@@ -1072,7 +1073,7 @@ function renderLearned(){const l=learnedWords(),n=l.length;$('#l-box').style.dis
   $('#l-body').innerHTML=shown.map(w=>{const c=chOf(w),h=c.k===last?'':`<tr class="wgrp"><td colspan="8">${c.lv} · Kapitel ${c.ch}: ${esc(c.title)} <span class="muted small">${per[c.k]}</span></td></tr>`;last=c.k;return h+wordRow(w)}).join('')}
 function rvMark(t){$$('#rv-tabs [data-rvt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rvt===t));$('#rv-tabs i').style.transform=`translateX(${RTABS.indexOf(t)*100}%)`}
 const rvFill=t=>t==='test'?renderRvTest():t==='all'?renderWords():renderLearned();
-function renderReview(){rvMark(RVT);RTABS.forEach(t=>$('#p-'+t).classList.toggle('on',t===RVT));rvFill(RVT)}
+function renderReview(){lvMark('All');rvMark(RVT);RTABS.forEach(t=>$('#p-'+t).classList.toggle('on',t===RVT));rvFill(RVT)}
 function renderRvTest(){
   const d=rvDefaults(),root=$('#p-test');
   const lvBlock=lv=>{const cs=CH.filter(c=>c.lv===lv);return `<fieldset class="rvlv"><legend><label><input type="checkbox" data-rvlv="${lv}"> <b>All ${lv}</b></label></legend>${cs.map(c=>{const n=chWords(c.k).length,l=chLearned(c.k);return `<label class="rvch"><input type="checkbox" name="rvch" value="${c.k}" ${d.chs.includes(c.k)?'checked':''}> <span>Kapitel ${c.ch}: ${esc(c.title)} <span class="small muted">· ${l}/${n} learned</span></span></label>`}).join('')}</fieldset>`};
@@ -1306,14 +1307,15 @@ const CHP=mkPager($('#v-chapter'),$('#v-chapter'),{ // chapters
   show(key,scroll){CPK=key;renderChapter();scroll();location.hash='ch-'+key}});
 // Words tab: A1, A2, B1
 const barH=()=>$('#lvbar').offsetHeight+safeTop(),lvShow=lv=>{S.meta.prefs.lv=lv;renderToday()};
-const LVP=mkPager($('#v-today'),$('#t-page'),{next:d=>LVS[LVS.indexOf(S.meta.prefs.lv)+d],min:barH,mark:lvMark,
-  html(key){const l=S.meta.prefs.lv;lvShow(key);const h=$('#t-page').innerHTML;lvShow(l);return h},
-  show(key,scroll){lvShow(key);save();scroll()}});
-const rvH=()=>$('#rv-bar').offsetHeight+safeTop();
-const RVP=mkPager($('#v-practice'),$('#rv-page'),{ // Practice: learned words, all words, custom test
-  next:d=>RTABS[RTABS.indexOf(RVT)+d],min:rvH,mark:rvMark,
-  html(key){rvFill(key);return `<div class="on">${$('#p-'+key).innerHTML}</div>`},
-  show(key,scroll){RVT=key;renderReview();scroll()}});
+const LVP=mkPager($('#v-today'),$('#t-page'),{next:d=>WTABS[WTABS.indexOf(S.meta.prefs.lv)+d],min:barH,mark:lvMark,
+  html(key){if(key==='All'){renderReview();lvMark(S.meta.prefs.lv);return $('#v-practice').innerHTML}const l=S.meta.prefs.lv;lvShow(key);const h=$('#t-page').innerHTML;lvShow(l);return h},
+  show(key,scroll){if(key==='All'){location.hash='practice';route();scroll($('#v-practice'));return}lvShow(key);save();scroll()}});
+const rvH=()=>barH()+$('#rv-bar').offsetHeight,isLv=k=>LVS.includes(k);
+const RVP=mkPager($('#v-practice'),$('#rv-page'),{ // Words > All: all words, learned words, custom test; before the first one comes B1
+  next:d=>{const i=RTABS.indexOf(RVT)+d;return i<0?'B1':RTABS[i]},page:k=>isLv(k)?$('#v-practice'):null,min:k=>isLv(k)?barH():rvH(),mark:k=>isLv(k)?lvMark(k):rvMark(k),
+  html(key){if(isLv(key)){const l=S.meta.prefs.lv;lvShow(key);const h=$('#t-page').innerHTML;lvShow(l);lvMark('All');return h}
+    rvFill(key);return `<div class="on">${$('#p-'+key).innerHTML}</div>`},
+  show(key,scroll){if(isLv(key)){S.meta.prefs.lv=key;save();location.hash='learn';route();scroll($('#t-page'));return}RVT=key;renderReview();scroll()}});
 $('#rv-tabs').onclick=e=>{const b=e.target.closest('[data-rvt]');if(b&&b.dataset.rvt!==RVT)RVP.go(Math.sign(RTABS.indexOf(b.dataset.rvt)-RTABS.indexOf(RVT)),b.dataset.rvt)};
 // ---------- grammar cheat sheet ----------
 let GR=null,GLV='A1',GK=null; // topics by level, level shown, topic open
@@ -1371,7 +1373,8 @@ function route(){let h=location.hash.slice(1);if(h==='learn')h='today';
   if(h==='grammar'||h==='everyday'){setEv(h==='everyday');h='grammar'}
   const v=VIEWS.includes(h)?h:'today';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
-  $('#lvbar').style.display=v==='today'?'':'none';const nv=v==='chapter'?'today':['grammar','gtopic'].includes(v)?(EV?'everyday':'grammar'):v;document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderView(v)}
+  if(v==='practice')WALL=true;else if(v==='today'||v==='chapter')WALL=false;
+  $('#lvbar').style.display=v==='today'||v==='practice'?'':'none';const nv=v==='chapter'||v==='practice'?'today':['grammar','gtopic'].includes(v)?(EV?'everyday':'grammar'):v;document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderView(v)}
 function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='practice')renderReview();else renderPrefs()}
 function renderAll(){route()}
 window.addEventListener('hashchange',route);
@@ -1380,8 +1383,8 @@ window.addEventListener('hashchange',route);
   if($('#ov').classList.contains('on')){closeOv();return}
   const h=location.hash.slice(1);if(h&&h!=='learn'&&h!=='today'){if(canGoBack)history.back();else location.hash='learn';return}
   App.minimizeApp?App.minimizeApp():App.exitApp()})}
-$('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();location.hash=a.getAttribute('href').slice(1);route();window.scrollTo(0,0)}});
-$('#t-lv').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const d=LVS.indexOf(b.dataset.lv)-LVS.indexOf(S.meta.prefs.lv);if(d)LVP.go(Math.sign(d),b.dataset.lv)};
+$('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();const h=a.getAttribute('href').slice(1);location.hash=h==='learn'&&WALL?'practice':h;route();window.scrollTo(0,0)}});
+$('#t-lv').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const k=b.dataset.lv,all=$('#v-practice').classList.contains('on');if(all){if(k!=='All')RVP.go(-1,k);return}const d=WTABS.indexOf(k)-WTABS.indexOf(S.meta.prefs.lv);if(d)LVP.go(Math.sign(d),k)};
 if($('#t-next'))$('#t-next').onclick=()=>{const pool=CH.filter(c=>c.lv===(S.meta.prefs.lv||'A1')).flatMap(c=>chWords(c.k));if(!pool.length)return;let w;do{w=pool[Math.random()*pool.length|0]}while(pool.length>1&&w===lastWOM);lastWOM=w;showWOM(w)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#v-today').classList.contains('on')&&!$('#ov').classList.contains('on'))renderToday()});
 $('#cp-tabs').onclick=e=>{const b=e.target.closest('[data-cpt]');if(b&&b.dataset.cpt!==CPT){CPT=b.dataset.cpt;renderChapter()}};
