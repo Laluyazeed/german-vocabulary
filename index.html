@@ -178,7 +178,6 @@ tr.click{cursor:pointer}
  .wtab td:nth-child(5){grid-column:1/-1}
  .wtab td:nth-child(6){grid-column:1/-1;color:var(--mute);font-size:14px}
  .wtab td:nth-child(6):empty{display:none}
- .wtab td:nth-child(8){display:none}
  #tk-table th,#tk-table td{padding:8px 6px}
  .miss-t td{display:block;border:0;padding:2px 0}.miss-t tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
  .filters select,.filters input{flex:1 1 100%}
@@ -187,7 +186,6 @@ tr.click{cursor:pointer}
 .postag{position:absolute;top:10px;left:46px}
 .fq{white-space:nowrap;font-size:13px;color:var(--mute)}.fq i{font-style:normal;letter-spacing:1px;color:var(--hl)}.fq4 i,.fq3 i{color:var(--ok)}
 .tpc{background:transparent;border:1px solid var(--line);color:var(--mute)}
-.dots{letter-spacing:2px;color:var(--hl);white-space:nowrap}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <style>
@@ -274,7 +272,7 @@ tr.click{cursor:pointer}
     <input id="l-q" type="search" placeholder="Search German or English" aria-label="Search">
   </div>
   <div class="muted small" id="l-count"></div>
-  <table class="wtab nonum"><thead><tr><th>German</th><th>Word type</th><th>Topic</th><th>Frequency</th><th>English</th><th>Verb forms / plural</th><th>Revisited</th><th>Strength</th></tr></thead><tbody id="l-body"></tbody></table>
+  <table class="wtab nonum"><thead><tr><th>German</th><th>Word type</th><th>Topic</th><th>Frequency</th><th>English</th><th>Verb forms / plural</th><th>Revisited</th></tr></thead><tbody id="l-body"></tbody></table>
   <div class="pager" id="l-pager" role="navigation" aria-label="Pages"></div></div></div>
   <div id="p-test"></div>
   <div id="p-all"><div class="filters f4">
@@ -285,7 +283,7 @@ tr.click{cursor:pointer}
     <input id="w-q" type="search" placeholder="Search German or English" aria-label="Search">
   </div>
   <div class="muted small" id="w-count"></div>
-  <table class="wtab nonum" id="w-table"><thead><tr><th>German</th><th>Word type</th><th>Topic</th><th>Frequency</th><th>English</th><th>Verb forms / plural</th><th>Revisited</th><th>Strength</th></tr></thead><tbody id="w-body"></tbody></table>
+  <table class="wtab nonum" id="w-table"><thead><tr><th>German</th><th>Word type</th><th>Topic</th><th>Frequency</th><th>English</th><th>Verb forms / plural</th><th>Revisited</th></tr></thead><tbody id="w-body"></tbody></table>
   <div class="pager" id="w-pager" role="navigation" aria-label="Pages"></div></div>
   </div></div></section>
 
@@ -322,7 +320,7 @@ tr.click{cursor:pointer}
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards and word details.</p><button id="o-guide">Show the tour</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:53</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 20:09</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -660,7 +658,6 @@ const isSep=w=>w.pos==='verb'&&String(w.w).includes('|'),posIs=(w,p)=>p==='prep'
 const posCount=ws=>{const c={};for(const w of ws){if(w.pos)c[w.pos]=(c[w.pos]||0)+1;if(isSep(w))c.sep=(c.sep||0)+1;if(w.pv)c.prep=(c.prep||0)+1;if(w.pos==='verb'){const k=isIrr(w)?'irr':'reg';c[k]=(c[k]||0)+1}}return c};
 const posLabel=w=>{const p=w.pos||'';if(p==='noun'&&w.art){const g={der:'masculine',die:'feminine',das:'neuter'}[w.art];return g?'noun · '+g:'noun'}if(p==='verb'){const x=[isSep(w)&&'separable',w.refl&&'reflexive'].filter(Boolean);return x.length?'verb · '+x.join(', '):p}return p};
 const chOf=w=>CH.find(c=>c.lv===w.lv&&c.ch===w.ch);
-const strength=s=>{const b=s?s[0]:0;return '●'.repeat(Math.min(5,Math.ceil(b/2)))+'○'.repeat(5-Math.min(5,Math.ceil(b/2)))};
 
 // ---------- TODAY ----------
 let lastWOM=null;
@@ -705,7 +702,7 @@ const POS_FILTER=['noun','verb','reg','irr','sep','prep','adjective','adverb','p
 const blankF=()=>({pos:'',tp:'',fq:'',q:''}); // word type, topic, frequency, search text
 const WF={...blankF(),ch:''},LF={...blankF(),ch:''}; // filters of All words and of Learned words, ch = chapter
 let PVROW=false; // true while a list is filtered to verbs with preposition
-const wordRow=w=>{const s=S.w[w.id];return `<tr class="click" data-id="${esc(w.id)}"><td><span class="wno">${w.no}</span> <b>${deHead(w)}</b></td><td><span class="pos">${esc(posLabel(w))}</span>${w.pos==='verb'?` <span class="pos">${isIrr(w)?'irregular':'regular'}</span>`:''}${PVROW?fixedPreps(w).map(e=>` <span class="pos pvc">${prepCase(e,1)}</span>`).join(''):''}</td><td>${w.tp?`<span class="pos tpc">${esc(TOPICS[w.tp])}</span>`:''}</td><td>${fqHTML(w)}</td><td>${esc(w.en)}</td><td>${formsShort(w)}</td><td>${s?s[2]:0}</td><td class="dots">${s?strength(s):''}</td></tr>`}; // one word in the All list and in a chapter; a tap opens wordModal
+const wordRow=w=>{const s=S.w[w.id];return `<tr class="click" data-id="${esc(w.id)}"><td><span class="wno">${w.no}</span> <b>${deHead(w)}</b></td><td><span class="pos">${esc(posLabel(w))}</span>${w.pos==='verb'?` <span class="pos">${isIrr(w)?'irregular':'regular'}</span>`:''}${PVROW?fixedPreps(w).map(e=>` <span class="pos pvc">${prepCase(e,1)}</span>`).join(''):''}</td><td>${w.tp?`<span class="pos tpc">${esc(TOPICS[w.tp])}</span>`:''}</td><td>${fqHTML(w)}</td><td>${esc(w.en)}</td><td>${formsShort(w)}</td><td>${s?s[2]:0}</td></tr>`}; // one word in the All list and in a chapter; a tap opens wordModal
 const WPS=100;let WPG=0; // words per page, current page
 function pagerHTML(cur,pages,at){if(pages<2)return '';
   const nums=[...new Set([0,cur-1,cur,cur+1,pages-1])].filter(i=>i>=0&&i<pages).sort((a,b)=>a-b);
@@ -1070,7 +1067,7 @@ function renderLearned(){const l=learnedWords(),n=l.length;$('#l-box').style.dis
   const {list,shown,pg}=listPage('l',l,LF,RPG,'rpg');RPG=pg;
   const m=list.length,done=list.filter(revised).length,part=done&&done<m,per={};for(const w of list){const k=chOf(w).k;per[k]=(per[k]||0)+1}let last='';
   $('#l-top0').innerHTML=`<p><b>${n} word${n===1?'':'s'} learned</b><br><span class="small muted">${part?`${done} of ${m} revised in this cycle`:'Every word comes once, in random order, before any word repeats.'}</span></p><button class="pri" data-act="revise" ${m?'':'disabled'}>${part?'Continue revising':lFiltered()&&m>1?`Revise these ${m} words`:lFiltered()&&m?'Revise this word':'Revise words'}</button>`;
-  $('#l-body').innerHTML=shown.map(w=>{const c=chOf(w),h=c.k===last?'':`<tr class="wgrp"><td colspan="8">${c.lv} · Kapitel ${c.ch}: ${esc(c.title)} <span class="muted small">${per[c.k]}</span></td></tr>`;last=c.k;return h+wordRow(w)}).join('')}
+  $('#l-body').innerHTML=shown.map(w=>{const c=chOf(w),h=c.k===last?'':`<tr class="wgrp"><td colspan="7">${c.lv} · Kapitel ${c.ch}: ${esc(c.title)} <span class="muted small">${per[c.k]}</span></td></tr>`;last=c.k;return h+wordRow(w)}).join('')}
 function rvMark(t){$$('#rv-tabs [data-rvt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rvt===t));$('#rv-tabs i').style.transform=`translateX(${RTABS.indexOf(t)*100}%)`}
 const rvFill=t=>t==='test'?renderRvTest():t==='all'?renderWords():renderLearned();
 function renderReview(){lvMark('All');rvMark(RVT);RTABS.forEach(t=>$('#p-'+t).classList.toggle('on',t===RVT));rvFill(RVT)}
@@ -1194,7 +1191,7 @@ let US=null;const USP=fetch('uses.json').then(x=>x.json()).then(j=>{US=j}).catch
 function usesHTML(w){const l=US&&US[w.id];if(!l)return '';const all=l.map(u=>u[0]).join(' '),key=[[/jemanden/,'jemanden','someone (Akkusativ)'],[/jemandem/,'jemandem','someone (Dativ)'],[/etwas/,'etwas','something']].filter(k=>k[0].test(all));
   return `<section class="gt cj"><h2>Ways to use it</h2>${key.length?`<p class="muted small">${key.map(k=>`<b lang="de">${k[1]}</b> = ${k[2]}`).join(' · ')}</p>`:''}<ol class="pp us">${l.map(([p,when,ex,en])=>`<li><b class="ppn" lang="de">${esc(p)}</b><div>${esc(when[0].toUpperCase()+when.slice(1))}${/[.!?]$/.test(when)?'':'.'}</div><p lang="de">${gmd(ex)}</p><span class="muted small">${esc(en)}</span></li>`).join('')}</ol></section>`}
 function wordModal(id){const w=BY[id];if(!w)return;const s=S.w[id],c=chOf(w);openOv();$('#ov-bar').style.width='0';$('#ov-n').textContent='';
-  $('#ov-body').innerHTML=`<div class="ix fc" style="cursor:default"><span class="tag">${c.lv} · Kap. ${c.ch} · Nr. ${w.no}${w.lab?' · '+esc(w.lab):''}</span><span class="pos postag">${esc(posLabel(w))}</span>${cardFront(w,'de')}${cardBack(w,true)}</div><div id="us"></div><div id="pp"></div><div id="cj"></div><div class="kv"><b>Revisited</b><span>${s?s[2]:0} times (✓ ${s?s[3]:0}, ✗ ${s?s[4]:0})</span>${w.tp?`<b>Topic</b><span>${esc(TOPICS[w.tp])}</span>`:''}${w.fq?`<b>Frequency</b><span>${fqHTML(w)}</span>`:''}<b>Strength</b><span class="dots">${strength(s)}</span><b>Glossary line</b><span>${esc(w.de)}</span></div>`;
+  $('#ov-body').innerHTML=`<div class="ix fc" style="cursor:default"><span class="tag">${c.lv} · Kap. ${c.ch} · Nr. ${w.no}${w.lab?' · '+esc(w.lab):''}</span><span class="pos postag">${esc(posLabel(w))}</span>${cardFront(w,'de')}${cardBack(w,true)}</div><div id="us"></div><div id="pp"></div><div id="cj"></div><div class="kv"><b>Revisited</b><span>${s?s[2]:0} times (✓ ${s?s[3]:0}, ✗ ${s?s[4]:0})</span>${w.tp?`<b>Topic</b><span>${esc(TOPICS[w.tp])}</span>`:''}${w.fq?`<b>Frequency</b><span>${fqHTML(w)}</span>`:''}<b>Glossary line</b><span>${esc(w.de)}</span></div>`;
   if(w.pos==='verb')USP.then(()=>{const e=$('#us');if(e&&!SES&&!TEST)e.innerHTML=usesHTML(w)});
   if(w.pos==='verb')PRP.then(()=>{const e=$('#pp');if(e&&!SES&&!TEST)e.innerHTML=prepHTML(w)});
   if(w.pos==='verb')CJP.then(()=>{const e=$('#cj');if(e&&!SES&&!TEST)e.innerHTML=conjHTML(w)})}
