@@ -263,7 +263,7 @@ tr.click{cursor:pointer}
 <section class="view" id="v-gtopic"></section>
 
 <section class="view" id="v-practice"><div id="rv-root">
-  <div class="lvhead" id="rv-bar"><div class="lvtabs" style="--n:3" id="rv-tabs" role="group" aria-label="Practice"><button data-rvt="learned">Learned words</button><button data-rvt="test">Custom Test</button><button data-rvt="all">All words</button><i aria-hidden="true"></i></div></div>
+  <div class="lvhead" id="rv-bar"><div class="lvtabs" style="--n:3" id="rv-tabs" role="group" aria-label="Practice"><button data-rvt="learned">Learned words</button><button data-rvt="all">All words</button><button data-rvt="test">Custom Test</button><i aria-hidden="true"></i></div></div>
   <div id="rv-page">
   <div id="p-learned"><div class="rvtop" id="l-top0"></div><div id="l-box">
   <div class="filters f4">
@@ -322,7 +322,7 @@ tr.click{cursor:pointer}
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards, word details and practice.</p><button id="o-guide">Show the tour</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:40</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:46</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -517,8 +517,8 @@ tr.click{cursor:pointer}
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">warten<small style="display:block;font-weight:600;color:var(--mute)">to wait</small></div><div class="gd-w"><b>warten</b><small>to wait</small><ul><li>Ways to use it</li><li>Preposition: auf</li><li>Verb forms</li></ul></div><div class="gd-dot gd-tap" style="top:12px;left:60%"></div></div>
       <h2>Tap a word for more</h2><p>Tap a chapter to see all its words, or only the ones you have learned. Swipe for the next chapter. Tap any word to open it and hear how it sounds.</p><p>Verbs also show the different <b>ways to use them</b> with example sentences, their prepositions and all their forms.</p></div></section>
-    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-pt"><span>Learned words</span><span>Custom Test</span><span>All words</span><i></i></div><div class="gd-pages three"><div>Revise words<small>in random order</small></div><div>Your own test<small>from any chapters</small></div><div>Every word<small>A1, A2 and B1</small></div></div></div>
-      <h2>Revise in Practice</h2><p><b>Learned words</b> lists what you have learned. Revise it in random order, and no word repeats until you have seen them all.</p><p><b>Custom Test</b> makes a test from the chapters you choose. <b>All words</b> lets you search and filter everything.</p></div></section>
+    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-pt"><span>Learned words</span><span>All words</span><span>Custom Test</span><i></i></div><div class="gd-pages three"><div>Revise words<small>in random order</small></div><div>Every word<small>A1, A2 and B1</small></div><div>Your own test<small>from any chapters</small></div></div></div>
+      <h2>Revise in Practice</h2><p><b>Learned words</b> lists what you have learned. Revise it in random order, and no word repeats until you have seen them all.</p><p><b>All words</b> lets you search and filter everything. <b>Custom Test</b> makes a test from the chapters you choose.</p></div></section>
     <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>Grammar</b>Look up the rules for A1, A2 and B1, topic by topic.</li><li><b>Everyday German</b>Phrases and dialogues for daily life.</li><li><b>Settings</b>Choose how many words you get per round, which side of the card comes first, and whether words are read aloud. You can also see this tour again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
   </div></div>
   <div class="gd-dots" id="gd-dots" aria-hidden="true"></div>
@@ -1056,7 +1056,7 @@ function rvDefaults(){const r=S.meta.prefs.rv||{};const learnedChs=CH.filter(c=>
 const rvMatch=(w,r)=>(!r.pos||posIs(w,r.pos))&&(!r.tp||w.tp===r.tp)&&(!r.fq||String(w.fq)===String(r.fq))&&(r.only!=='learned'||learned(w.id));
 function openReview(){RVT='test';if(location.hash!=='#practice')location.hash='practice';else renderReview()}
 // Practice has three tabs: the learned words (with a round of cards to revise them), the test and all words
-const RTABS=['learned','test','all'];
+const RTABS=['learned','all','test'];
 let RVT='learned',RPG=0;
 // A cycle shows every learned word once, in random order, before any word comes again. It goes on where it stopped:
 // w[id][1] = -(number of the cycle the word was last shown in)
@@ -1310,7 +1310,7 @@ const LVP=mkPager($('#v-today'),$('#t-page'),{next:d=>LVS[LVS.indexOf(S.meta.pre
   html(key){const l=S.meta.prefs.lv;lvShow(key);const h=$('#t-page').innerHTML;lvShow(l);return h},
   show(key,scroll){lvShow(key);save();scroll()}});
 const rvH=()=>$('#rv-bar').offsetHeight+safeTop();
-const RVP=mkPager($('#v-practice'),$('#rv-page'),{ // Practice: learned words, custom test, all words
+const RVP=mkPager($('#v-practice'),$('#rv-page'),{ // Practice: learned words, all words, custom test
   next:d=>RTABS[RTABS.indexOf(RVT)+d],min:rvH,mark:rvMark,
   html(key){rvFill(key);return `<div class="on">${$('#p-'+key).innerHTML}</div>`},
   show(key,scroll){RVT=key;renderReview();scroll()}});
