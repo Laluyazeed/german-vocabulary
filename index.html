@@ -321,7 +321,7 @@ tr.click{cursor:pointer}
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of levels, chapters and cards.</p><button id="o-guide">Show the guide</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 17:27</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 17:40</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -1161,7 +1161,7 @@ function prepHTML(w){const k=PR&&PR.w[w.id];if(!k)return '';const l=PR.v[k],note
   if(!l)return wrap(`<p${note?'':' class="muted"'}>${note?gmd(note):'This verb has no preposition of its own.'}</p>`);
   const one=l.length===1;
   return wrap((one?'':`<p class="muted">The preposition depends on what you want to say:</p>`)+`<ul class="pp">${l.map(([p,c,when,ex,en])=>`<li><b class="ppn"><span lang="de">${esc(p)}</span> + ${c==='A'?'Akkusativ':'Dativ'}</b><div>${esc(/^(sich|es|etwas|ein Gespräch|zu tun|angestellt|an jemandem)\b/.test(when)?when:when[0].toUpperCase()+when.slice(1))}${/[.!?]$/.test(when)?'':'.'}</div><p lang="de">${gmd(ex)}</p><span class="muted small">${esc(en)}</span></li>`).join('')}</ul>`)}
-// uses.json: word id → [[pattern, when, German example, English]], the different ways a verb is used (A1 verbs)
+// uses.json: word id → [[pattern, when, German example, English]], the different ways a verb is used (all verbs)
 let US=null;const USP=fetch('uses.json').then(x=>x.json()).then(j=>{US=j}).catch(()=>{});
 function usesHTML(w){const l=US&&US[w.id];if(!l)return '';const all=l.map(u=>u[0]).join(' '),key=[[/jemanden/,'jemanden','someone (Akkusativ)'],[/jemandem/,'jemandem','someone (Dativ)'],[/etwas/,'etwas','something']].filter(k=>k[0].test(all));
   return `<section class="gt cj"><h2>Ways to use it</h2>${key.length?`<p class="muted small">${key.map(k=>`<b lang="de">${k[1]}</b> = ${k[2]}`).join(' · ')}</p>`:''}<ol class="pp us">${l.map(([p,when,ex,en])=>`<li><b class="ppn" lang="de">${esc(p)}</b><div>${esc(when[0].toUpperCase()+when.slice(1))}${/[.!?]$/.test(when)?'':'.'}</div><p lang="de">${gmd(ex)}</p><span class="muted small">${esc(en)}</span></li>`).join('')}</ol></section>`}
