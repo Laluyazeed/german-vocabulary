@@ -315,14 +315,14 @@ tr.click{cursor:pointer}
       <div class="field"><label for="o-pass">Pass mark for tests</label><select id="o-pass"><option value="60">60%</option><option value="70">70%</option><option value="80">80%</option><option value="90">90%</option></select></div>
       <div class="field chk"><label for="o-audio">Speak German words aloud when a card opens</label><input type="checkbox" id="o-audio"></div>
       <div class="field"><label for="o-batch">New words per learning round</label><select id="o-batch"><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select></div>
-      <div class="field"><label for="o-qn">Words per test</label><select id="o-qn"><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select><span class="small muted wide">If the chosen chapter or word type has fewer words, the test uses all of them.</span></div>
-      <div class="psave"><button class="pri" id="o-save">Save word numbers</button><span class="small" id="o-saved" role="status"></span></div>
+
+      <div class="psave"><button class="pri" id="o-save">Save word number</button><span class="small" id="o-saved" role="status"></span></div>
     </div>
     <div class="pcol">
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards, word details and practice.</p><button id="o-guide">Show the tour</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:28</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:33</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -512,7 +512,7 @@ tr.click{cursor:pointer}
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-lv"><span>A1</span><span>A2</span><span>B1</span><i></i></div><div class="gd-pages"><div>A1 chapters</div><div>A2 chapters</div></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2 and B1.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">Kapitel 1: Guten Tag!<span><em>Learn</em><em>Revise</em><em>Test</em></span></div><div class="gd-row" style="top:122px">Kapitel 2: Freunde<span><em>Learn</em><em>Revise</em><em>Test</em></span></div><div class="gd-dot gd-tap" style="top:16px;left:62%"></div></div>
-      <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Revise</b> goes once through the words you have already learned. <b>Test</b> checks them with multiple-choice questions.</p><p>The most common words come first, and words that belong together are close to each other.</p></div></section>
+      <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Revise</b> goes once through the words you have already learned. <b>Test</b> asks you about every word you have learned, with multiple-choice questions.</p><p>The most common words come first, and words that belong together are close to each other.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1">die Katze</div><div class="gd-c gd-fly">der Hund<small>dog</small></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">warten<small style="display:block;font-weight:600;color:var(--mute)">to wait</small></div><div class="gd-w"><b>warten</b><small>to wait</small><ul><li>Ways to use it</li><li>Preposition: auf</li><li>Verb forms</li></ul></div><div class="gd-dot gd-tap" style="top:12px;left:60%"></div></div>
@@ -544,7 +544,7 @@ let W=[],BY={},BYCH={};
 // ---------- state ----------
 const LS='wortschatz.v1';
 try{for(const k of ['admin','ghkey','edits'])localStorage.removeItem('wortschatz.'+k)}catch(e){} // left over from the removed Admin mode
-const blankMeta=()=>({ts:0,start:today(),chDone:{},unlock:{0:today()},done:{},tests:{},prefs:{dir:'de',batch:10,qn:10,pass:70,audio:false},log:{}});
+const blankMeta=()=>({ts:0,start:today(),chDone:{},unlock:{0:today()},done:{},tests:{},prefs:{dir:'de',batch:10,pass:70,audio:false},log:{}});
 let S={meta:blankMeta(),w:{}}; // w[id]=[strength 0-9,-(last revise cycle),reviews,correct,wrong,last]
 try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);S.meta=Object.assign(blankMeta(),o.meta);S.meta.prefs=Object.assign(blankMeta().prefs,o.meta?.prefs);S.w=o.w||{}}}catch(e){}
 const dirty=new Set();
@@ -676,7 +676,7 @@ function renderToday(){
   const card=k=>`<div class="task${k.done?' done':''}${k.k?' chcard':''}" ${k.k?`data-chopen="${k.k}" role="link" tabindex="0" aria-label="Show all words of ${esc(k.h)}"`:''}><div><h3>${esc(k.h)}</h3><div class="small muted">${esc(k.s)}</div></div><div class="tb">${k.btn||''}</div><div class="bar"><i style="width:${Math.round(k.p*100)}%"></i></div></div>`;
   $('#t-tasks').innerHTML=chs.map(c=>{const n=chWords(c.k).length,l=chLearned(c.k);
     return card({k:c.k,h:`Kapitel ${c.ch}: ${c.title}`,s:`${l} of ${n} words learned`,p:n?l/n:0,done:n>0&&l===n,
-      btn:(l<n?`<button class="pri" data-act="learn" data-k="${c.k}">Learn</button>`:'')+`<button ${l<n?'':'class="pri" '}data-act="chrev" data-k="${c.k}" ${l?'':'disabled aria-label="Revise, learn some words first"'}>Revise</button><button data-act="test" data-k="${c.k}">Test</button>`})}).join('');
+      btn:(l<n?`<button class="pri" data-act="learn" data-k="${c.k}">Learn</button>`:'')+`<button ${l<n?'':'class="pri" '}data-act="chrev" data-k="${c.k}" ${l?'':'disabled aria-label="Revise, learn some words first"'}>Revise</button><button data-act="test" data-k="${c.k}" ${l?'':'disabled aria-label="Test, learn some words first"'}>Test</button>`})}).join('');
 }
 function showWOM(w){
   if(!w)return;const c=chOf(w);
@@ -737,15 +737,15 @@ function renderWords(){
 
 // ---------- PREFS / PROGRESS ----------
 function renderPrefs(){
-  const p=S.meta.prefs;$('#o-dir').value=p.dir;const SIZES=[10,20,30,50,100],snap=v=>SIZES.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);if(!SIZES.includes(p.batch)||!SIZES.includes(p.qn||10)){p.batch=snap(p.batch||10);p.qn=snap(p.qn||10);save()}
-  $('#o-batch').value=String(p.batch);$('#o-qn').value=String(p.qn);$('#o-saved').textContent='';$('#o-pass').value=String(p.pass);$('#o-audio').checked=!!p.audio;
+  const p=S.meta.prefs;$('#o-dir').value=p.dir;const SIZES=[10,20,30,50,100],snap=v=>SIZES.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);if(!SIZES.includes(p.batch)){p.batch=snap(p.batch||10);save()}
+  $('#o-batch').value=String(p.batch);$('#o-saved').textContent='';$('#o-pass').value=String(p.pass);$('#o-audio').checked=!!p.audio;
 }
 function bindPrefs(){
   const set=(k,v)=>{S.meta.prefs[k]=v;save();renderToday()};
   $('#o-dir').onchange=e=>set('dir',e.target.value);const clamp=el=>+el.value;
-  const dirtyNums=()=>{$('#o-saved').textContent='Not saved yet';$('#o-saved').style.color='var(--bad)'};$('#o-batch').onchange=dirtyNums;$('#o-qn').onchange=dirtyNums;
-  $('#o-save').onclick=()=>{const b=clamp($('#o-batch')),q=clamp($('#o-qn'));S.meta.prefs.batch=b;S.meta.prefs.qn=q;save();
-    $('#o-saved').style.color='var(--ok)';$('#o-saved').textContent=` Saved — each learning round has ${b} new word${b>1?'s':''}, each test ${q} word${q>1?'s':''}.`};
+  const dirtyNums=()=>{$('#o-saved').textContent='Not saved yet';$('#o-saved').style.color='var(--bad)'};$('#o-batch').onchange=dirtyNums;
+  $('#o-save').onclick=()=>{const b=clamp($('#o-batch'));S.meta.prefs.batch=b;save();
+    $('#o-saved').style.color='var(--ok)';$('#o-saved').textContent=` Saved — each learning round has ${b} new word${b>1?'s':''}.`};
   $('#o-pass').onchange=e=>set('pass',+e.target.value);$('#o-audio').onchange=e=>set('audio',e.target.checked);
   let armed=false;$('#o-reset').onclick=()=>{if(!armed){armed=true;$('#o-reset').textContent='Tap again to erase everything';setTimeout(()=>{armed=false;$('#o-reset').textContent='Reset all progress'},4000);return}
     S={meta:blankMeta(),w:{}};save(CH.map(c=>c.k));armed=false;$('#o-reset').textContent='Reset all progress';$('#o-msg').textContent='All progress erased.';renderAll()};
@@ -1037,17 +1037,6 @@ const FREQ={4:'Very common',3:'Common',2:'Less common',1:'Rare'};
 const fqHTML=w=>w.fq?`<span class="fq fq${w.fq}" title="How often the word is used in everyday German"><i aria-hidden="true">${'●'.repeat(w.fq)}${'○'.repeat(4-w.fq)}</i> ${FREQ[w.fq]}</span>`:'';
 const POS_ORDER=['noun','verb','sep','prep','adjective','adverb','preposition','pronoun','conjunction','numeral','question word','particle','interjection','greeting / expression','expression','article','abbreviation','word part'];
 const POS_PLURAL={'noun':'Nouns','verb':'Verbs','sep':'Separable verbs','prep':'Verbs with preposition','adjective':'Adjectives','adverb':'Adverbs','preposition':'Prepositions','pronoun':'Pronouns','conjunction':'Conjunctions','numeral':'Numbers','question word':'Question words','particle':'Particles','interjection':'Interjections','greeting / expression':'Greetings','expression':'Expressions','article':'Articles','abbreviation':'Abbreviations','word part':'Word parts'};
-function testChs(t,k){return k?[CH.find(c=>c.k===k)]:testCh(t)}
-function pickTest(t,k){ // ask what kind of test before starting
-  const chs=testChs(t,k),pool=chs.flatMap(c=>chWords(c.k)),cnt=posCount(pool);
-  const label=k?`${chs[0].lv} Kapitel ${chs[0].ch}: ${chs[0].title}`:`Test ${t+1} · ${testLabel(t)}`;
-  const at=(p,n)=>`data-act="test-go" ${k?`data-k="${k}"`:`data-t="${t}"`} data-p="${p}"`;
-  const opts=[['','Mixed test','all kinds of words',pool.length],...POS_ORDER.filter(p=>(cnt[p]||0)>=4).map(p=>[p,POS_PLURAL[p],'',cnt[p]])];
-  openOv();$('#ov-bar').style.width='0';$('#ov-n').textContent='';
-  $('#ov-body').innerHTML=`<div class="res" style="text-align:left;padding-top:10px"><div class="muted">${esc(label)}</div><h2 style="font:800 32px/1.1 Figtree,sans-serif;margin:6px 0 16px">What kind of test?</h2>
-   <div class="qopts">${opts.map(([p,l,sub,n])=>`<button ${at(p)}><b>${esc(l)}</b> <span class="small muted">· ${Math.min(S.meta.prefs.qn||10,n)} question${n===1?'':'s'}${sub?' · '+sub:''} (${n} words)</span></button>`).join('')}</div></div>`;
-  setTimeout(()=>document.querySelector('.qopts button')?.focus({preventScroll:true}),20);
-}
 function rvDefaults(){const r=S.meta.prefs.rv||{};const learnedChs=CH.filter(c=>chLearned(c.k)>0).map(c=>c.k);
   return {chs:r.chs&&r.chs.length?r.chs:(learnedChs.length?learnedChs:CH.filter(c=>c.lv===(S.meta.prefs.lv||'A1')).map(c=>c.k)),n:10,pos:'',tp:'',fq:'',only:'all'}} // every time the Custom Test tab opens: 10 words, all words, all types, topics and frequencies
 // does a word match the custom test's filters?
@@ -1098,13 +1087,10 @@ function startReview(r,pool){
   const distract=pool.length>=8?pool:all;
   TEST={rv:r,pos:r.pos,chs:r.chs.map(k=>CH.find(c=>c.k===k)),label:'Custom Test'+(r.pos?` · ${POS_PLURAL[r.pos]}`:'')+(r.tp?` · ${TOPICS[r.tp]}`:'')+(r.fq?` · ${FREQ[r.fq]}`:''),qs:pick.map(w=>makeQ(w,distract)),i:0,right:0,miss:[],answered:false};openOv();showQ();
 }
-function startTest(t,k,pos){ // t = cumulative test number, or k = one chapter key; pos = only this kind of word
-  const chs=testChs(t,k);
-  const all=chs.flatMap(c=>chWords(c.k)),pool=pos?all.filter(w=>posIs(w,pos)):all;const n=S.meta.prefs.qn||10; // words per test, set in Settings
-  const pick=shuffle([...pool]).slice(0,Math.min(n,pool.length));
-  const distract=pool.length>=8?pool:all; // wrong answers come from the same kind of word when there are enough
-  const label=(k?`${chs[0].lv} Kapitel ${chs[0].ch}`:`Test ${t+1}`)+(pos?` · ${POS_PLURAL[pos]}`:'');
-  TEST={t,k,pos,chs,label,qs:pick.map(w=>makeQ(w,distract)),i:0,right:0,miss:[],answered:false};openOv();showQ();
+function startTest(k){ // every learned word of a chapter once, in random order
+  const c=CH.find(x=>x.k===k),all=chWords(k),pool=all.filter(w=>learned(w.id));if(!pool.length)return;
+  const distract=pool.length>=8?pool:all; // wrong answers are learned words too when there are enough
+  TEST={k,chs:[c],label:`${c.lv} Kapitel ${c.ch}`,qs:shuffle([...pool]).map(w=>makeQ(w,distract)),i:0,right:0,miss:[],answered:false};openOv();showQ();
 }
 function showQ(){$('#ov').classList.remove('deck');
   const q=TEST.qs[TEST.i];if(!q){endTest();return}TEST.answered=false;$('#ov').scrollTop=0;
@@ -1138,12 +1124,12 @@ function checkTyped(v){
 }
 function endTest(){
   const T=TEST;TEST=null;MISSED=T.miss.slice();const pct=Math.round(T.right/T.qs.length*100),pass=pct>=S.meta.prefs.pass;
-  const store=T.rv?{}:T.pos?(S.meta.ptests||(S.meta.ptests={})):T.k?(S.meta.ctests||(S.meta.ctests={})):S.meta.tests,key=T.pos?(T.k||'T'+T.t)+'|'+T.pos:(T.k||T.t);
+  const store=T.rv?{}:S.meta.ctests||(S.meta.ctests={}),key=T.k||'rv';
   const prev=store[key]||{best:0,passed:false,tries:0};
   store[key]={best:Math.max(prev.best,pct),last:pct,passed:prev.passed||pass,tries:(prev.tries||0)+1,date:today()};
   save(T.chs.map(c=>c.k));
   $('#ov-bar').style.width='100%';
-  $('#ov-body').innerHTML=`<div class="res"><div class="muted">${esc(T.label)} — test result</div><div class="score" style="color:${pass?'var(--ok)':'var(--bad)'}">${pct}%</div><p>${T.right} of ${T.qs.length} right · pass mark ${S.meta.prefs.pass}%</p><p><b>${pass?'Passed!':'Not passed yet. Practise the words you missed and retake the test.'}</b></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${T.miss.length?'<button class="pri" data-act="missed">Practise missed words</button>':''}${T.rv?'<button data-act="rv-again">New test</button><button data-act="rv-open">Change test</button>':`<button data-act="test-go" ${T.k?`data-k="${T.k}"`:`data-t="${T.t}"`} data-p="${T.pos||''}">Retake test</button><button data-act="test" ${T.k?`data-k="${T.k}"`:`data-t="${T.t}"`}>Other test type</button>`}<button id="ov-done">Close</button></div>
+  $('#ov-body').innerHTML=`<div class="res"><div class="muted">${esc(T.label)} — test result</div><div class="score" style="color:${pass?'var(--ok)':'var(--bad)'}">${pct}%</div><p>${T.right} of ${T.qs.length} right · pass mark ${S.meta.prefs.pass}%</p><p><b>${pass?'Passed!':'Not passed yet. Practise the words you missed and retake the test.'}</b></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${T.miss.length?'<button class="pri" data-act="missed">Practise missed words</button>':''}${T.rv?'<button data-act="rv-again">New test</button><button data-act="rv-open">Change test</button>':`<button data-act="test" data-k="${T.k}">Retake test</button>`}<button id="ov-done">Close</button></div>
   ${T.miss.length?`<div class="miss"><h3 style="margin:18px 0 8px">Missed words</h3><table class="miss-t"><tbody>${T.miss.map(w=>`<tr><td><b>${deHead(w)}</b></td><td>${esc(w.en)}</td><td>${formsShort(w)}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
   $('#ov-done').onclick=closeOv;renderAll();
 }
@@ -1201,7 +1187,7 @@ document.addEventListener('click',e=>{
   const rpg=e.target.closest('[data-rpg]');if(rpg&&!rpg.disabled){RPG=+rpg.dataset.rpg;renderLearned();$('#l-count').scrollIntoView({block:'start'});return}
   const co=e.target.closest('[data-chopen]');if(co&&!e.target.closest('button')){CPF=blankF();CPT='all';location.hash='ch-'+co.dataset.chopen;window.scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a){const act=a.dataset.act;
-    if(act==='learn'||act==='chrev')startSession(act,a.dataset.k);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')pickTest(+a.dataset.t,a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}else if(act==='test-go')startTest(+a.dataset.t,a.dataset.k,a.dataset.p||'');
+    if(act==='learn'||act==='chrev')startSession(act,a.dataset.k);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')startTest(a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}
     else if(act==='ahead'){const b=currentBlock();S.meta.unlock[b]=today();save();renderAll()}return}
   const vp=e.target.closest('[data-vp]');if(vp&&TEST&&!TEST.answered){const q=TEST.qs[TEST.i];const [pi,oi]=vp.dataset.vp.split(':').map(Number);if(q.picked[pi]!=null)return;q.picked[pi]=oi;
     const btns=[...document.querySelectorAll(`[data-vp^="${pi}:"]`)];btns.forEach((b,i)=>{if(q.parts[pi].opts[i].ok)b.classList.add('right');else if(i===oi)b.classList.add('wrong');b.disabled=true});
