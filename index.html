@@ -321,7 +321,7 @@ tr.click{cursor:pointer}
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of levels, chapters and cards.</p><button id="o-guide">Show the guide</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 27 Dec 2026, 18:13</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 17:05</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -440,6 +440,11 @@ tr.click{cursor:pointer}
 .grades button.sug{outline:3px solid var(--blue);outline-offset:2px}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .res{text-align:center;padding-top:30px}
+.fin{max-width:560px;margin:0 auto;padding-top:14px}.fin .score{font-size:clamp(40px,12vw,60px)}.fin p{margin:10px 0 0}.chp{margin-top:18px;text-align:left}.chp>div:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}.chp .bar{height:10px;border-radius:99px;background:var(--blue2);overflow:hidden}.chp .bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.qt{margin:20px 0 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.qt blockquote{margin:8px 0 0;font:600 21px/1.4 Bitter,Georgia,serif;text-wrap:balance}.qt p{margin:8px 0 0}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.sts b{display:block;font:800 26px/1.1 Figtree,sans-serif}.sts span{font-size:13px;color:var(--mute)}
+.hrd{margin-top:20px;text-align:left}.hrd ul{list-style:none;margin:6px 0 0;padding:0}.hrd li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.fbt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 10px}
 .res .score{font:800 72px/1 Figtree,sans-serif}
 .miss{text-align:left;margin-top:20px}
 </style>
@@ -887,17 +892,83 @@ function apply(it,ok){
   }
   S.w[w.id]=s;save([chOf(w).k]);
 }
+// motivation on the finish screen: [topic, text, translation, source]. Lines without a source are written for this app
+const QUOTES=[["Learning a language","Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.","The limits of my language mean the limits of my world.","Ludwig Wittgenstein"],
+["Learning a language","Wer fremde Sprachen nicht kennt, weiß nichts von seiner eigenen.","Those who know no foreign language know nothing of their own.","Johann Wolfgang von Goethe"],
+["Learning a language","Übung macht den Meister.","Practice makes perfect.","German proverb"],
+["Learning a language","Es ist noch kein Meister vom Himmel gefallen.","No master has ever fallen from the sky. Everyone starts as a beginner.","German proverb"],
+["Learning a language","Every word you learn today is one you will not have to look up tomorrow."],
+["Learning a language","You do not need perfect German to be understood. You need the courage to speak."],
+["Learning a language","A mistake in German is proof that you are speaking German."],
+["Learning a language","Nobody remembers a word the first time. Meeting it again is how it becomes yours."],
+["Learning a language","One day you will understand a whole conversation and not notice that it was German."],
+["Learning a language","Use one new word today, even if you only say it to yourself."],
+["Learning a language","Small words, learned daily, turn into big conversations."],
+["Learning a language","Your accent shows that you were brave enough to learn another language."],
+["Personal growth","Aller Anfang ist schwer.","Every beginning is hard.","German proverb"],
+["Personal growth","Wer rastet, der rostet.","Those who rest, rust.","German proverb"],
+["Personal growth","A journey of a thousand miles begins with a single step.","","Laozi"],
+["Personal growth","Steter Tropfen höhlt den Stein.","Constant dripping wears away the stone.","German proverb"],
+["Personal growth","Wer wagt, gewinnt.","Who dares, wins.","German proverb"],
+["Personal growth","You are not behind. You are on the way."],
+["Personal growth","Growth feels like difficulty while it is happening and like talent afterwards."],
+["Personal growth","Be patient with your results and strict with your habits."],
+["Personal growth","What feels hard this month will feel normal next month, if you keep going."],
+["Personal growth","Confidence is the memory of things you once found difficult."],
+["Personal growth","A slow day still counts. Only the days you skip do not."],
+["Personal growth","You become someone who finishes things by finishing small things."],
+["Productivity","Es ist nicht genug zu wissen, man muss auch anwenden.","Knowing is not enough, we must also apply.","Johann Wolfgang von Goethe"],
+["Productivity","Well done is better than well said.","","Benjamin Franklin"],
+["Productivity","Ohne Fleiß kein Preis.","No pain, no gain.","German proverb"],
+["Productivity","Von nichts kommt nichts.","Nothing comes from nothing.","German proverb"],
+["Productivity","Motivation gets you started. A routine keeps you going when it is gone."],
+["Productivity","Finish one small thing before you plan ten big ones."],
+["Productivity","Ten focused minutes beat an hour with the phone beside you."],
+["Productivity","Make it easy to start. Starting is most of the work."],
+["Productivity","Do the difficult words first. The rest of the day gets lighter."],
+["Productivity","Progress is built by ordinary days that you did not waste."],
+["Productivity","Do not wait until you feel ready. Start, and ready will follow."],
+["Time management","Was du heute kannst besorgen, das verschiebe nicht auf morgen.","Do not put off until tomorrow what you can do today.","German proverb"],
+["Time management","Morgenstund hat Gold im Mund.","The early bird catches the worm.","German proverb"],
+["Time management","Lost time is never found again.","","Benjamin Franklin"],
+["Time management","It is not that we have a short time to live, but that we waste a lot of it.","","Seneca"],
+["Time management","You will never find time for German. You have to reserve it."],
+["Time management","Fifteen minutes a day is more than ninety hours a year."],
+["Time management","Waiting for the bus is five new words long."],
+["Time management","Decide when you will study, and you will argue with yourself less about whether."],
+["Time management","The time will pass anyway. Let it pass with you getting better."],
+["Time management","A short session today is worth more than a long one you keep postponing."],
+["Time management","Protect your best hour. Spend it on what matters most to you."],
+["Competing","Your real opponent is the person you were yesterday."],
+["Competing","Let others be faster. Your job is to still be going when they stop."],
+["Competing","Someone ahead of you is proof that it can be done."],
+["Competing","Learn from people who are better than you. They show you the next step."],
+["Competing","Compare yourself with others to learn, and with your past self to measure."],
+["Competing","Talent wins the first round. Consistency wins the season."],
+["Competing","You do not have to beat everyone. You have to outlast your own excuses."],
+["Competing","The person who practises on the days nobody is watching is hard to catch."],
+["Competing","Be glad when others do well. It costs nothing and keeps you learning."],
+["Competing","Winning quietly looks a lot like showing up every day."]];
+function nextQuote(){ // random, and every quote comes once before any repeats
+  let seen=(S.meta.qs||[]).filter(i=>i<QUOTES.length),last=seen[seen.length-1];if(seen.length>=QUOTES.length)seen=[];
+  const free=QUOTES.map((_,i)=>i).filter(i=>!seen.includes(i)&&i!==last),i=free[Math.floor(Math.random()*free.length)];S.meta.qs=[...seen,i];return QUOTES[i]}
+function quoteHTML(){const [t,x,en,by]=nextQuote();return `<figure class="qt"><figcaption class="small muted">${esc(t)}</figcaption><blockquote${en?' lang="de"':''}>${esc(x)}</blockquote>${en?`<p class="muted">${esc(en)}</p>`:''}${by?`<p class="small muted">— ${esc(by)}</p>`:''}</figure>`}
 function endSession(){$('#ov').classList.remove('deck');
-  const k=SES.kind,N=SES.base+SES.q.length;SES=null;checkProgress();
-  if(k==='revise'){const some=lFiltered();if(!some)S.meta.cyc=cyc()+1;save();$('#ov-bar').style.width='100%';$('#ov-n').textContent='';
-    $('#ov-body').innerHTML=`<div class="res"><div class="score">Fertig!</div><p>You have revised ${N===1?'your 1 learned word':`all ${N} ${some?'chosen':'learned'} words`}.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="pri" data-act="revise">Start again</button><button id="ov-done">Close</button></div></div>`;
-    $('#ov-done').onclick=closeOv;renderAll();$('#ov-body button')?.focus();return}
-  save();
-  const b=currentBlock();
-  $('#ov-bar').style.width='100%';$('#ov-n').textContent='';
-  const left=blockWords(b).filter(w=>!learned(w.id)).length;
-  $('#ov-body').innerHTML=`<div class="res"><div class="score">Fertig!</div><p>${k==='learn'?'Round complete.':'Practice complete.'} ${left?`${left} new words left in today's chapters.`:''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${left&&blockOpen(b)?'<button class="pri" data-act="learn">Next round</button>':''}<button id="ov-done">Close</button></div></div>`;
-  $('#ov-done').onclick=closeOv;renderAll();$('#ov-body button')?.focus();
+  const {kind,k:sk,q,base,words}=SES,N=base+q.length;SES=null;checkProgress();
+  const hard=[...new Map(q.filter(x=>x.mode!=='intro'&&x.ok===false).map(x=>[x.w.id,x.w])).values()],t=S.meta.log[today()]||{n:0,r:0},days=streak(),all=W.filter(w=>learned(w.id)).length;
+  const stat=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;let title='Fertig!',text='',bar='',stats='',btn='';
+  if(kind==='revise'){const some=lFiltered();if(!some)S.meta.cyc=cyc()+1;
+    text=`You have revised ${N===1?'your 1 learned word':`all ${N} ${some?'chosen':'learned'} words`}.`;btn='<button class="pri" data-act="revise">Start again</button>'}
+  else if(kind==='learn'&&words.length){const c=chOf(BY[words[0]]),n=chWords(c.k).length,l=chLearned(c.k),nx=CH[CH.indexOf(c)+1],name=`${c.lv} Kapitel ${c.ch}`;
+    if(l>=n){title='Geschafft!';text=`You have learned all ${n} words of ${name}: ${esc(c.title)}.`;
+      btn=`<button class="pri" data-act="test" data-k="${c.k}">Test this chapter</button>${nx&&chLearned(nx.k)<chWords(nx.k).length?`<button data-act="learn" data-k="${nx.k}">Learn ${nx.lv} Kapitel ${nx.ch}</button>`:''}`}
+    else{text=`You learned ${words.length} new word${words.length===1?'':'s'}.`;btn=`<button class="pri" data-act="learn" data-k="${c.k}">Next round</button>`}
+    bar=`<div class="chp"><div class="small"><b>${name}</b><span class="muted">${l} of ${n} words</span></div><div class="bar"><i style="width:${l/n*100}%"></i></div></div>`}
+  else text='Practice complete.';
+  stats=`<div class="sts">${stat(t.n,'new today')}${stat(all,'learned in total')}${stat(days,days===1?'day in a row':'days in a row')}</div>`;
+  const quote=quoteHTML();save();$('#ov-bar').style.width='100%';$('#ov-n').textContent='';$('#ov').scrollTop=0;
+  $('#ov-body').innerHTML=`<div class="res fin"><div class="score">${title}</div><p>${text}</p>${bar}${quote}${stats}${hard.length?`<div class="hrd"><b>Look at these again</b><ul>${hard.slice(0,6).map(w=>`<li><b lang="de">${deHead(w)}</b><span>${esc(w.en)}</span></li>`).join('')}</ul>${hard.length>6?`<p class="small muted">and ${hard.length-6} more</p>`:''}</div>`:''}<div class="fbt">${btn}<button id="ov-done">Close</button></div></div>`;
+  $('#ov-done').onclick=closeOv;renderAll();$('.fbt button')?.focus({preventScroll:true});
 }
 
 // ---------- TEST ----------
