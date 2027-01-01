@@ -318,10 +318,10 @@ tr.click{cursor:pointer}
       <div class="psave"><button class="pri" id="o-save">Save word numbers</button><span class="small" id="o-saved" role="status"></span></div>
     </div>
     <div class="pcol">
-      <div class="panel"><h3>Help</h3><p class="small muted">A short tour of levels, chapters and cards.</p><button id="o-guide">Show the guide</button></div>
+      <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards, word details and practice.</p><button id="o-guide">Show the tour</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 17:40</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 18:37</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -486,6 +486,19 @@ tr.click{cursor:pointer}
 @keyframes gdLine{0%,18%{transform:none}42%,88%{transform:translateX(64px)}100%{transform:none}}
 @keyframes gdPages{0%,18%{transform:none}42%,88%{transform:translateX(calc(-100% - 16px))}100%{transform:none}}
 @keyframes gdFly{0%,18%{transform:none;opacity:1}42%{transform:translateX(-190px) rotate(-10deg);opacity:1}43%,90%{transform:translateX(-190px) rotate(-10deg);opacity:0}91%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+.gd-w{position:absolute;left:24px;right:24px;top:20px;bottom:-12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 16px rgba(20,30,90,.14);padding:12px 16px}
+.gd-w>b{display:block;font:700 22px/1.25 Bitter,Georgia,serif}.gd-w>small{font-size:14px;color:var(--mute)}
+.gd-w ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}.gd-w li{border-radius:8px;background:var(--blue2);padding:4px 10px;font-size:14px;font-weight:600}
+.gd-s.on .gd-w{animation:gdUp 4.6s ease-in-out .5s infinite}
+.gd-s.on .gd-w+.gd-tap{animation-duration:4.6s}
+@keyframes gdUp{0%,36%{transform:translateY(190px)}48%,94%{transform:none}100%{transform:translateY(190px)}}
+.gd-pt{position:absolute;left:12px;right:12px;top:24px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-weight:700;font-size:14px}
+.gd-pt i{position:absolute;left:0;bottom:-7px;width:33.33%;height:4px;border-radius:2px;background:var(--blue)}
+.gd-s.on .gd-pt i{animation:gdTab 6s ease-in-out .5s infinite}
+.gd-s.on .gd-pages.three{animation:gdPages3 6s ease-in-out .5s infinite}
+.gd-pages.three div{padding:0 14px;text-align:center}.gd-pages small{font-weight:600;font-size:14px;color:var(--mute)}
+@keyframes gdTab{0%,24%{transform:none}34%,58%{transform:translateX(100%)}68%,92%{transform:translateX(200%)}100%{transform:none}}
+@keyframes gdPages3{0%,24%{transform:none}34%,58%{transform:translateX(calc(-100% - 16px))}68%,92%{transform:translateX(calc(-200% - 32px))}100%{transform:none}}
 .gd-dots{display:flex;gap:8px;justify-content:center;padding:14px 0}
 .gd-dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .25s,background .25s}.gd-dots i.on{width:24px;background:var(--blue)}
 .gd-foot{padding:0 20px calc(18px + var(--sb))}.gd-foot button{width:100%;min-height:54px;font-size:17px}
@@ -498,10 +511,14 @@ tr.click{cursor:pointer}
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-lv"><span>A1</span><span>A2</span><span>B1</span><i></i></div><div class="gd-pages"><div>A1 chapters</div><div>A2 chapters</div></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2 and B1.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">Kapitel 1: Guten Tag!<span><em>Learn</em><em>Test</em></span></div><div class="gd-row" style="top:122px">Kapitel 2: Freunde<span><em>Learn</em><em>Test</em></span></div><div class="gd-dot gd-tap" style="top:16px;left:62%"></div></div>
-      <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Test</b> checks them with multiple-choice questions.</p><p>Tap the chapter itself to see all its words, then swipe to the next chapter.</p></div></section>
+      <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Test</b> checks them with multiple-choice questions.</p><p>The most common words come first, and words that belong together are close to each other.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1">die Katze</div><div class="gd-c gd-fly">der Hund<small>dog</small></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
-    <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>Grammar</b>Look up the rules, topic by topic.</li><li><b>Everyday</b>Phrases and dialogues for daily life.</li><li><b>Practice</b>Revise the words you have learned, make your own test from any chapters, or look through all words.</li><li><b>Settings</b>Change how many words you get per round, turn sound on, or see this guide again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
+    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">warten<small style="display:block;font-weight:600;color:var(--mute)">to wait</small></div><div class="gd-w"><b>warten</b><small>to wait</small><ul><li>Ways to use it</li><li>Preposition: auf</li><li>Verb forms</li></ul></div><div class="gd-dot gd-tap" style="top:12px;left:60%"></div></div>
+      <h2>Tap a word for more</h2><p>Tap a chapter to see all its words, and swipe for the next chapter. Tap any word to open it and hear how it sounds.</p><p>Verbs also show the different <b>ways to use them</b> with example sentences, their prepositions and all their forms.</p></div></section>
+    <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-pt"><span>Learned words</span><span>Custom Test</span><span>All words</span><i></i></div><div class="gd-pages three"><div>Revise words<small>in random order</small></div><div>Your own test<small>from any chapters</small></div><div>Every word<small>A1, A2 and B1</small></div></div></div>
+      <h2>Revise in Practice</h2><p><b>Learned words</b> lists what you have learned. Revise it in random order, and no word repeats until you have seen them all.</p><p><b>Custom Test</b> makes a test from the chapters you choose. <b>All words</b> lets you search and filter everything.</p></div></section>
+    <section class="gd-s"><div><h2>More to explore</h2><ul class="gd-tabs"><li><b>Grammar</b>Look up the rules for A1, A2 and B1, topic by topic.</li><li><b>Everyday German</b>Phrases and dialogues for daily life.</li><li><b>Settings</b>Choose how many words you get per round, which side of the card comes first, and whether words are read aloud. You can also see this tour again.</li></ul><p class="muted" style="margin-top:18px">Your progress is saved automatically.</p></div></section>
   </div></div>
   <div class="gd-dots" id="gd-dots" aria-hidden="true"></div>
   <div class="gd-foot"><button class="pri" id="gd-next">Next</button></div>
