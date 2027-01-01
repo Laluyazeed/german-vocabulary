@@ -23,7 +23,7 @@ body{padding-left:var(--sl);padding-right:var(--sr)}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--st);background:#1f3fbf;z-index:20;pointer-events:none}
 header{padding-top:var(--st)}
 #ov{padding-top:var(--st)}
-#gd{border-top:var(--st) solid #1f3fbf!important}
+#gd,#ed{border-top:var(--st) solid #1f3fbf!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--blue2);color:var(--ink);font-weight:600}
@@ -319,9 +319,10 @@ tr.click{cursor:pointer}
     </div>
     <div class="pcol">
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards, word details and practice.</p><button id="o-guide">Show the tour</button></div>
+      <div class="panel" id="adm"></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 18:37</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:07</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -503,6 +504,33 @@ tr.click{cursor:pointer}
 .gd-dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .25s,background .25s}.gd-dots i.on{width:24px;background:var(--blue)}
 .gd-foot{padding:0 20px calc(18px + var(--sb))}.gd-foot button{width:100%;min-height:54px;font-size:17px}
 </style>
+<style>
+#adm input{width:100%;min-height:46px;margin:6px 0 12px}#adm label{font-weight:600}.adrow{display:flex;flex-wrap:wrap;gap:10px}.adsteps{margin:0 0 14px;padding-left:22px}.adsteps li{margin:6px 0}#adm a{color:var(--hl);font-weight:600}
+#adm [role=status]:empty{display:none}#adm form+[role=status],#adm .adrow{margin-top:10px}.adbad{color:var(--bad)}.addanger{background:none;border:2px solid var(--bad);color:var(--bad)}.adforget{background:none;color:var(--mute);padding:0;margin-top:8px;font-size:14px}
+.gbtn{display:flex;gap:8px;align-items:center;margin:6px 0 4px}.gbtn button{padding:0 16px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + var(--sb));max-width:440px;margin:0 auto;padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .2s;z-index:30}#toast.on{opacity:1;visibility:visible}#toast.bad{background:#b3212b;color:#fff}
+#ed{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}#ed[open]{display:flex;flex-direction:column}#ed::backdrop{background:rgba(10,15,40,.55)}
+@media(min-width:801px){#ed{width:760px;height:min(900px,94dvh);margin:auto;border-radius:20px}}
+.edtop{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.edtop h2{flex:1;font-size:16px;margin:0;text-align:center;outline:none}
+#ed-body{flex:1;min-height:0;overflow-y:auto;padding:16px;display:grid;gap:14px;align-content:start}
+.edf{display:block}.edf span{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}.edf span:empty{display:none}
+#ed textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.4;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:none;overflow:hidden}#ed textarea:focus-visible{outline:3px solid var(--blue);outline-offset:0}
+#ed-titles,#ed-list{display:grid;gap:12px}.edb,#ed-vids{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px}#ed-vids h3{margin:0 0 10px;font-size:16px}
+.edh{display:flex;align-items:center;gap:6px;margin-bottom:8px}.edh b{flex:1}.edh .edmv{padding:0;width:44px}
+.edrow{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:8px}.edbody>.edrow:first-child,#ed-vids h3+.edrow{border-top:0;padding-top:0}.edfs{display:grid;gap:8px}
+.edb[data-t=t] .edfs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+@media(min-width:601px){.edb .edfs,.edfs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.edrm{background:none;color:var(--bad);padding:0 8px;justify-self:end}.gone>.edfs,.gone>.edbody{display:none}.gone>.edrm,.gone>.edh .edrm{color:var(--hl)}.gone>.edh{margin:0}.gone>.edh b{text-decoration:line-through;color:var(--mute)}.edrow.gone::before{content:'Removed';color:var(--mute)}.edrow.gone{grid-template-columns:1fr auto;align-items:center}
+.edadd{width:100%}#ed-new p{margin:0 0 8px;font-weight:600}#ed-new div{display:flex;flex-wrap:wrap;gap:8px}
+.edfoot{border-top:1px solid var(--line);padding:10px 16px calc(12px + var(--sb))}#ed-tools{display:flex;gap:8px;align-items:center}#ed-tools button{padding:0 14px}
+#ed-msg{margin:0 0 8px;font-size:15px}#ed-msg:empty{display:none}#ed.busy #ed-body,#ed.busy button{opacity:.5;pointer-events:none}#ed-reset{margin-left:auto;background:none;color:var(--bad)}#ed-reset[hidden]{display:none}
+</style>
+<dialog id="ed" aria-labelledby="ed-h">
+  <div class="edtop"><button id="ed-x" type="button">Cancel</button><h2 id="ed-h" tabindex="-1"></h2><button id="ed-save" type="button" class="pri">Save</button></div>
+  <div id="ed-body"><div id="ed-titles"></div><div id="ed-list"></div><div id="ed-new"><p>Add to this lesson</p><div><button type="button" data-new="h">Heading</button><button type="button" data-new="p">Text</button><button type="button" data-new="x">Examples</button><button type="button" data-new="t">Table</button><button type="button" data-new="!">Tip</button></div></div><div id="ed-vids"></div></div>
+  <div class="edfoot"><p id="ed-msg" role="status"></p><div id="ed-tools"><button type="button" data-w="b"><b>Bold</b></button><button type="button" data-w="m" class="de-der">der</button><button type="button" data-w="f" class="de-die">die</button><button type="button" data-w="n" class="de-das">das</button><button type="button" id="ed-reset">Reset</button></div></div>
+</dialog>
+<div id="toast" role="status"></div>
 <dialog id="gd" tabindex="-1" aria-label="How to use this app">
   <div class="gd-top"><button id="gd-skip">Skip</button></div>
   <div class="gd-view" id="gd-view"><div class="gd-track" id="gd-track">
@@ -1303,23 +1331,23 @@ const RVP=mkPager($('#v-practice'),$('#rv-page'),{ // Practice: learned words, c
   show(key,scroll){RVT=key;renderReview();scroll()}});
 $('#rv-tabs').onclick=e=>{const b=e.target.closest('[data-rvt]');if(b&&b.dataset.rvt!==RVT)RVP.go(Math.sign(RTABS.indexOf(b.dataset.rvt)-RTABS.indexOf(RVT)),b.dataset.rvt)};
 // ---------- grammar cheat sheet ----------
-let GR=null,GLV='A1',GK=null; // topics by level, level shown, topic open
+let GR=null,GR0=null,GLV='A1',GK=null; // topics by level, level shown, topic open
 let EV=false;const EVLV={false:'A1',true:'A1'}; // the Grammar and Everyday tabs share one view: EV = Everyday is shown, EVLV = the level each tab was left on
 const setEv=ev=>{if(ev!==EV){EVLV[EV]=GLV;EV=ev;GLV=EVLV[ev]}};
-fetch('grammar.json').then(x=>x.json()).then(j=>{GR=j}).catch(()=>{GR={A1:[],A2:[],B1:[]}}).then(()=>{if($('#v-grammar').classList.contains('on')||$('#v-gtopic').classList.contains('on'))route()});
+fetch('grammar.json').then(x=>x.json()).then(j=>{GR0=j;edApply()}).catch(()=>{GR={A1:[],A2:[],B1:[]}}).then(()=>{if($('#v-grammar').classList.contains('on')||$('#v-gtopic').classList.contains('on'))route()});
 const isEv=x=>x.k[3]==='E',gNo=x=>+x.k.slice(isEv(x)?4:3); // everyday lessons have keys like A1-E01
 const GALL=()=>GR?LVS.flatMap(l=>(GR[l]||[]).filter(x=>isEv(x)===EV)):[];
-const gmd=t=>esc(t).replace(/\[([mfn]):(.+?)\]/g,(_,g,x)=>`<span class="${{m:'de-der',f:'de-die',n:'de-das'}[g]}">${x}</span>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const gmd=t=>esc(t).replace(/\[([mfn]):(.+?)\]/g,(_,g,x)=>`<span class="${{m:'de-der',f:'de-die',n:'de-das'}[g]}">${x}</span>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 function gMark(lv){$$('#g-lv [data-glv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.glv===lv));$('#g-lv i').style.transform=`translateX(${LVS.indexOf(lv)*100}%)`}
 function renderGrammar(){const lv=GLV,ev=EV,l=GR?(GR[lv]||[]).filter(x=>isEv(x)===ev):null;
   $('#g-sub').textContent=!l?'Loading…':l.length?ev?`Phrases and dialogues · ${l.length} ${lv} lessons`:`Cheat sheet · ${l.length} ${lv} topics`:`${lv} topics are coming soon.`;
-  $('#g-list').innerHTML=(l||[]).map(x=>`<a class="gcard" href="#g-${x.k}"><i>${gNo(x)}</i><b lang="de">${esc(x.de)}</b><span>${esc(x.en)}</span></a>`).join('')}
+  $('#g-list').innerHTML=(l||[]).map(x=>{const a=`<a class="gcard" href="#g-${x.k}"><i>${gNo(x)}</i><b lang="de">${esc(x.de)}</b><span>${esc(x.en)}</span></a>`;return ADMIN?`<div>${a}${edBtns(x)}</div>`:a}).join('')}
 function renderTopic(){const el=$('#v-gtopic');if(!GR){el.innerHTML='<p class="muted">Loading…</p>';return}
   const x=GALL().find(t=>t.k===GK);if(!x){location.hash=EV?'everyday':'grammar';return}
   const blk=b=>b[0]==='p'?`<p>${gmd(b[1])}</p>`:b[0]==='h'?`<h3>${gmd(b[1])}</h3>`:b[0]==='!'?`<p class="gn">${gmd(b[1])}</p>`:
     b[0]==='x'?`<ul class="gx">${b[1].map(([d,e])=>`<li>${gmd(d)}<span>${gmd(e)}</span></li>`).join('')}</ul>`:
     `<table class="${b[1].length>4?'w5':''}"><thead><tr>${b[1].map(h=>`<th>${gmd(h)}</th>`).join('')}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map(c=>`<td>${gmd(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  el.innerHTML=`<button class="back" onclick="location.hash='${isEv(x)?'everyday':'grammar'}'">← All ${isEv(x)?'lessons':'topics'}</button><article class="gt"><div class="muted">${x.k.slice(0,2)} · ${isEv(x)?'Everyday German':'Topic'} ${gNo(x)}</div><h2 lang="de">${esc(x.de)}</h2><div class="muted">${esc(x.en)}</div>${x.b.map(blk).join('')}<div class="gv">${x.l.map(([n,id])=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch lesson ${n}</a>`).join('')}</div></article>`}
+  el.innerHTML=`<button class="back" onclick="location.hash='${isEv(x)?'everyday':'grammar'}'">← All ${isEv(x)?'lessons':'topics'}</button><article class="gt"><div class="muted">${x.k.slice(0,2)} · ${isEv(x)?'Everyday German':'Topic'} ${gNo(x)}</div><h2 lang="de">${esc(x.de)}</h2><div class="muted">${esc(x.en)}</div>${edBtns(x)}${x.b.map(blk).join('')}<div class="gv">${x.l.map(([n,id])=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch lesson ${n}</a>`).join('')}</div></article>`}
 const GP=mkPager($('#v-grammar'),$('#g-page'),{ // grammar levels
   next:d=>LVS[LVS.indexOf(GLV)+d],min:()=>$('#v-grammar .lvhead').offsetHeight+safeTop(),mark:gMark,
   html(key){const l=GLV;GLV=key;renderGrammar();const h=$('#g-page').innerHTML;GLV=l;renderGrammar();return h},
@@ -1329,6 +1357,120 @@ const GTP=mkPager($('#v-gtopic'),$('#v-gtopic'),{ // grammar topics
   html(key){const k=GK;GK=key;renderTopic();const h=$('#v-gtopic').innerHTML;GK=k;renderTopic();return h},
   show(key,scroll){GK=key;GLV=key.slice(0,2);renderTopic();scroll();location.hash='g-'+key}});
 $('#g-lv').onclick=e=>{const b=e.target.closest('[data-glv]');if(!b)return;const d=LVS.indexOf(b.dataset.glv)-LVS.indexOf(GLV);if(d)GP.go(Math.sign(d),b.dataset.glv)};
+// ---------- Admin mode: edit the Grammar and Everyday German lessons ----------
+// Edits live in edits.json on the "edits" branch of the GitHub repository: {v,at,t:{lessonKey:{de,en,l,b}}}. Every app reads that file; only someone with a GitHub access key can change it.
+const EDR='https://api.github.com/repos/Laluyazeed/german-vocabulary',EDRAW='https://raw.githubusercontent.com/Laluyazeed/german-vocabulary/edits/edits.json',EDSITE='https://laluyazeed.github.io/german-vocabulary/';
+const EDPW='2cb70545736437b5976ce2196b0ddf63a8f58da33689ffb1d9ee757021b53a7c',INCLAUDE=!!window.claude?.use;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+let ADMIN=!INCLAUDE&&lsGet('wortschatz.admin')==='1',EDS={v:1,at:0,t:{}},edAsk=false,edLast=0;
+const edKey=()=>lsGet('wortschatz.ghkey')||'';
+const str=x=>typeof x==='string'?x:'';
+// shared text is never trusted: keep only the shapes a lesson can have
+function edClean(j){const out={v:1,at:+j?.at||0,t:{}};if(!j||typeof j.t!=='object'||!j.t)throw Error('bad edits');
+  for(const [k,x] of Object.entries(j.t)){if(!/^(A1|A2|B1)-E?\d{2}$/.test(k)||!x||!Array.isArray(x.b))continue;
+    const b=x.b.map(q=>{if(!Array.isArray(q))return null;const [t,v,rows]=q;
+      if(t==='p'||t==='h'||t==='!')return [t,str(v)];
+      if(t==='x'&&Array.isArray(v))return [t,v.filter(Array.isArray).map(r=>[str(r[0]),str(r[1])])];
+      if(t==='t'&&Array.isArray(v)&&Array.isArray(rows))return [t,v.map(str),rows.filter(Array.isArray).map(r=>v.map((_,i)=>str(r[i])))];return null}).filter(Boolean);
+    const l=(Array.isArray(x.l)?x.l:[]).filter(q=>Array.isArray(q)&&/^[\w-]{11}$/.test(q[1])).map(q=>[String(q[0]).replace(/[<>&"']/g,'').slice(0,20),q[1]]);
+    out.t[k]={de:str(x.de),en:str(x.en),l,b}}
+  return out}
+function edApply(){if(!GR0)return;GR={};for(const l in GR0)GR[l]=GR0[l].map(x=>EDS.t[x.k]?{...x,...EDS.t[x.k]}:x)}
+const edOn=()=>$('#v-grammar').classList.contains('on')||$('#v-gtopic').classList.contains('on');
+function edTake(d){ // use these edits if they are not older than the ones already here
+  if(d.at<EDS.at)return;const same=JSON.stringify(d)===JSON.stringify(EDS);EDS=d;lsSet('wortschatz.edits',JSON.stringify(d));if(same)return;
+  edApply();if(edOn()&&!document.querySelector('dialog[open]')&&!$('#ov').classList.contains('on'))route();if($('#v-prefs').classList.contains('on')&&ADMIN)renderAdmin()}
+async function edFetch(){if(INCLAUDE)return;edLast=Date.now();
+  const go=async(u,h)=>{const r=await fetch(u,{cache:'no-store',headers:h||{}});if(!r.ok)throw Error(r.status);return edClean(await r.json())};
+  const u=EDR+'/contents/edits.json?ref=edits',a={Accept:'application/vnd.github.raw+json'};
+  try{edTake(await (edKey()?go(u,{...a,Authorization:'Bearer '+edKey()}).catch(()=>go(u,a)):go(u,a)))}catch(e){try{edTake(await go(EDRAW))}catch(e){}}}
+try{const c=lsGet('wortschatz.edits');if(c)EDS=edClean(JSON.parse(c))}catch(e){}
+fetch('edits.json').then(r=>r.json()).then(j=>edTake(edClean(j))).catch(()=>{}).then(edFetch);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-edLast>6e4)edFetch()});addEventListener('online',edFetch);
+
+const b64=s=>{let o='';for(const c of new TextEncoder().encode(s))o+=String.fromCharCode(c);return btoa(o)},unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const edErr=s=>Error(s===401?'GitHub no longer accepts your key. Add a new one in Settings.':s===403||s===404?'Your GitHub key can’t change this app. Check its settings on GitHub, then add it again in Settings.':'GitHub didn’t answer as expected ('+s+'). Try again in a minute.');
+async function gh(path,opt={}){let r;try{r=await fetch(EDR+path,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+(opt.key||edKey())}})}catch(e){throw Error('No connection. Check your internet and try again.')}if(r.status===401&&!opt.key)lsSet('wortschatz.ghkey',null);return r}
+async function edPush(change,message){ // read the newest edits, change one thing, save. If someone else saved in between, do it again
+  for(let i=0;i<4;i++){const r=await gh('/contents/edits.json?ref=edits');if(!r.ok)throw edErr(r.status);const f=await r.json();if(f.encoding!=='base64')throw edErr('too large');
+    const d=edClean(JSON.parse(unb64(f.content)));change(d);d.at=Math.max(Date.now(),d.at+1,EDS.at+1);
+    const p=await gh('/contents/edits.json',{method:'PUT',body:JSON.stringify({message,branch:'edits',sha:f.sha,content:b64(JSON.stringify(d))})});
+    if(p.ok){edTake(d);return}if(p.status!==409)throw edErr(p.status);await new Promise(ok=>setTimeout(ok,400*(i+1)))}
+  throw Error('Someone else is saving too. Try again in a moment.')}
+let toastT;function toast(t,bad){const e=$('#toast');e.textContent=t;e.className=bad?'on bad':'on';clearTimeout(toastT);toastT=setTimeout(()=>{e.className=''},bad?7000:4000)}
+// a button that needs a second tap
+function edTwice(b,text){if(b.dataset.armed)return true;const old=b.textContent;b.dataset.armed='1';b.textContent=text;setTimeout(()=>{if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent=old}},4000);return false}
+
+function renderAdmin(msg='',bad=false){const el=$('#adm'),n=Object.keys(EDS.t).length,m=`<p class="small${bad?' adbad':''}" role="status">${esc(msg)}</p>`;
+  if(INCLAUDE){el.innerHTML=`<h3>Admin mode</h3><p class="small muted">Lessons can’t be edited in the Claude version. Open <a href="${EDSITE}" target="_blank" rel="noopener">the web version</a> to edit them.</p>`;return}
+  if(!ADMIN){el.innerHTML=`<h3>Admin mode</h3><p class="small muted">For editing the Grammar and Everyday German lessons.</p>`+(edAsk?`<form id="ad-form"><label for="ad-pw">Password</label><input id="ad-pw" type="password" autocomplete="off" autocapitalize="off"><div class="adrow"><button class="pri">Open</button><button type="button" data-ad="cancel">Cancel</button></div></form>${m}`:`<button data-ad="ask">Admin mode</button>`);return}
+  if(!edKey()){el.innerHTML=`<h3>Admin mode is on</h3><p>One more step on this device: connect GitHub, so your edits reach every app.</p><ol class="adsteps"><li><a href="https://github.com/settings/personal-access-tokens/new?name=German+app+editing&description=Edit+lessons+in+the+German+app&target_name=Laluyazeed&expires_in=365&contents=write" target="_blank" rel="noopener">Create a key on GitHub</a>. Sign in if it asks.</li><li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>german-vocabulary</b>.</li><li>Tap <b>Generate token</b> and copy the key.</li><li>Paste it here.</li></ol><form id="ad-key"><label for="ad-tok">GitHub key</label><input id="ad-tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="adrow"><button class="pri">Connect</button><button type="button" data-ad="off">Turn off Admin mode</button></div></form>${m}<p class="small muted">The key is saved only on this device. Don’t share it with anyone.</p>`;return}
+  el.innerHTML=`<h3>Admin mode is on</h3><p>Open <a href="#grammar">Grammar</a> or <a href="#everyday">Everyday German</a> and tap <b>Edit</b> on any lesson.</p><p class="small muted">${n?`${n} lesson${n===1?' has':'s have'} been changed.`:'No lessons have been changed.'}</p>${m}<div class="adrow"><button data-ad="off">Turn off Admin mode</button><button data-ad="resetall" class="addanger" ${n?'':'disabled'}>Reset all changes</button></div><button class="lnk adforget" data-ad="forget">Remove the GitHub key from this device</button>`}
+const setAdmin=on=>{ADMIN=on;edAsk=false;lsSet('wortschatz.admin',on?'1':null)};
+$('#adm').addEventListener('click',async e=>{const b=e.target.closest('[data-ad]');if(!b)return;const a=b.dataset.ad;
+  if(a==='ask'){edAsk=true;renderAdmin();$('#ad-pw').focus()}
+  else if(a==='cancel'){edAsk=false;renderAdmin()}
+  else if(a==='off'){setAdmin(false);renderAdmin()}
+  else if(a==='forget'){if(!edTwice(b,'Tap again to remove the key'))return;lsSet('wortschatz.ghkey',null);renderAdmin('Key removed from this device.')}
+  else if(a==='resetall'){if(!edTwice(b,'Tap again to undo every change'))return;b.disabled=true;b.textContent='Resetting…';
+    try{await edPush(d=>{d.t={}},'Reset all lessons');renderAdmin('All lessons are back to the original.')}catch(x){renderAdmin(x.message,true)}}});
+$('#adm').addEventListener('submit',async e=>{e.preventDefault();
+  if(e.target.id==='ad-form'){const v=$('#ad-pw').value.trim();let h='';try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gv-admin:'+v)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){}
+    if(h!==EDPW){renderAdmin('That password isn’t right.',true);$('#ad-pw').focus();return}setAdmin(true);renderAdmin();return}
+  const key=$('#ad-tok').value.trim(),b=e.target.querySelector('.pri');if(!key)return;b.disabled=true;b.textContent='Checking…';
+  try{if(!/^[\w-]+$/.test(key))throw edErr(401);const r=await gh('/git/blobs',{method:'POST',key,body:'{"content":"key check"}'}); // stores nothing visible, but only works with a key that may save
+    if(!r.ok)throw r.status===401?Error('GitHub doesn’t know this key. Copy it again and paste all of it.'):r.status===403||r.status===404?Error('This key can’t save changes. Check that german-vocabulary is selected and that Contents is set to “Read and write”.'):edErr(r.status);
+    lsSet('wortschatz.ghkey',key);renderAdmin('Connected. You can edit now.')}catch(x){const v=$('#ad-tok').value;renderAdmin(x.message,true);$('#ad-tok').value=v}});
+
+// ---------- the editor ----------
+const EDN={p:'Text',h:'Heading','!':'Tip',x:'Examples',t:'Table'};let EDK=null,edStart='',edField=null,edBusy=false;
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const edGrow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+function edF(label,val,o={}){const l=mk('label','edf'),t=mk('textarea');l.append(mk('span','',label),t);t.rows=1;t.value=val;if(o.plain)t.dataset.plain='1';if(o.de)t.lang='de';return l}
+function edGone(box,btn,what){const g=box.classList.toggle('gone');btn.textContent=g?'Undo':'Remove';btn.setAttribute('aria-label',(g?'Undo removing ':'Remove ')+what)}
+const edRm=(box,what)=>{const b=mk('button','edrm','Remove');b.type='button';b.setAttribute('aria-label','Remove '+what);b.onclick=()=>edGone(box,b,what);return b};
+function edRow(fields,what){const r=mk('div','edrow'),f=mk('div','edfs');f.append(...fields);r.append(f,edRm(r,what));return r}
+function edBlock(b){const [t,v,rows]=b,c=mk('section','edb'),h=mk('div','edh'),body=mk('div','edbody');c.dataset.t=t;h.append(mk('b','',EDN[t]));
+  const mv=(d,s,n)=>{const q=mk('button','edmv',s);q.type='button';q.setAttribute('aria-label',n);q.onclick=()=>{const o=d<0?c.previousElementSibling:c.nextElementSibling;if(!o)return;d<0?o.before(c):o.after(c);q.focus();c.scrollIntoView({block:'nearest'})};return q};
+  h.append(mv(-1,'↑','Move up'),mv(1,'↓','Move down'),edRm(c,EDN[t].toLowerCase()));c.append(h,body);
+  const add=(s,make)=>{const q=mk('button','edadd',s);q.type='button';q.onclick=()=>{const r=make();q.before(r);r.querySelectorAll('textarea').forEach(edGrow);r.querySelector('textarea').focus()};body.append(q)};
+  if(t==='x'){const row=(d='',e='')=>edRow([edF('German',d,{de:1}),edF('English',e)],'example');body.append(...v.map(r=>row(...r)));add('Add an example',()=>row())}
+  else if(t==='t'){const hd=mk('div','edrow edcols'),f=mk('div','edfs');f.append(...v.map((x,i)=>edF('Column '+(i+1)+' title',x)));hd.append(f);body.append(hd);
+    const row=(r=v.map(()=>''))=>edRow(r.map((x,i)=>edF(v[i].replace(/\*\*|\[[mfn]:|\]/g,'')||'Column '+(i+1),x)),'row');body.append(...rows.map(r=>row(r)));add('Add a row',()=>row())}
+  else body.append(edF('',v));
+  return c}
+function edRead(){const val=(q,all)=>[...q.querySelectorAll(all)].map(t=>t.value.trim());
+  const b=[...$('#ed-list').children].filter(c=>!c.classList.contains('gone')).map(c=>{const t=c.dataset.t,rows=[...c.querySelectorAll('.edrow:not(.gone):not(.edcols)')].map(r=>val(r,'textarea')).filter(r=>r.some(Boolean));
+    return t==='x'?[t,rows]:t==='t'?[t,val(c.querySelector('.edcols'),'textarea'),rows]:[t,c.querySelector('textarea').value.trim()]}).filter(q=>q[0]==='t'?q[2].length:q[1].length);
+  const l=[],bad=[];for(const r of $('#ed-vids').querySelectorAll('.edrow:not(.gone)')){const [n,u]=val(r,'textarea');if(!n&&!u)continue;const id=(u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})(?![\w-])/)||u.match(/^([\w-]{11})$/)||[])[1];if(id)l.push([/^\d+$/.test(n)?+n:n,id]);else bad.push(u)}
+  return {x:{de:$('#ed-de textarea').value.trim(),en:$('#ed-en textarea').value.trim(),l,b},bad}}
+const edSay=(t,bad)=>{$('#ed-msg').textContent=t;$('#ed-msg').classList.toggle('adbad',!!bad)};
+const edSame=(a,b)=>JSON.stringify([a.de,a.en,a.l.map(q=>[String(q[0]),q[1]]),a.b])===JSON.stringify([b.de,b.en,b.l.map(q=>[String(q[0]),q[1]]),b.b]);
+const edFind=k=>GR[k.slice(0,2)].find(x=>x.k===k);
+function openEd(k){if(!edKey()){location.hash='prefs';route();$('#adm').scrollIntoView({block:'center'});toast('Connect GitHub first. You only do this once on each device.');return}
+  const x=edFind(k);if(!x)return;EDK=k;edField=null;$('#ed-h').textContent=`${k.slice(0,2)} · ${isEv(x)?'Everyday German':'Grammar'} ${gNo(x)}`;
+  const vid=(n='',id='')=>edRow([edF('Lesson number',String(n),{plain:1}),edF('YouTube link',id&&'https://www.youtube.com/watch?v='+id,{plain:1})],'video');
+  const de=edF('German title',x.de,{plain:1,de:1}),en=edF('English title',x.en,{plain:1});de.id='ed-de';en.id='ed-en';$('#ed-titles').replaceChildren(de,en);
+  $('#ed-list').replaceChildren(...x.b.map(edBlock));const av=mk('button','edadd','Add a video');av.type='button';av.onclick=()=>{const r=vid();av.before(r);r.querySelector('textarea').focus()};$('#ed-vids').replaceChildren(mk('h3','','Videos'),...x.l.map(q=>vid(...q)),av);
+  $('#ed-reset').hidden=!EDS.t[k];edSay('');$('#ed').showModal();$('#ed-body').scrollTop=0;$$('#ed textarea').forEach(edGrow);edStart=JSON.stringify(edRead());$('#ed-h').focus()}
+function edClose(){if(edBusy)return;const b=$('#ed-x');if(JSON.stringify(edRead())!==edStart&&!edTwice(b,'Discard changes?'))return;delete b.dataset.armed;b.textContent='Cancel';$('#ed').close()}
+async function edRun(change,msg,done){if(edBusy)return;edBusy=true;$('#ed').classList.add('busy');edSay('Saving…');
+  try{await edPush(change,msg);edBusy=false;const b=$('#ed-x');delete b.dataset.armed;b.textContent='Cancel';$('#ed').close();if(edOn())route();toast(done)}catch(x){edSay(x.message,true)}edBusy=false;$('#ed').classList.remove('busy')}
+const edOrig=k=>GR0[k.slice(0,2)].find(x=>x.k===k);
+$('#ed-x').onclick=edClose;$('#ed').addEventListener('cancel',e=>{e.preventDefault();edClose()});$('#ed').addEventListener('keydown',e=>e.stopPropagation());
+$('#ed').addEventListener('input',e=>{if(e.target.matches('textarea'))edGrow(e.target);edSay('')});
+$('#ed').addEventListener('focusin',e=>{if(e.target.matches('textarea'))edField=e.target});
+$('#ed-save').onclick=()=>{const {x,bad}=edRead(),k=EDK;if(!x.de){edSay('The German title can’t be empty.',true);return}if(bad.length){edSay('This isn’t a YouTube link: '+(bad[0]||'(empty)'),true);return}
+  edRun(d=>{if(edSame(x,edOrig(k)))delete d.t[k];else d.t[k]=x},'Edit lesson '+k,'Saved. Other devices get it the next time the app is opened.')};
+$('#ed-reset').onclick=e=>{const k=EDK;if(edTwice(e.target,'Tap again to reset'))edRun(d=>{delete d.t[k]},'Reset lesson '+k,'This lesson is back to the original.')};
+$('#ed-tools').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()}); // keep the selected words selected
+$('#ed-tools').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const t=edField;if(!t||t.dataset.plain||t.selectionStart===t.selectionEnd){edSay(t?.dataset.plain?'Titles and links can’t have bold or colours.':'Select some words first, then tap this.',true);return}
+  let a=t.selectionStart,z=t.selectionEnd;while(a<z&&/\s/.test(t.value[a]))a++;while(z>a&&/\s/.test(t.value[z-1]))z--;const [l,r]=b.dataset.w==='b'?['**','**']:['['+b.dataset.w+':',']'],s=t.value.slice(a,z);if(!s)return;
+  if(b.dataset.w==='b'&&t.value.slice(a-2,a)==='**'&&t.value.slice(z,z+2)==='**')t.setRangeText(s,a-2,z+2,'select');else t.setRangeText(l+s+r,a,z,'select');t.focus();edGrow(t);edSay('')};
+$$('#ed-new [data-new]').forEach(b=>b.onclick=()=>{const t=b.dataset.new,c=edBlock(t==='x'?['x',[['','']]]:t==='t'?['t',['',''],[['','']]]:[t,'']);$('#ed-list').append(c);c.querySelectorAll('textarea').forEach(edGrow);c.querySelector('textarea').focus();c.scrollIntoView({block:'center'})});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ed],[data-edr]');if(!b)return;if(b.dataset.ed){openEd(b.dataset.ed);return}
+  if(!edKey()){openEd(b.dataset.edr);return}if(!edTwice(b,'Tap again to reset'))return;const k=b.dataset.edr;b.disabled=true;b.textContent='Resetting…';try{await edPush(d=>{delete d.t[k]},'Reset lesson '+k);toast('This lesson is back to the original.')}catch(x){toast(x.message,true)}if(edOn())route()});
+const edBtns=x=>ADMIN?`<div class="gbtn"><button data-ed="${x.k}" aria-label="Edit ${esc(x.de)}">Edit</button>${EDS.t[x.k]?`<button data-edr="${x.k}" aria-label="Reset ${esc(x.de)}">Reset</button><span class="small muted">Changed</span>`:''}</div>`:'';
 // ---------- first-time guide ----------
 const GKEY='wortschatz.guide';let GI=0;
 function guideGo(i){const ss=$$('#gd .gd-s'),n=ss.length;GI=Math.max(0,Math.min(n-1,i));
@@ -1359,11 +1501,11 @@ function route(){let h=location.hash.slice(1);if(h==='learn')h='today';
   const v=VIEWS.includes(h)?h:'today';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   $('#lvbar').style.display=v==='today'?'':'none';const nv=v==='chapter'?'today':['grammar','gtopic'].includes(v)?(EV?'everyday':'grammar'):v;document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderView(v)}
-function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='practice')renderReview();else renderPrefs()}
+function renderView(v){if(!W.length)return;if(v==='grammar'){renderGrammar();gMark(GLV);return}if(v==='gtopic'){renderTopic();return}if(v==='today')renderToday();else if(v==='chapter')renderChapter();else if(v==='practice')renderReview();else{renderPrefs();renderAdmin()}}
 function renderAll(){route()}
 window.addEventListener('hashchange',route);
 {const App=window.Capacitor?.Plugins?.App;if(App&&window.Capacitor.isNativePlatform?.())App.addListener('backButton',({canGoBack})=>{
-  const g=document.querySelector('dialog[open]');if(g){g.close();return}
+  const g=document.querySelector('dialog[open]');if(g){if(g.id==='ed')edClose();else g.close();return}
   if($('#ov').classList.contains('on')){closeOv();return}
   const h=location.hash.slice(1);if(h&&h!=='learn'&&h!=='today'){if(canGoBack)history.back();else location.hash='learn';return}
   App.minimizeApp?App.minimizeApp():App.exitApp()})}
