@@ -129,7 +129,7 @@ main.wrap{padding-top:10px;padding-bottom:60px}
 .prow .d{font:800 18px Figtree,sans-serif}
 .prow.cur .d{color:var(--red)}
 .prow .chs{display:grid;gap:6px}
-.task .tb button{padding:0 10px}.cbtn{display:flex;gap:6px;justify-content:flex-end}.cbtn button{min-height:38px;padding:0 12px;font-size:14px}
+.task .tb button{padding:0 10px}.task .tb small{display:block;font-size:12px;line-height:1.1;font-weight:500;margin-top:1px}.gonote{margin-bottom:6px}.gonote .lnk{background:none;font-weight:600;font-size:inherit;text-decoration:underline;padding:0 4px;min-height:32px;color:var(--hl)}:root[data-theme=dark] .gonote .lnk{color:var(--der)}.cbtn{display:flex;gap:6px;justify-content:flex-end}.cbtn button{min-height:38px;padding:0 12px;font-size:14px}
 .testrow{grid-template-columns:90px minmax(0,1fr) auto!important}
 .chline{display:grid;grid-template-columns:minmax(0,1fr) 90px 150px;gap:10px;align-items:center;font-size:15px}
 .testrow{background:var(--blue2);border-radius:14px;padding:12px 14px;border:0}
@@ -322,7 +322,7 @@ tr.click{cursor:pointer}
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of chapters, cards, word details and practice.</p><button id="o-guide">Show the tour</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:33</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 19:40</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -512,7 +512,7 @@ tr.click{cursor:pointer}
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-lv"><span>A1</span><span>A2</span><span>B1</span><i></i></div><div class="gd-pages"><div>A1 chapters</div><div>A2 chapters</div></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Swipe to change level</h2><p>On the Words page, swipe left or right to move between A1, A2 and B1.</p><p class="muted">On a computer, use the ← and → keys.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">Kapitel 1: Guten Tag!<span><em>Learn</em><em>Revise</em><em>Test</em></span></div><div class="gd-row" style="top:122px">Kapitel 2: Freunde<span><em>Learn</em><em>Revise</em><em>Test</em></span></div><div class="gd-dot gd-tap" style="top:16px;left:62%"></div></div>
-      <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Revise</b> goes once through the words you have already learned. <b>Test</b> asks you about every word you have learned, with multiple-choice questions.</p><p>The most common words come first, and words that belong together are close to each other.</p></div></section>
+      <h2>Pick a chapter</h2><p><b>Learn</b> teaches you new words with cards. <b>Revise</b> goes once through the words you have already learned. <b>Test</b> asks you about every word you have learned, with multiple-choice questions.</p><p>You can close Revise and Test at any time and continue later.</p><p>The most common words come first, and words that belong together are close to each other.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-c b2"></div><div class="gd-c b1">die Katze</div><div class="gd-c gd-fly">der Hund<small>dog</small></div><div class="gd-dot gd-swipe"></div></div>
       <h2>Learn with cards</h2><p>Tap a card to see its meaning. Swipe left for the next card, or right to go back.</p><p>Forgot a word? After you see its meaning, tap <b>“I didn’t remember it”</b> and it comes back soon.</p></div></section>
     <section class="gd-s"><div><div class="gd-demo" aria-hidden="true"><div class="gd-row" style="top:22px">warten<small style="display:block;font-weight:600;color:var(--mute)">to wait</small></div><div class="gd-w"><b>warten</b><small>to wait</small><ul><li>Ways to use it</li><li>Preposition: auf</li><li>Verb forms</li></ul></div><div class="gd-dot gd-tap" style="top:12px;left:60%"></div></div>
@@ -675,8 +675,9 @@ function renderToday(){
   $('#t-sub').textContent=`${ll} of ${lw.length} ${lv} words learned · ${chs.filter(c=>chLearned(c.k)===chWords(c.k).length).length} of ${chs.length} chapters complete`;
   const card=k=>`<div class="task${k.done?' done':''}${k.k?' chcard':''}" ${k.k?`data-chopen="${k.k}" role="link" tabindex="0" aria-label="Show all words of ${esc(k.h)}"`:''}><div><h3>${esc(k.h)}</h3><div class="small muted">${esc(k.s)}</div></div><div class="tb">${k.btn||''}</div><div class="bar"><i style="width:${Math.round(k.p*100)}%"></i></div></div>`;
   $('#t-tasks').innerHTML=chs.map(c=>{const n=chWords(c.k).length,l=chLearned(c.k);
+    const at=(kind,name)=>{const g=l&&goGet(kind,c.k);return !l?`disabled aria-label="${name}, learn some words first">${name}`:g?`aria-label="Continue ${name}, ${g.i} of ${l} words done">${name}<small>${g.i} / ${l}</small>`:'>'+name};
     return card({k:c.k,h:`Kapitel ${c.ch}: ${c.title}`,s:`${l} of ${n} words learned`,p:n?l/n:0,done:n>0&&l===n,
-      btn:(l<n?`<button class="pri" data-act="learn" data-k="${c.k}">Learn</button>`:'')+`<button ${l<n?'':'class="pri" '}data-act="chrev" data-k="${c.k}" ${l?'':'disabled aria-label="Revise, learn some words first"'}>Revise</button><button data-act="test" data-k="${c.k}" ${l?'':'disabled aria-label="Test, learn some words first"'}>Test</button>`})}).join('');
+      btn:(l<n?`<button class="pri" data-act="learn" data-k="${c.k}">Learn</button>`:'')+`<button ${l<n?'':'class="pri" '}data-act="chrev" data-k="${c.k}" ${at('chrev','Revise')}</button><button data-act="test" data-k="${c.k}" ${at('test','Test')}</button>`})}).join('');
 }
 function showWOM(w){
   if(!w)return;const c=chOf(w);
@@ -753,20 +754,32 @@ function bindPrefs(){
 
 // ---------- SESSION (learn / practise missed words) ----------
 let SES=null,MISSED=[]; // MISSED = words answered wrong in the last test
-function startSession(kind,k){
+// A chapter's Revise round and Test can be closed and continued later. S.meta.go[kind][chapter] = where it stopped:
+// l = its words in order, i = how many are done, x = the ones not remembered or answered wrong, r = right answers (Test)
+const packIds=ws=>ws.map(w=>w.id.slice(6)).join(),unpackIds=(k,t)=>t?t.split(',').map(x=>BY[k+'-'+x]).filter(Boolean):[];
+const goGet=(kind,k)=>S.meta.go?.[kind]?.[k];
+function goSet(kind,k,v){const g=S.meta.go||(S.meta.go={}),o=g[kind]||(g[kind]={});if(v)o[k]=v;else delete o[k]}
+// the words done, the ones still to come (with any learned since then at the end) and the missed ones
+function goList(kind,k,mix){const g=goGet(kind,k),pool=chWords(k).filter(w=>learned(w.id));if(!g)return {done:[],rest:mix(pool),x:[]};
+  const l=g.l.split(',').map(x=>BY[k+'-'+x]),done=l.slice(0,g.i).filter(Boolean),rest=l.slice(g.i).filter(w=>w&&learned(w.id)),had=new Set([...done,...rest]);
+  return {g,done,rest:[...rest,...mix(pool.filter(w=>!had.has(w)))],x:unpackIds(k,g.x)}}
+const goNote=(act,k)=>`<div class="small gonote">You continue where you stopped. <button class="lnk" data-act="${act}" data-k="${k}" data-new="1">Start again</button></div>`;
+function startSession(kind,k,anew){
+  if(kind==='chrev'&&anew)goSet('chrev',k);
   let q=[];
-  let base=0;
+  let base=0,res=-1;
   if(kind==='revise'){const l=revisePool();let left=l.filter(w=>!revised(w));
     if(!left.length&&l.length){if(lFiltered()){l.forEach(w=>{S.w[w.id][1]=0});save([...new Set(l.map(w=>chOf(w).k))])}else S.meta.cyc=cyc()+1;left=l}
     shuffle(left=[...left]);if(left.length>1&&left[0].id===S.meta.rvLast)left.push(left.shift()); // a new cycle never starts with the word just seen
     base=l.length-left.length;q=left.map(w=>({w,mode:'recall'}))}
-  else if(kind==='chrev'){q=chWords(k).filter(w=>learned(w.id)).map(w=>({w,mode:'recall'}))}
+  else if(kind==='chrev'){const o=goList('chrev',k,a=>a);res=o.g?o.done.length:-1;
+    q=[...o.done.map(w=>({w,mode:'recall',applied:true,ok:!o.x.includes(w)})),...o.rest.map(w=>({w,mode:'recall'}))]}
   else if(kind==='missed'){q=W.filter(w=>MISSED.includes(w)).map(w=>({w,mode:'recall'}))}
   else{const ws=nextNew(S.meta.prefs.batch,k);
     // learning round: see each word, then recall it later in the round (spaced inside the session)
     ws.forEach(w=>q.push({w,mode:'intro'}));}
   if(!q.length){renderToday();return}
-  SES={kind,k,q,base,i:0,total:q.length,seen:0,flipped:false,fresh:new Set(),words:q.filter(x=>x.mode==='intro').map(x=>x.w.id)};
+  SES={kind,k,q,base,res,i:Math.max(0,res),total:q.length,seen:0,flipped:false,fresh:new Set(),words:q.filter(x=>x.mode==='intro').map(x=>x.w.id)};
   if(kind==='learn'){ // interleave: intro 3 words, then start recalling
     const intro=q;SES.q=[];intro.forEach((it,i)=>{SES.q.push(it);if(i>=2)SES.q.push({w:intro[i-2].w,mode:'recall',learn:1,step:1})});
     for(let i=Math.max(0,intro.length-2);i<intro.length;i++)SES.q.push({w:intro[i].w,mode:'recall',learn:1,step:1});
@@ -802,7 +815,7 @@ function goNext(fn,side){
 }
 function deckFwd(){
   if(!SES||SES.anim)return;const it=SES.q[SES.i];if(!it)return;
-  goNext(()=>{if(it.mode!=='intro'&&!it.applied){apply(it,it.ok===undefined?true:it.ok);it.applied=true}SES.i++;showCard('fwd')},'left');
+  goNext(()=>{if(it.mode!=='intro'&&!it.applied){apply(it,it.ok===undefined?true:it.ok);it.applied=true}SES.i++;if(SES.kind==='chrev'){const q=SES.q;goSet('chrev',SES.k,{l:packIds(q.map(x=>x.w)),i:q.filter(x=>x.applied).length,x:packIds(q.filter(x=>x.applied&&x.ok===false).map(x=>x.w))});save()}showCard('fwd')},'left');
 }
 function deckBack(){
   if(!SES||SES.anim)return;const cd=$('#fc');
@@ -851,7 +864,7 @@ function showCard(how){
   const face=FACE=x=>{const v=x.w,k=chOf(v),z=S.w[v.id];return `<span class="tag">${k.lv} · Kap. ${k.ch} · Nr. ${v.no}<br>revisited ${z?z[2]:0}×</span><span class="pos postag">${esc(posLabel(v))}</span><div class="fcin">${cardFront(v,x.mode==='intro'?'de':dirFor(x))}`};
   const under=SES.q.slice(SES.i+1,SES.i+4).map((x,j)=>`<div class="ix fc under u${j+1}" aria-hidden="true" inert>${face(x)}</div></div>`).reverse().join('');
   const lead=it.mode==='intro'?'New word':(it.learn?'Do you remember it?':SES.kind==='chrev'?'Revise':'Practice');
-  $('#ov-body').innerHTML=`<div class="small muted">${lead} · card ${SES.base+SES.i+1} of ${SES.base+SES.q.length} — tap anywhere to see the meaning, swipe ← for the next card, → to go back</div><div class="deckst${how==='back'||how==='drop'?' cameback':''}" id="deckst">${under}<div class="ix fc tapcard" id="fc" tabindex="0">${face(it)}<div id="back"></div></div></div></div><div id="gr"></div>`;
+  $('#ov-body').innerHTML=`${SES.i===SES.res?goNote('chrev',SES.k):`<div class="small muted">${lead} · card ${SES.base+SES.i+1} of ${SES.base+SES.q.length} — tap anywhere to see the meaning, swipe ← for the next card, → to go back</div>`}<div class="deckst${how==='back'||how==='drop'?' cameback':''}" id="deckst">${under}<div class="ix fc tapcard" id="fc" tabindex="0">${face(it)}<div id="back"></div></div></div></div><div id="gr"></div>`;
   const cd=$('#fc');
   drawBar();
   if(how==='back'&&!RM())cd.classList.add('card-in','from-left');
@@ -980,7 +993,7 @@ function endSession(){$('#ov').classList.remove('deck');
   const stat=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;let title='Fertig!',text='',bar='',stats='',btn='';
   if(kind==='revise'){const some=lFiltered();if(!some)S.meta.cyc=cyc()+1;
     text=`You have revised ${N===1?'your 1 learned word':`all ${N} ${some?'chosen':'learned'} words`}.`;btn='<button class="pri" data-act="revise">Start again</button>'}
-  else if(kind==='chrev'){const c=CH.find(x=>x.k===sk),n=chWords(sk).length,l=chLearned(sk),name=`${c.lv} Kapitel ${c.ch}`;
+  else if(kind==='chrev'){goSet('chrev',sk);const c=CH.find(x=>x.k===sk),n=chWords(sk).length,l=chLearned(sk),name=`${c.lv} Kapitel ${c.ch}`;
     text=`You have revised ${N===1?'the 1 word':`all ${N} words`} you learned in ${name}: ${esc(c.title)}.`;
     btn=`<button class="pri" data-act="chrev" data-k="${sk}">Revise again</button>${l<n?`<button data-act="learn" data-k="${sk}">Learn new words</button>`:`<button data-act="test" data-k="${sk}">Test this chapter</button>`}`;
     bar=`<div class="chp"><div class="small"><b>${name}</b><span class="muted">${l} of ${n} words</span></div><div class="bar"><i style="width:${l/n*100}%"></i></div></div>`}
@@ -1087,16 +1100,17 @@ function startReview(r,pool){
   const distract=pool.length>=8?pool:all;
   TEST={rv:r,pos:r.pos,chs:r.chs.map(k=>CH.find(c=>c.k===k)),label:'Custom Test'+(r.pos?` · ${POS_PLURAL[r.pos]}`:'')+(r.tp?` · ${TOPICS[r.tp]}`:'')+(r.fq?` · ${FREQ[r.fq]}`:''),qs:pick.map(w=>makeQ(w,distract)),i:0,right:0,miss:[],answered:false};openOv();showQ();
 }
-function startTest(k){ // every learned word of a chapter once, in random order
-  const c=CH.find(x=>x.k===k),all=chWords(k),pool=all.filter(w=>learned(w.id));if(!pool.length)return;
+function startTest(k,anew){ // every learned word of a chapter once, in random order
+  const c=CH.find(x=>x.k===k),all=chWords(k),pool=all.filter(w=>learned(w.id));if(!pool.length)return;if(anew)goSet('test',k);
+  const o=goList('test',k,a=>shuffle([...a]));
   const distract=pool.length>=8?pool:all; // wrong answers are learned words too when there are enough
-  TEST={k,chs:[c],label:`${c.lv} Kapitel ${c.ch}`,qs:shuffle([...pool]).map(w=>makeQ(w,distract)),i:0,right:0,miss:[],answered:false};openOv();showQ();
+  TEST={k,chs:[c],label:`${c.lv} Kapitel ${c.ch}`,qs:[...o.done.map(w=>({w})),...o.rest.map(w=>makeQ(w,distract))],i:o.done.length,res:o.g?o.done.length:-1,right:o.g?o.g.r:0,miss:o.x,answered:false};openOv();showQ();
 }
 function showQ(){$('#ov').classList.remove('deck');
   const q=TEST.qs[TEST.i];if(!q){endTest();return}TEST.answered=false;$('#ov').scrollTop=0;
   $('#ov-bar').style.width=(TEST.i/TEST.qs.length*100)+'%';$('#ov-n').textContent=`${TEST.label} · ${TEST.i+1} / ${TEST.qs.length} · ${TEST.right} right`;
   const c=chOf(q.w);
-  let h=`<div class="ix fc" style="cursor:default;min-height:220px"><span class="tag">${c.lv} · Kap. ${c.ch} · Nr. ${q.w.no}</span><span class="pos postag">${esc(posLabel(q.w))}</span>${q.prompt}</div>`;
+  let h=(TEST.i===TEST.res?goNote('test',TEST.k):'')+`<div class="ix fc" style="cursor:default;min-height:220px"><span class="tag">${c.lv} · Kap. ${c.ch} · Nr. ${q.w.no}</span><span class="pos postag">${esc(posLabel(q.w))}</span>${q.prompt}</div>`;
   if(q.type==='verb3')h+=q.parts.map((p,pi)=>`<div class="vpart"><h3>${pi+1}. ${esc(p.name)}</h3><div class="qopts vopts">${p.opts.map((o,i)=>`<button data-vp="${pi}:${i}">${esc(o.txt).replace(/\|/g,'')}</button>`).join('')}</div></div>`).join('');
   else h+=`<div class="qopts">${q.opts.map((o,i)=>`<button data-o="${i}"><b style="color:var(--mute);margin-right:10px">${i+1}</b>${esc(o.txt).replace(/\|/g,'')}</button>`).join('')}</div>`;
   h+=`<div class="fb" id="fb"></div><div id="nxw"></div>`;
@@ -1106,6 +1120,7 @@ function showQ(){$('#ov').classList.remove('deck');
 function markTest(ok,q,msg){
   TEST.answered=true;if(ok)TEST.right++;else{TEST.miss.push(q.w);const s=S.w[q.w.id];if(s){if(s[0]>0)s[0]=1;s[4]++;}}
   const s=S.w[q.w.id];if(s){s[2]++;if(ok){s[3]++;if(s[0]>0)s[0]=Math.min(9,s[0]+1)}s[5]=today()}
+  if(TEST.k)goSet('test',TEST.k,{l:packIds(TEST.qs.map(x=>x.w)),i:TEST.i+1,x:packIds(TEST.miss),r:TEST.right});
   // tests never mark a word as learned — only learning rounds do
   save([chOf(q.w).k]);
   $('#fb').className='fb '+(ok?'ok':'no');$('#fb').innerHTML=msg;
@@ -1124,6 +1139,7 @@ function checkTyped(v){
 }
 function endTest(){
   const T=TEST;TEST=null;MISSED=T.miss.slice();const pct=Math.round(T.right/T.qs.length*100),pass=pct>=S.meta.prefs.pass;
+  if(T.k)goSet('test',T.k);
   const store=T.rv?{}:S.meta.ctests||(S.meta.ctests={}),key=T.k||'rv';
   const prev=store[key]||{best:0,passed:false,tries:0};
   store[key]={best:Math.max(prev.best,pct),last:pct,passed:prev.passed||pass,tries:(prev.tries||0)+1,date:today()};
@@ -1187,7 +1203,7 @@ document.addEventListener('click',e=>{
   const rpg=e.target.closest('[data-rpg]');if(rpg&&!rpg.disabled){RPG=+rpg.dataset.rpg;renderLearned();$('#l-count').scrollIntoView({block:'start'});return}
   const co=e.target.closest('[data-chopen]');if(co&&!e.target.closest('button')){CPF=blankF();CPT='all';location.hash='ch-'+co.dataset.chopen;window.scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a){const act=a.dataset.act;
-    if(act==='learn'||act==='chrev')startSession(act,a.dataset.k);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')startTest(a.dataset.k);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}
+    if(act==='learn'||act==='chrev')startSession(act,a.dataset.k,!!a.dataset.new);else if(act==='revise')startSession('revise');else if(act==='missed')startSession('missed');else if(act==='test')startTest(a.dataset.k,!!a.dataset.new);else if(act==='rv-open'){if($('#ov').classList.contains('on'))closeOv();openReview()}else if(act==='rv-again'){const r=S.meta.prefs.rv;if(r)startReview(r,r.chs.flatMap(k=>chWords(k)).filter(w=>rvMatch(w,r)))}
     else if(act==='ahead'){const b=currentBlock();S.meta.unlock[b]=today();save();renderAll()}return}
   const vp=e.target.closest('[data-vp]');if(vp&&TEST&&!TEST.answered){const q=TEST.qs[TEST.i];const [pi,oi]=vp.dataset.vp.split(':').map(Number);if(q.picked[pi]!=null)return;q.picked[pi]=oi;
     const btns=[...document.querySelectorAll(`[data-vp^="${pi}:"]`)];btns.forEach((b,i)=>{if(q.parts[pi].opts[i].ok)b.classList.add('right');else if(i===oi)b.classList.add('wrong');b.disabled=true});
