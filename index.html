@@ -15,7 +15,7 @@
 <meta name="robots" content="noindex">
 <link href="fonts.css" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1124);--ink:light-dark(#14172b,#e9ecf7);--mute:light-dark(#5b6178,#9aa2c0);--blue:light-dark(#1f3fbf,#2a46c4);--blue2:light-dark(#e8edff,#18204a);--card:light-dark(#ffffff,#161d3c);--line:light-dark(#d7def5,#29325c);--red:#e23b3b;--der:light-dark(#1f5fd1,#7aa5ff);--die:light-dark(#c8255f,#ff7fae);--das:light-dark(#11804a,#5fd69a);--ok:light-dark(#11804a,#5fd69a);--bad:light-dark(#c8252f,#ff8080)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1124);--ink:light-dark(#14172b,#e9ecf7);--mute:light-dark(#5b6178,#9aa2c0);--blue:light-dark(#1f3fbf,#2a46c4);--hl:light-dark(#1f3fbf,#8aa8ff);--blue2:light-dark(#e8edff,#18204a);--card:light-dark(#ffffff,#161d3c);--line:light-dark(#d7def5,#29325c);--red:#e23b3b;--der:light-dark(#1f5fd1,#7aa5ff);--die:light-dark(#c8255f,#ff7fae);--das:light-dark(#11804a,#5fd69a);--ok:light-dark(#11804a,#5fd69a);--bad:light-dark(#c8252f,#ff8080)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root{--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--sl:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sr:var(--safe-area-inset-right,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0}
@@ -186,16 +186,16 @@ tr.click{cursor:pointer}
 }tr.click:hover td{background:var(--blue2)}
 .pos{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--blue2);color:var(--ink);white-space:nowrap}
 .postag{position:absolute;top:10px;left:46px}
-.fq{white-space:nowrap;font-size:13px;color:var(--mute)}.fq i{font-style:normal;letter-spacing:1px;color:var(--blue)}.fq4 i,.fq3 i{color:var(--ok)}
+.fq{white-space:nowrap;font-size:13px;color:var(--mute)}.fq i{font-style:normal;letter-spacing:1px;color:var(--hl)}.fq4 i,.fq3 i{color:var(--ok)}
 .tpc{background:transparent;border:1px solid var(--line);color:var(--mute)}
-.dots{letter-spacing:2px;color:var(--blue);white-space:nowrap}
+.dots{letter-spacing:2px;color:var(--hl);white-space:nowrap}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <style>
 .chcard{cursor:pointer;transition:border-color .15s}.chcard:hover{border-color:var(--blue)}
 .chhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 .chhead h2{font:800 clamp(28px,4.5vw,42px)/1.1 Figtree,sans-serif}
-.back{background:none;padding:0;min-height:40px;color:var(--blue);font-weight:700}
+.back{background:none;padding:0;min-height:40px;color:var(--hl);font-weight:700}
 .grp{font-size:16px;margin:18px 0 0;padding:6px 4px;border-bottom:2px solid var(--line)}
 .cpnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .pn{display:flex;gap:8px}.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue2);color:var(--ink);font-weight:600;text-decoration:none;font-size:15px}
@@ -209,7 +209,7 @@ tr.click{cursor:pointer}
 #lvbar,#v-grammar .lvhead,#rv-bar{margin-bottom:14px;border-bottom:1px solid var(--line);position:sticky;top:var(--st);z-index:3;background:var(--bg);padding:0}
 .lvtabs{position:relative;display:grid;width:100%;max-width:620px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .lvtabs button{background:none;padding:0;min-height:52px;border-radius:0;font-weight:800;font-size:18px;color:var(--mute)}
-.lvtabs button[aria-pressed=true]{color:var(--blue)}
+.lvtabs button[aria-pressed=true]{color:var(--hl)}
 :root[data-theme=dark] .lvtabs button[aria-pressed=true]{color:var(--ink)}
 @media(max-width:400px){.lvtabs button{font-size:17px}}@media(max-width:370px){.lvtabs button{font-size:15px}}
 .lvtabs i::after{content:'';display:block;height:100%;width:44px;margin:0 auto;border-radius:2px;background:var(--blue)}
@@ -220,7 +220,7 @@ tr.click{cursor:pointer}
 .glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
 .gcard{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);color:var(--ink);text-decoration:none}
 .gcard:hover{border-color:var(--blue)}
-.gcard i{grid-row:span 2;font:800 20px/1 Figtree,sans-serif;color:var(--blue)}:root[data-theme=dark] .gcard i{color:var(--der)}
+.gcard i{grid-row:span 2;font:800 20px/1 Figtree,sans-serif;color:var(--hl)}:root[data-theme=dark] .gcard i{color:var(--der)}
 .gcard b{font-size:17px;line-height:1.25}.gcard span{font-size:14px;color:var(--mute)}
 .gt{max-width:760px}
 .gt h2{font:800 clamp(26px,4.5vw,38px)/1.12 Figtree,sans-serif;overflow-wrap:break-word;hyphens:auto}
@@ -228,14 +228,14 @@ tr.click{cursor:pointer}
 .gt table{margin:12px 0;font-size:16px;border:1px solid var(--line);border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;table-layout:auto}
 .gt th{background:var(--blue2);color:var(--ink);font-size:14px;padding:8px 10px;border:0}
 .gt td{padding:8px 10px;border-bottom:0;border-top:1px solid var(--line);overflow-wrap:break-word}
-.gt td b{color:var(--blue)}.gt td [class^=de-] b{color:inherit}:root[data-theme=dark] .gt td b{color:var(--der)}
+.gt td b{color:var(--hl)}.gt td [class^=de-] b{color:inherit}:root[data-theme=dark] .gt td b{color:var(--der)}
 .gx{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
 .gx li{border-left:4px solid var(--blue);padding:1px 0 1px 12px}.gx span{display:block;font-size:14px;color:var(--mute)}
-.gw{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:grid;gap:10px;text-align:left}.gwt{font-size:14px;color:var(--mute)}.gwr [lang=de]{font-family:Bitter,Georgia,serif}.gwr>div[lang=de]{font-weight:600;font-size:16px;line-height:1.4}.gwr>div b{color:var(--blue)}.pvc{background:none;border:1.5px solid var(--blue);display:inline-block;margin-top:4px}
-.pp{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.pp li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}.ppn{display:inline-block;background:var(--blue2);border-radius:8px;padding:3px 10px;margin-bottom:6px;font-size:15px}.pp li>div{font-size:15px}.pp p{margin:8px 0 0!important;font:600 17px/1.4 Bitter,Georgia,serif}.pp p b{color:var(--blue)}:root[data-theme=dark] .pp p b{color:var(--der)}
+.gw{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:grid;gap:10px;text-align:left}.gwt{font-size:14px;color:var(--mute)}.gwr [lang=de]{font-family:Bitter,Georgia,serif}.gwr>div[lang=de]{font-weight:600;font-size:16px;line-height:1.4}.gwr>div b{color:var(--hl)}.pvc{background:none;border:1.5px solid var(--blue);display:inline-block;margin-top:4px}
+.pp{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.pp li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}.ppn{display:inline-block;background:var(--blue2);border-radius:8px;padding:3px 10px;margin-bottom:6px;font-size:15px}.pp li>div{font-size:15px}.pp p{margin:8px 0 0!important;font:600 17px/1.4 Bitter,Georgia,serif}.pp p b{color:var(--hl)}
 .cj h2{font-size:24px!important;margin-top:26px}.cj table{table-layout:fixed}.cj table tr>:first-child{width:76px}.cj table:not(:has(th)) tr>:first-child{width:130px}.cjs{display:block;font-weight:500;font-size:12px;color:var(--mute)}
 .gn{background:light-dark(#fff0d6,#4a3416);border-radius:12px;padding:12px 14px;margin:22px 0 0}
-.gv{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:20px;font-size:14px}.gv a{color:var(--blue);min-height:36px;display:inline-flex;align-items:center}:root[data-theme=dark] .gv a{color:var(--der)}
+.gv{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:20px;font-size:14px}.gv a{color:var(--hl);min-height:36px;display:inline-flex;align-items:center}:root[data-theme=dark] .gv a{color:var(--der)}
 @media(max-width:600px){.gt table{font-size:15px}.gt th,.gt td{padding:7px 7px}.gt table.w5{font-size:13px}.gt .w5 th{font-size:12px}.gt .w5 th,.gt .w5 td{padding:7px 4px}}
 @media(max-width:375px){.gt table{font-size:13px}.gt th{font-size:12px}.gt th,.gt td{padding:7px 5px}}
 #cp-list{margin-top:8px}
@@ -321,7 +321,7 @@ tr.click{cursor:pointer}
       <div class="panel"><h3>Help</h3><p class="small muted">A short tour of levels, chapters and cards.</p><button id="o-guide">Show the guide</button></div>
       <div class="panel"><h3>Progress</h3><p class="small muted" id="o-syncnote"></p><button id="o-reset">Reset all progress</button><p class="small" id="o-msg" role="status"></p></div>
     </div>
-    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 17:17</p>
+    <div class="pcred"><p class="small muted">App version: 1 Jan 2027, 17:27</p>
     <p class="small muted">Pictures for words: Twemoji © Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
     <p class="small muted">Pronunciation and audio for all words (bold = stressed syllable): from <a href="https://github.com/open-dict-data/ipa-dict" target="_blank" rel="noopener">ipa-dict</a>, based on Wiktionary, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. Spoken audio: Thorsten-Voice (CC0).</p>
     </div>
@@ -1161,8 +1161,13 @@ function prepHTML(w){const k=PR&&PR.w[w.id];if(!k)return '';const l=PR.v[k],note
   if(!l)return wrap(`<p${note?'':' class="muted"'}>${note?gmd(note):'This verb has no preposition of its own.'}</p>`);
   const one=l.length===1;
   return wrap((one?'':`<p class="muted">The preposition depends on what you want to say:</p>`)+`<ul class="pp">${l.map(([p,c,when,ex,en])=>`<li><b class="ppn"><span lang="de">${esc(p)}</span> + ${c==='A'?'Akkusativ':'Dativ'}</b><div>${esc(/^(sich|es|etwas|ein Gespräch|zu tun|angestellt|an jemandem)\b/.test(when)?when:when[0].toUpperCase()+when.slice(1))}${/[.!?]$/.test(when)?'':'.'}</div><p lang="de">${gmd(ex)}</p><span class="muted small">${esc(en)}</span></li>`).join('')}</ul>`)}
+// uses.json: word id → [[pattern, when, German example, English]], the different ways a verb is used (A1 verbs)
+let US=null;const USP=fetch('uses.json').then(x=>x.json()).then(j=>{US=j}).catch(()=>{});
+function usesHTML(w){const l=US&&US[w.id];if(!l)return '';const all=l.map(u=>u[0]).join(' '),key=[[/jemanden/,'jemanden','someone (Akkusativ)'],[/jemandem/,'jemandem','someone (Dativ)'],[/etwas/,'etwas','something']].filter(k=>k[0].test(all));
+  return `<section class="gt cj"><h2>Ways to use it</h2>${key.length?`<p class="muted small">${key.map(k=>`<b lang="de">${k[1]}</b> = ${k[2]}`).join(' · ')}</p>`:''}<ol class="pp us">${l.map(([p,when,ex,en])=>`<li><b class="ppn" lang="de">${esc(p)}</b><div>${esc(when[0].toUpperCase()+when.slice(1))}${/[.!?]$/.test(when)?'':'.'}</div><p lang="de">${gmd(ex)}</p><span class="muted small">${esc(en)}</span></li>`).join('')}</ol></section>`}
 function wordModal(id){const w=BY[id];if(!w)return;const s=S.w[id],c=chOf(w);openOv();$('#ov-bar').style.width='0';$('#ov-n').textContent='';
-  $('#ov-body').innerHTML=`<div class="ix fc" style="cursor:default"><span class="tag">${c.lv} · Kap. ${c.ch} · Nr. ${w.no}${w.lab?' · '+esc(w.lab):''}</span><span class="pos postag">${esc(posLabel(w))}</span>${cardFront(w,'de')}${cardBack(w,true)}</div><div id="pp"></div><div id="cj"></div><div class="kv"><b>Revisited</b><span>${s?s[2]:0} times (✓ ${s?s[3]:0}, ✗ ${s?s[4]:0})</span>${w.tp?`<b>Topic</b><span>${esc(TOPICS[w.tp])}</span>`:''}${w.fq?`<b>Frequency</b><span>${fqHTML(w)}</span>`:''}<b>Strength</b><span class="dots">${strength(s)}</span><b>Glossary line</b><span>${esc(w.de)}</span></div>`;
+  $('#ov-body').innerHTML=`<div class="ix fc" style="cursor:default"><span class="tag">${c.lv} · Kap. ${c.ch} · Nr. ${w.no}${w.lab?' · '+esc(w.lab):''}</span><span class="pos postag">${esc(posLabel(w))}</span>${cardFront(w,'de')}${cardBack(w,true)}</div><div id="us"></div><div id="pp"></div><div id="cj"></div><div class="kv"><b>Revisited</b><span>${s?s[2]:0} times (✓ ${s?s[3]:0}, ✗ ${s?s[4]:0})</span>${w.tp?`<b>Topic</b><span>${esc(TOPICS[w.tp])}</span>`:''}${w.fq?`<b>Frequency</b><span>${fqHTML(w)}</span>`:''}<b>Strength</b><span class="dots">${strength(s)}</span><b>Glossary line</b><span>${esc(w.de)}</span></div>`;
+  if(w.pos==='verb')USP.then(()=>{const e=$('#us');if(e&&!SES&&!TEST)e.innerHTML=usesHTML(w)});
   if(w.pos==='verb')PRP.then(()=>{const e=$('#pp');if(e&&!SES&&!TEST)e.innerHTML=prepHTML(w)});
   if(w.pos==='verb')CJP.then(()=>{const e=$('#cj');if(e&&!SES&&!TEST)e.innerHTML=conjHTML(w)})}
 document.addEventListener('click',e=>{
